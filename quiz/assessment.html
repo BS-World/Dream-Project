@@ -1,3 +1,294 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Professional Skill Assessment | Alfido Tech</title><meta name="description" content="Take the Alfido Tech skill assessment and earn a verified digital certificate after passing and completing payment."><script src="https://sdk.cashfree.com/js/v3/cashfree.js"></script><style>*{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#14213b;font:16px/1.6 system-ui,sans-serif}header{background:white;border-bottom:1px solid #ddd;padding:16px 5%}header img{max-width:190px;max-height:55px}main{max-width:850px;margin:30px auto;padding:0 16px}.hero{background:#101e38;color:white;border-radius:18px;padding:30px;border-bottom:4px solid #c49a45}h1,h2{line-height:1.2}section{background:white;padding:24px;margin:20px 0;border-radius:14px;box-shadow:0 4px 20px #14213b0b}button,a.cta{background:#14213b;color:white;border:0;border-radius:8px;padding:13px 20px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none;display:inline-block}button:disabled{opacity:.5}input:not([type=radio]),select{width:100%;padding:12px;border:1px solid #b9c1ce;border-radius:8px;font:inherit;margin:6px 0 16px}label.option{display:block;border:1px solid #ddd;border-radius:8px;padding:10px;margin:8px 0;cursor:pointer}label.option:has(input:checked){background:#fff4d7;border-color:#b58b37}fieldset{border:0;padding:0;margin:0 0 24px}legend{font-weight:600}#clock{position:sticky;top:0;background:#14213b;color:white;padding:10px;border-radius:8px;z-index:2}#message{white-space:pre-wrap;color:#a12222} [hidden]{display:none!important}small{color:#58657a}footer{text-align:center;padding:24px}</style></head><body><header><a href="/assessment.html"><img src="/img/nav-bar.png" alt="Alfido Tech"></a></header><main><div class="hero"><small style="color:#e8c981">ALFIDO TECH • PROFESSIONAL CREDENTIALS</small><h1>Professional Skill Assessment</h1><p>19 questions · 20 minutes · Pass with 12 correct answers</p><p>Verified premium PDF certificate for successful candidates · ₹199</p></div><p id="message" role="alert"></p><section id="start"><h2>Choose your domain</h2><select id="domain" aria-label="Assessment domain"></select><button id="begin" disabled>Start assessment</button></section><section id="exam" hidden><div id="clock" role="status"></div><h2 id="examTitle"></h2><form id="questions"></form><button id="submit">Submit assessment</button></section><section id="result" hidden><h2>Assessment result</h2><p id="score"></p><button id="retry" hidden>Start again</button></section><section id="claim" hidden><h2>Claim your premium certificate</h2><form id="details"><label>Full name (English letters)<input name="full_name" required maxlength="100" pattern="[A-Za-z .'-]{2,100}" autocomplete="name"></label><label>Email<input name="email" type="email" required autocomplete="email"></label><label>Mobile number<input name="phone" required pattern="[0-9]{10}" inputmode="numeric" autocomplete="tel"></label><button>Register certificate</button></form></section><section id="payment" hidden><h2>Secure certificate payment</h2><p id="cid"></p><p>One-time fee: <strong>₹199</strong></p><button id="pay">Pay ₹199 with Cashfree</button> <button id="verify">Check payment / download</button><p><small>If payment was completed, use Check payment instead of paying again. Keep this browser tab available.</small></p></section><section id="done" hidden><h2>Your certificate is ready</h2><a class="cta" id="pdf" target="_blank" rel="noopener">Open / save PDF</a> <a id="qr" target="_blank" rel="noopener">Verify credential</a></section></main><footer>Alfido Tech · <a href="/assessment.html">All assessments</a></footer><script>
-'use strict';const API='https://certificate.alfidotech.com',KEY='alfido-assessment-v1';const $=id=>document.getElementById(id);let state={},timer,busy=false;try{state=JSON.parse(sessionStorage.getItem(KEY)||'{}')}catch{}function save(){sessionStorage.setItem(KEY,JSON.stringify(state))}function show(id,on=true){$(id).hidden=!on}function msg(t=''){$('message').textContent=t}async function api(path,data){const r=await fetch(API+path,data===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json',...(state.session_token?{Authorization:'Bearer '+state.session_token}:{})},body:JSON.stringify(data)});const j=await r.json();if(!r.ok)throw Error(j.error||'Request failed');return j}async function task(fn){if(busy)return;busy=true;msg();const buttons=[...document.querySelectorAll('button')];buttons.forEach(b=>b.disabled=true);try{await fn()}catch(e){msg(e.message||'Please retry.')}finally{busy=false;buttons.forEach(b=>b.disabled=false)}}const payload=()=>({session_id:state.session_id,candidate_id:state.candidate_id});function render(){['start','exam','result','claim','payment','done'].forEach(x=>show(x,false));clearInterval(timer);if(state.certificate_status==='issued'){show('done');$('pdf').href=state.certificate_url;$('qr').href=state.verification_url;return}if(state.candidate_id){show('payment');$('cid').textContent='Certificate ID: '+state.candidate_id;return}if(state.result){show('result');$('score').textContent=`${state.result.score}/${state.result.total_marks} · ${state.result.percentage.toFixed(2)}% · ${state.result.passed?'Passed':'Not passed'}`;show('claim',state.result.passed);show('retry',!state.result.passed);return}if(state.questions){show('exam');$('examTitle').textContent=state.domain;const form=$('questions');form.replaceChildren();state.questions.forEach((q,i)=>{const f=document.createElement('fieldset'),l=document.createElement('legend');l.textContent=`${i+1}. ${q.question}`;f.append(l);q.options.forEach((o,n)=>{const label=document.createElement('label');label.className='option';const input=document.createElement('input');input.type='radio';input.name=q.id;input.value=n;input.checked=state.answers?.[q.id]===n;input.onchange=()=>{state.answers[q.id]=n;save()};label.append(input,document.createTextNode(' '+o));f.append(label)});form.append(f)});const tick=()=>{const n=Math.max(0,Math.ceil((Date.parse(state.expires_at)-Date.now())/1000));$('clock').textContent=`Time remaining: ${Math.floor(n/60)}:${String(n%60).padStart(2,'0')}`;if(n<=2){clearInterval(timer);if(n>0)submit();else{msg('Assessment expired. Start a new assessment.');state={};save();render()}}};timer=setInterval(tick,500);tick();return}show('start')}
-function submit(){return task(async()=>{const result=await api('/assessment/submit',{...payload(),answers:state.answers});state.result=result;save();render()})} $('submit').onclick=submit;$('retry').onclick=()=>{state={};save();render()};$('begin').onclick=()=>task(async()=>{const domain=$('domain').value;state={...await api('/assessment/start',{domain}),domain,answers:{}};save();render()});$('details').onsubmit=e=>{e.preventDefault();const data=Object.fromEntries(new FormData(e.target));task(async()=>{Object.assign(state,await api('/certificate/claim',{...payload(),...data}));save();render()})};async function verify(){const r=await api('/payment/verify',payload());Object.assign(state,r);save();render();if(r.certificate_status!=='issued')msg('Certificate generation pending. Check again shortly.')} $('verify').onclick=()=>task(verify);$('pay').onclick=()=>task(async()=>{const o=await api('/payment/create',payload());if(o.certificate_status==='issued'){Object.assign(state,o);save();render();return}if(!o.payment_session_id)throw Error('Payment session unavailable.');if(typeof Cashfree!=='function')throw Error('Cashfree SDK unavailable.');const cf=Cashfree({mode:'production'});const r=await cf.checkout({paymentSessionId:o.payment_session_id,redirectTarget:'_modal'});if(r?.error)throw Error(r.error.message||'Checkout closed. Check payment if already paid.');await verify()});(async()=>{try{const domains=await api('/domains');const requested=new URLSearchParams(location.search).get('domain');for(const d of domains){const o=new Option(d.domain,d.domain);$('domain').add(o)}if(domains.some(d=>d.domain===requested))$('domain').value=requested;$('begin').disabled=false;render();if(new URLSearchParams(location.search).has('order_id')&&state.candidate_id)await task(verify)}catch(e){msg(e.message)}})();</script></body></html>
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Professional Skill Assessment | Alfido Tech</title>
+    <meta name="description"
+        content="Take the Alfido Tech skill assessment and earn a verified digital certificate after passing and completing payment.">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="icon" href="/favicon.ico">
+    <meta name="theme-color" content="#c1121f">
+    <script src="https://sdk.cashfree.com/js/v3/cashfree.js"></script>
+    <style>
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: #111;
+            color: #e9edf3;
+            font: 16px/1.65 'Poppins', sans-serif
+        }
+
+        header.site-header {
+            background: #fff;
+            border-bottom: 3px solid #c1121f;
+            padding: 12px 4%;
+            position: relative;
+            z-index: 5
+        }
+
+        header.site-header img {
+            max-width: 190px;
+            max-height: 56px
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 24px 16px 72px
+        }
+
+        .hero {
+            margin-top: 0;
+            background: linear-gradient(135deg, rgba(20, 5, 5, .9), rgba(120, 10, 10, .88), rgba(20, 5, 5, .94)), url('/img/banar.webp') center/cover;
+            color: white;
+            border-radius: 22px;
+            padding: 50px 36px;
+            box-shadow: 0 15px 40px #0006;
+            border-bottom: 3px solid #ffc107
+        }
+
+        .hero h1 {
+            font-size: clamp(1.8rem, 4vw, 3rem)
+        }
+
+        h1,
+        h2 {
+            line-height: 1.25
+        }
+
+        h2 {
+            color: #ffc107;
+            font-size: 1.5rem
+        }
+
+        section {
+            background: rgba(255, 255, 255, .07);
+            border: 1px solid #ffffff22;
+            backdrop-filter: blur(12px);
+            padding: 28px;
+            margin: 24px 0;
+            border-radius: 18px;
+            box-shadow: 0 8px 35px #0003
+        }
+
+        button,
+        a.cta {
+            background: #c1121f;
+            color: white;
+            border: 1px solid #f43c4a;
+            border-radius: 30px;
+            padding: 12px 25px;
+            font: inherit;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block
+        }
+
+        button:hover,
+        a.cta:hover {
+            background: #e32937
+        }
+
+        button:disabled {
+            opacity: .55;
+            cursor: not-allowed
+        }
+
+        input:not([type=radio]),
+        select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #555;
+            background: #1e1e1e;
+            color: white;
+            border-radius: 10px;
+            font: inherit;
+            margin: 6px 0 18px
+        }
+
+        input:focus-visible,
+        select:focus-visible,
+        button:focus-visible,
+        a:focus-visible {
+            outline: 3px solid #ffc107;
+            outline-offset: 2px
+        }
+
+        label.option {
+            display: block;
+            border: 1px solid #555;
+            border-radius: 12px;
+            padding: 14px;
+            margin: 10px 0;
+            cursor: pointer;
+            background: #202020
+        }
+
+        label.option:has(input:checked) {
+            background: #473b20;
+            border-color: #ffc107
+        }
+
+        fieldset {
+            border: 0;
+            padding: 0;
+            margin: 0 0 26px
+        }
+
+        legend {
+            font-weight: 600;
+            font-size: 1rem;
+            margin-bottom: 10px
+        }
+
+        #clock {
+            position: sticky;
+            top: 6px;
+            background: #371015;
+            color: #ffc107;
+            border: 1px solid #aa3232;
+            padding: 11px 15px;
+            border-radius: 10px;
+            z-index: 3;
+            font-weight: 700
+        }
+
+        #message {
+            white-space: pre-wrap;
+            color: #ffb9b9;
+            font-weight: 600
+        }
+
+        [hidden] {
+            display: none !important
+        }
+
+        small {
+            color: #e4d1a1
+        }
+
+        footer {
+            text-align: center;
+            padding: 24px;
+            color: #b7b7b7
+        }
+
+        footer a {
+            color: #ffcc3e
+        }
+
+        #score {
+            font-size: 1.25rem;
+            font-weight: 600
+        }
+
+        #cid {
+            font-size: .85rem;
+            overflow-wrap: anywhere
+        }
+
+        #pdf {
+            background: #ffc107;
+            color: #171717;
+            border-color: #ffc107
+        }
+
+        .back-link {
+            display: inline-block;
+            color: #ffd75c;
+            margin-bottom: 15px
+        }
+
+        .trust {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap
+        }
+
+        .trust span {
+            border: 1px solid #ffffff45;
+            border-radius: 99px;
+            padding: 5px 12px;
+            font-size: .78rem
+        }
+
+        #done a#qr {
+            color: #ffdf70;
+            margin-left: 10px
+        }
+
+        @media(max-width:600px) {
+            main {
+                padding: 16px 12px 60px
+            }
+
+            .hero {
+                padding: 30px 22px
+            }
+
+            section {
+                padding: 20px
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="site-header"><a href="/assessment.html"><img src="/img/nav-bar.png" alt="Alfido Tech"></a></header>
+    <main><a class="back-link" href="/assessment.html">← Back to all assessment domains</a>
+        <div class="hero"><small style="color:#ffc107">ALFIDO TECH • INTERNSHIP ASSESSMENT PORTAL</small>
+            <h1>Professional Skill Assessment</h1>
+            <p>19 questions · 20 minutes · Pass with 12 correct answers</p>
+            <p>Verified premium PDF achievement certificate for successful candidates · ₹199</p>
+            <div class="trust"><span>20 Domains</span><span>Instant Result</span><span>Cashfree Secure
+                    Checkout</span><span>QR Verification</span></div>
+        </div>
+        <p id="message" role="alert"></p>
+        <section id="start">
+            <h2>Choose your domain</h2><select id="domain" aria-label="Assessment domain"></select><button id="begin"
+                disabled>Start assessment</button>
+        </section>
+        <section id="exam" hidden>
+            <div id="clock" role="status"></div>
+            <h2 id="examTitle"></h2>
+            <form id="questions"></form><button id="submit">Submit assessment</button>
+        </section>
+        <section id="result" hidden>
+            <h2>Assessment result</h2>
+            <p id="score"></p><button id="retry" hidden>Start again</button>
+        </section>
+        <section id="claim" hidden>
+            <h2>Claim your premium certificate</h2>
+            <form id="details"><label>Full name (English letters)<input name="full_name" required maxlength="100"
+                        pattern="[A-Za-z .'-]{2,100}" autocomplete="name"></label><label>Email<input name="email"
+                        type="email" required autocomplete="email"></label><label>Mobile number<input name="phone"
+                        required pattern="[0-9]{10}" inputmode="numeric" autocomplete="tel"></label><button>Register
+                    certificate</button></form>
+        </section>
+        <section id="payment" hidden>
+            <h2>Secure certificate payment</h2>
+            <p id="cid"></p>
+            <p>One-time fee: <strong>₹199</strong></p><button id="pay">Pay ₹199 with Cashfree</button> <button
+                id="verify">Check payment / download</button>
+            <p><small>If payment was completed, use Check payment instead of paying again. Keep this browser tab
+                    available.</small></p>
+        </section>
+        <section id="done" hidden>
+            <h2>Your certificate is ready</h2><a class="cta" id="pdf" target="_blank" rel="noopener">Open / save PDF</a>
+            <a id="qr" target="_blank" rel="noopener">Verify credential</a>
+        </section>
+    </main>
+    <footer>Alfido Tech · <a href="/assessment.html">All assessment domains</a></footer>
+    <script>
+        'use strict'; const API = 'https://certificate.alfidotech.com', KEY = 'alfido-assessment-v1'; const $ = id => document.getElementById(id); let state = {}, timer, busy = false; try { state = JSON.parse(sessionStorage.getItem(KEY) || '{}') } catch { } function save() { sessionStorage.setItem(KEY, JSON.stringify(state)) } function show(id, on = true) { $(id).hidden = !on } function msg(t = '') { $('message').textContent = t } async function api(path, data) { const r = await fetch(API + path, data === undefined ? {} : { method: 'POST', headers: { 'Content-Type': 'application/json', ...(state.session_token ? { Authorization: 'Bearer ' + state.session_token } : {}) }, body: JSON.stringify(data) }); const j = await r.json(); if (!r.ok) throw Error(j.error || 'Request failed'); return j } async function task(fn) { if (busy) return; busy = true; msg(); const buttons = [...document.querySelectorAll('button')]; buttons.forEach(b => b.disabled = true); try { await fn() } catch (e) { msg(e.message || 'Please retry.') } finally { busy = false; buttons.forEach(b => b.disabled = false) } } const payload = () => ({ session_id: state.session_id, candidate_id: state.candidate_id }); function render() { ['start', 'exam', 'result', 'claim', 'payment', 'done'].forEach(x => show(x, false)); clearInterval(timer); if (state.certificate_status === 'issued') { show('done'); $('pdf').href = state.certificate_url; $('qr').href = state.verification_url; return } if (state.candidate_id) { show('payment'); $('cid').textContent = 'Certificate ID: ' + state.candidate_id; return } if (state.result) { show('result'); $('score').textContent = `${state.result.score}/${state.result.total_marks} · ${state.result.percentage.toFixed(2)}% · ${state.result.passed ? 'Passed' : 'Not passed'}`; show('claim', state.result.passed); show('retry', !state.result.passed); return } if (state.questions) { show('exam'); $('examTitle').textContent = state.domain; const form = $('questions'); form.replaceChildren(); state.questions.forEach((q, i) => { const f = document.createElement('fieldset'), l = document.createElement('legend'); l.textContent = `${i + 1}. ${q.question}`; f.append(l); q.options.forEach((o, n) => { const label = document.createElement('label'); label.className = 'option'; const input = document.createElement('input'); input.type = 'radio'; input.name = q.id; input.value = n; input.checked = state.answers?.[q.id] === n; input.onchange = () => { state.answers[q.id] = n; save() }; label.append(input, document.createTextNode(' ' + o)); f.append(label) }); form.append(f) }); const tick = () => { const n = Math.max(0, Math.ceil((Date.parse(state.expires_at) - Date.now()) / 1000)); $('clock').textContent = `Time remaining: ${Math.floor(n / 60)}:${String(n % 60).padStart(2, '0')}`; if (n <= 2) { clearInterval(timer); if (n > 0) submit(); else { msg('Assessment expired. Start a new assessment.'); state = {}; save(); render() } } }; timer = setInterval(tick, 500); tick(); return } show('start') }
+        function submit() { return task(async () => { const result = await api('/assessment/submit', { ...payload(), answers: state.answers }); state.result = result; save(); render() }) } $('submit').onclick = submit; $('retry').onclick = () => { state = {}; save(); render() }; $('begin').onclick = () => task(async () => { const domain = $('domain').value; state = { ...await api('/assessment/start', { domain }), domain, answers: {} }; save(); render() }); $('details').onsubmit = e => { e.preventDefault(); const data = Object.fromEntries(new FormData(e.target)); task(async () => { Object.assign(state, await api('/certificate/claim', { ...payload(), ...data })); save(); render() }) }; async function verify() { const r = await api('/payment/verify', payload()); Object.assign(state, r); save(); render(); if (r.certificate_status !== 'issued') msg('Certificate generation pending. Check again shortly.') } $('verify').onclick = () => task(verify); $('pay').onclick = () => task(async () => { const o = await api('/payment/create', payload()); if (o.certificate_status === 'issued') { Object.assign(state, o); save(); render(); return } if (!o.payment_session_id) throw Error('Payment session unavailable.'); if (typeof Cashfree !== 'function') throw Error('Cashfree SDK unavailable.'); const cf = Cashfree({ mode: 'production' }); const r = await cf.checkout({ paymentSessionId: o.payment_session_id, redirectTarget: '_modal' }); if (r?.error) throw Error(r.error.message || 'Checkout closed. Check payment if already paid.'); await verify() }); (async () => { try { const domains = await api('/domains'); const requested = new URLSearchParams(location.search).get('domain'); for (const d of domains) { const o = new Option(d.domain, d.domain); $('domain').add(o) } if (domains.some(d => d.domain === requested)) $('domain').value = requested; $('begin').disabled = false; render(); if (new URLSearchParams(location.search).has('order_id') && state.candidate_id) await task(verify) } catch (e) { msg(e.message) } })();</script>
+</body>
+
+</html>
