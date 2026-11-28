@@ -2,779 +2,500 @@
 <html lang="en">
 
 <head>
-    <!-- ================= BASIC META ================= -->
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Assessment | Alfido Tech Internship Portal</title>
+  <meta name="description"
+    content="Take Alfido Tech professional skill assessments across 20 domains. Complete 19 questions in 20 minutes and, on passing, purchase a QR-verifiable digital achievement certificate for ₹199.">
+  <meta name="author" content="Alfido Tech">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://www.alfidotech.com/assessment.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Alfido Tech">
+  <meta property="og:title" content="Professional Skill Assessment | Alfido Tech">
+  <meta property="og:description"
+    content="Test your skills across 20 domains and obtain a verifiable achievement certificate after passing and payment.">
+  <meta property="og:url" content="https://www.alfidotech.com/assessment.html">
+  <meta property="og:image" content="https://www.alfidotech.com/img/alfido-assessment-portal-og.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://www.alfidotech.com/img/alfido-assessment-portal-og.webp">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="manifest" href="/img/favicon/manifest.json">
+  <meta name="theme-color" content="#c1121f">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="/css/styles.css" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif
+    }
 
-    <title>Assessment | Alfido Tech Internship Portal</title>
+    .hero-header {
+      min-height: 70vh;
+      padding: 120px 0 80px;
+      background: linear-gradient(135deg, rgba(20, 5, 5, .85), rgba(120, 10, 10, .85), rgba(20, 5, 5, .9)), url('/img/banar.webp') center/200% no-repeat;
+      display: flex;
+      align-items: center
+    }
 
-    <!-- ================= SEO META ================= -->
-    <meta name="description"
-        content="Complete internship assessments on the Alfido Tech Internship Portal. Evaluate skills, track performance, and fulfill assessment requirements as part of the internship program.">
-    <meta name="keywords"
-        content="Alfido Tech Internship Assessment, Internship Skill Assessment, Intern Evaluation, Internship Assessment Portal, AICTE Internship Program">
-    <meta name="author" content="Alfido Tech">
-    <meta name="robots" content="noindex, follow">
-    <link rel="canonical" href="https://www.alfidotech.com/assessment.html">
+    .hero-header h1 {
+      font-weight: 700
+    }
 
-    <!-- ================= OPEN GRAPH (WhatsApp / LinkedIn) ================= -->
-    <meta property="og:site_name" content="Alfido Tech">
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="Internship Assessment | Alfido Tech">
-    <meta property="og:description"
-        content="Participate in internship assessments to evaluate skills and performance through the Alfido Tech Internship Portal.">
-    <meta property="og:url" content="https://www.alfidotech.com/assessment.html">
-    <meta property="og:image" content="https://www.alfidotech.com/img/alfido-assessment-portal-og.webp">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
+    .card-custom {
+      background: rgba(255, 255, 255, .08);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, .12);
+      border-radius: 18px;
+      color: #fff;
+      transition: transform .3s, box-shadow .3s;
+      overflow: hidden
+    }
 
-    <!-- ================= TWITTER CARD ================= -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Internship Assessment | Alfido Tech">
-    <meta name="twitter:description"
-        content="Complete internship assessments and track performance via the Alfido Tech Internship Portal.">
-    <meta name="twitter:image" content="https://www.alfidotech.com/img/alfido-assessment-portal-og.webp">
+    .card-custom h4,
+    .card-custom h5,
+    .card-custom p strong {
+      color: #ffc107
+    }
 
+    .card-custom:hover {
+      box-shadow: 0 0 25px rgba(255, 193, 7, .15);
+      transform: translateY(-4px)
+    }
 
+    .domain-img {
+      width: 100%;
+      height: 140px;
+      object-fit: contain;
+      border-radius: 10px
+    }
 
+    .popular-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: linear-gradient(135deg, #ffc107, #ff9800);
+      color: #111;
+      font-size: .7rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 20px;
+      box-shadow: 0 6px 15px rgba(255, 193, 7, .45);
+      z-index: 2
+    }
 
-    <!-- ================= APPLE TOUCH ICONS ================= -->
-    <link rel="apple-touch-icon" sizes="57x57" href="/img/favicon/apple-icon-57x57.png">
-    <link rel="apple-touch-icon" sizes="60x60" href="/img/favicon/apple-icon-60x60.png">
-    <link rel="apple-touch-icon" sizes="72x72" href="/img/favicon/apple-icon-72x72.png">
-    <link rel="apple-touch-icon" sizes="76x76" href="/img/favicon/apple-icon-76x76.png">
-    <link rel="apple-touch-icon" sizes="114x114" href="/img/favicon/apple-icon-114x114.png">
-    <link rel="apple-touch-icon" sizes="120x120" href="/img/favicon/apple-icon-120x120.png">
-    <link rel="apple-touch-icon" sizes="144x144" href="/img/favicon/apple-icon-144x144.png">
-    <link rel="apple-touch-icon" sizes="152x152" href="/img/favicon/apple-icon-152x152.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="/img/favicon/apple-icon-180x180.png">
+    .domain-rating {
+      font-size: 13px;
+      color: #e9c367;
+      margin: 4px 0 10px
+    }
 
-    <!-- ================= ANDROID ICONS ================= -->
-    <link rel="icon" type="image/png" sizes="36x36" href="/img/favicon/android-icon-36x36.png">
-    <link rel="icon" type="image/png" sizes="48x48" href="/img/favicon/android-icon-48x48.png">
-    <link rel="icon" type="image/png" sizes="72x72" href="/img/favicon/android-icon-72x72.png">
-    <link rel="icon" type="image/png" sizes="96x96" href="/img/favicon/android-icon-96x96.png">
-    <link rel="icon" type="image/png" sizes="144x144" href="/img/favicon/android-icon-144x144.png">
-    <link rel="icon" type="image/png" sizes="192x192" href="/img/favicon/android-icon-192x192.png">
+    .domain-rating .stars {
+      letter-spacing: 1px
+    }
 
-    <!-- ================= STANDARD FAVICONS ================= -->
-    <link rel="icon" type="image/png" sizes="16x16" href="/img/favicon/favicon-16x16.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="96x96" href="/img/favicon/favicon-96x96.png">
-    <meta name="msapplication-config" content="/img/favicon/browserconfig.xml">
-    <link rel="icon" href="/favicon.ico" sizes="any">
-    <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png">
-    <link rel="shortcut icon" href="/favicon.ico">
+    .fs-7 {
+      font-size: .83rem
+    }
 
+    .card-custom .btn {
+      font-weight: 600;
+      border-radius: 6px
+    }
 
-    <!-- ================= MANIFEST ================= -->
-    <link rel="manifest" href="/img/favicon/manifest.json">
+    .card-custom p {
+      min-height: 2.9em
+    }
 
-    <!-- ================= WINDOWS TILES ================= -->
-    <meta name="msapplication-TileColor" content="#ffffff">
-    <meta name="msapplication-TileImage" content="/img/favicon/ms-icon-144x144.png">
+    .searchbox {
+      background: #151515;
+      border: 1px solid #575757;
+      color: white;
+      border-radius: 30px;
+      padding: 13px 20px;
+      width: min(100%, 450px)
+    }
 
-    <!-- ================= THEME COLOR ================= -->
-    <meta name="theme-color" content="#c1121f">
+    .searchbox::placeholder {
+      color: #aaa
+    }
 
+    .searchbox:focus {
+      outline: 2px solid #ffc107
+    }
 
-    <!-- Bootstrap 5 -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    .instruction {
+      background: rgba(255, 255, 255, .08);
+      border: 1px solid rgba(255, 255, 255, .12);
+      border-radius: 18px
+    }
 
-    <!-- Google Font -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
-        rel="stylesheet">
+    .instruction strong {
+      color: #ffc107
+    }
 
-    <link rel="stylesheet" href="css/styles.css">
+    .perks span {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid #777;
+      padding: 7px 13px;
+      border-radius: 100px;
+      font-size: .8rem;
+      margin: 4px
+    }
 
-    <!-- Google Tag Manager -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-HKXWNH34MG"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag() { dataLayer.push(arguments); }
-        gtag('js', new Date());
-        gtag('config', 'G-HKXWNH34MG');
-    </script>
+    .guide-list li {
+      margin: 8px 0
+    }
 
-    <style>
-        body {
-            font-family: 'Poppins', sans-serif;
-        }
+    #domainsStatus {
+      font-size: .85rem;
+      color: #a9abb0
+    }
 
-        .hero {
-            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
-            color: #fff;
-        }
+    .btn:focus-visible,
+    a:focus-visible {
+      outline: 3px solid #ffca2c;
+      outline-offset: 2px
+    }
 
-        .badge-custom {
-            background: rgba(255, 255, 255, 0.15);
-            padding: 6px 14px;
-            border-radius: 50px;
-            font-size: 14px;
-        }
+    @media(max-width:768px) {
+      .hero-header {
+        min-height: 65vh;
+        padding: 105px 0 60px;
+        background-size: cover;
+        text-align: center
+      }
 
-        .service-card {
-            border: none;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
+      .hero-header h1 {
+        font-size: 2rem
+      }
 
-        .service-card:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
-        }
+      .hero-header .btn {
+        width: 100%
+      }
 
-
-
-        /* ================= HERO ================= */
-        .hero {
-            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
-            color: #fff;
-        }
-
-        /* Badge */
-        .badge-custom {
-            background: rgba(255, 255, 255, 0.15);
-            padding: 8px 16px;
-            border-radius: 50px;
-            font-size: 14px;
-            backdrop-filter: blur(6px);
-        }
-
-        /* Image animation */
-        .hero-img-wrapper img {
-            animation: floatHero 6s ease-in-out infinite;
-        }
-
-        @keyframes floatHero {
-            0% {
-                transform: translateY(0);
-            }
-
-            50% {
-                transform: translateY(-10px);
-            }
-
-            100% {
-                transform: translateY(0);
-            }
-        }
-
-        /* Mobile spacing */
-        @media (max-width: 768px) {
-            .hero {
-                text-align: center;
-            }
-
-            .hero .btn {
-                width: 100%;
-            }
-        }
-
-        .hero-header {
-            min-height: 70vh;
-            padding-top: 120px;
-            padding-bottom: 80px;
-
-            background:
-                linear-gradient(135deg,
-                    rgba(20, 5, 5, 0.85),
-                    rgba(120, 10, 10, 0.85),
-                    rgba(20, 5, 5, 0.9)),
-                url("img/banar.webp");
-
-            background-repeat: no-repeat;
-            background-size: 200%;
-            /* zoomed – 50% visible */
-            background-position: center;
-
-            display: flex;
-            align-items: center;
-        }
-
-
-
-        @media (max-width: 768px) {
-            .hero-header {
-                min-height: 75vh;
-                padding-top: 100px;
-                padding-bottom: 60px;
-            }
-
-            .hero-header h1 {
-                font-size: 2rem;
-            }
-        }
-
-        /* Overlay */
-        .popup-overlay {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.6);
-            align-items: center;
-            justify-content: center;
-            z-index: 1000;
-            opacity: 0;
-            transition: opacity 0.5s ease;
-            /* fade effect */
-        }
-
-        .popup-overlay.show {
-            display: flex;
-            opacity: 1;
-        }
-
-        .popup-overlay.hide {
-            opacity: 0;
-            transition: opacity 0.5s ease;
-        }
-
-        /* Popup Box */
-        .popup-box {
-            background: #fff;
-            padding: 30px;
-            border-radius: 12px;
-            text-align: center;
-            max-width: 400px;
-            width: 90%;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
-            animation: fadeInUp 0.4s ease;
-        }
-
-        /* Success Tick */
-        .tick {
-            font-size: 60px;
-            color: green;
-            animation: pop 0.4s ease;
-        }
-
-        /* Tick Pop Animation */
-        @keyframes pop {
-            0% {
-                transform: scale(0.5);
-                opacity: 0;
-            }
-
-            50% {
-                transform: scale(1.2);
-                opacity: 1;
-            }
-
-            100% {
-                transform: scale(1);
-            }
-        }
-
-        /* Box Fade-in */
-        @keyframes fadeInUp {
-            from {
-                transform: translateY(30px);
-                opacity: 0;
-            }
-
-            to {
-                transform: translateY(0);
-                opacity: 1;
-            }
-        }
-
-        /* ================= CARD ================= */
-        .card-custom {
-            background: rgba(255, 255, 255, 0.08);
-            backdrop-filter: blur(18px);
-            border-radius: 18px;
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            color: #fff;
-        }
-
-        .card-custom h4,
-        .card-custom h5,
-        .card-custom p strong {
-            color: #FFC107;
-        }
-
-        .card-custom:hover .domain-rating i {
-            transform: scale(1.15);
-            text-shadow:
-                0 0 6px rgba(255, 193, 7, 0.9),
-                0 0 14px rgba(255, 193, 7, 0.6),
-                0 0 24px rgba(255, 193, 7, 0.4);
-        }
-
-        /* Optional: subtle card glow */
-        .card-custom:hover {
-            box-shadow: 0 0 25px rgba(255, 193, 7, 0.15);
-            transform: translateY(-4px);
-            transition: all 0.3s ease;
-        }
-
-        /* ================= MOST POPULAR BADGE ================= */
-        .popular-badge {
-            position: absolute;
-            top: 12px;
-            right: 12px;
-            background: linear-gradient(135deg, #FFC107, #FF9800);
-            color: #111;
-            font-size: 0.7rem;
-            font-weight: 700;
-            padding: 5px 10px;
-            border-radius: 20px;
-            box-shadow: 0 6px 15px rgba(255, 193, 7, 0.45);
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            z-index: 5;
-        }
-
-        /* ================= STAR HOVER GLOW ================= */
-        .domain-rating i {
-            transition: transform 0.25s ease, text-shadow 0.25s ease;
-        }
-    </style>
+      .domain-img {
+        height: 160px
+      }
+    }
+  </style>
 </head>
 
 <body>
-    <div id="header"></div>
-
-    <!-- ================= ASSESSMENT PAGE HERO ================= -->
-    <section class="hero-header d-flex align-items-center text-center">
-        <div class="container">
-
-            <span class="badge bg-info text-dark mb-3 px-3 py-2 rounded-pill fw-semibold">
-                Internship Assessment Portal
-            </span>
-
-            <h1 class="fw-bold text-white mt-3">
-                Internship Assessment
-            </h1>
-
-            <p class="lead text-white-50 mt-3">
-                Complete assessments to evaluate skills and track your internship performance
+  <div id="header"></div>
+  <section class="hero-header d-flex align-items-center text-center">
+    <div class="container">
+      <span class="badge bg-info text-dark mb-3 px-3 py-2 rounded-pill fw-semibold">Internship Assessment Portal</span>
+      <h1 class="fw-bold text-white mt-3">Internship Assessment</h1>
+      <p class="lead text-white-50 mt-3">Complete assessments to evaluate skills and track your internship performance
+      </p>
+      <div class="d-flex justify-content-center gap-3 mt-4 flex-wrap"><a href="#assessmentSection"
+          class="btn btn-warning btn-lg fw-bold px-5 rounded-pill">Start Assessment</a><a href="#guidelines"
+          class="btn btn-outline-light btn-lg fw-semibold px-4 rounded-pill">Assessment Guidelines</a></div>
+    </div>
+  </section>
+  <section class="py-5 bg-dark text-white">
+    <div class="container">
+      <div class="row justify-content-center text-center mb-5">
+        <div class="col-lg-9">
+          <h2 class="fw-bold mb-3">Alfido Tech <span class="text-warning">Assessment &amp; Certification</span></h2>
+          <p class="text-secondary fs-5">Choose your domain, complete the 19-question assessment and pass to become
+            eligible to purchase your QR-verifiable achievement certificate.</p>
+          <div class="perks"><span>20 Domains</span><span>19 Questions</span><span>20 Minutes</span><span>Certificate
+              fee ₹199 after passing</span></div>
+        </div>
+      </div>
+      <div class="row mb-5">
+        <div class="col-lg-10 mx-auto">
+          <div class="instruction p-4">
+            <h4 class="fw-bold text-warning mb-3" id="guidelines">How It Works</h4>
+            <ol class="text-secondary guide-list mb-1">
+              <li>Select one of the 20 domains.</li>
+              <li>Complete 19 multiple-choice questions within 20 minutes.</li>
+              <li>Score at least 12 out of 19 to pass.</li>
+              <li>Register your details and pay ₹199 using Cashfree to receive the QR-verifiable achievement
+                certificate.</li>
+            </ol>
+            <p class="text-secondary mt-3 mb-0">This is an Alfido Tech skill assessment certificate, not a
+              government-issued credential. Payment is required only for successful candidates who want the certificate.
             </p>
-
-            <div class="d-flex justify-content-center gap-3 mt-4 flex-wrap">
-                <a href="#assessmentSection" class="btn btn-warning btn-lg fw-bold px-5 rounded-pill">
-                    Start Assessment
-                </a>
-
-                <a href="#guidelines" class="btn btn-outline-light btn-lg fw-semibold px-4 rounded-pill">
-                    Assessment Guidelines
-                </a>
-            </div>
-
+          </div>
         </div>
-    </section>
-
-
-    <!-- ================= ASSESSMENT CERTIFICATION CONTENT ================= -->
-    <section class="py-5 bg-dark text-white">
-        <div class="container">
-
-            <!-- Intro -->
-            <div class="row justify-content-center text-center mb-5">
-                <div class="col-lg-9">
-                    <h2 class="fw-bold mb-3">
-                        Alfido Tech <span class="text-warning">Assessment & Certification</span>
-                    </h2>
-                    <p class="text-secondary fs-5">
-                        Choose your internship domain, complete the 19-question assessment, score above the required
-                        mark, and earn your verified
-                        certificate in your selected domain.
-                    </p>
-                </div>
-            </div>
-
-            <!-- Instructions -->
-            <div class="row mb-5">
-                <div class="col-lg-10 mx-auto">
-                    <div class="card card-custom p-4">
-                        <h4 class="fw-bold text-warning mb-3" id="guidelines">How It Works</h4>
-                        <ul class="text-secondary mb-0">
-                            <li><strong>1.</strong> Select any one of the 19 internship domains below</li>
-                            <li><strong>2.</strong> Complete the 19-question domain assessment</li>
-                            <li><strong>3.</strong> Score above the passing criteria</li>
-                            <li><strong>4.</strong> Get your verified certificate of achievement</li>
-                        </ul>
-                        <p class="mt-3 text-secondary">
-                            The certificate is recognized and can be used for academic verification and career
-                            portfolios.
-                        </p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Domain Cards -->
-            <div class="row g-4" id="assessmentSection">
-
-                <!-- ================= ALL DOMAIN CARDS ================= -->
-
-                <!-- Frontend Developer -->
-                <div class="col-sm-6 col-md-4 col-lg-3">
-                    <div class="card card-custom h-100 p-3 text-center position-relative">
-                        <span class="popular-badge">Most Popular</span>
-                        <img src="img/domains/frontend.webp" class="mb-2" alt="Frontend Developer">
-                        <div class="domain-rating">
-                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                                class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
-                            <span>4.6 / 5</span>
-                        </div>
-                        <h5 class="fw-bold">Frontend Developer</h5>
-                        <p class="text-secondary fs-7">HTML, CSS, JavaScript, Responsive UI</p>
-                        <a href="quiz/frontend.html" class="btn btn-danger btn-sm mt-2">Take Test</a>
-                    </div>
-                </div>
-
-                <!-- React JS Developer -->
-                <div class="col-sm-6 col-md-4 col-lg-3">
-                    <div class="card card-custom h-100 p-3 text-center position-relative">
-                        <span class="popular-badge">Most Popular</span>
-                        <img src="img/domains/react.webp" class="mb-2" alt="React JS Developer">
-                        <div class="domain-rating">
-                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                                class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
-                            <span>4.7 / 5</span>
-                        </div>
-                        <h5 class="fw-bold">React.JS Developer</h5>
-                        <p class="text-secondary fs-7">Components, Hooks, State Management</p>
-                        <a href="quiz/reactjs.html" class="btn btn-danger btn-sm mt-2">Take Test</a>
-                    </div>
-                </div>
-
-                <!-- MERN Stack Developer -->
-                <div class="col-sm-6 col-md-4 col-lg-3">
-                    <div class="card card-custom h-100 p-3 text-center position-relative">
-                        <span class="popular-badge">Most Popular</span>
-                        <img src="img/domains/mern.webp" class="mb-2" alt="MERN Stack Developer">
-                        <div class="domain-rating">
-                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                                class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
-                            <span>4.8 / 5</span>
-                        </div>
-                        <h5 class="fw-bold">MERN Stack Developer</h5>
-                        <p class="text-secondary fs-7">MongoDB, Express, React, Node</p>
-                        <a href="quiz/mern.html" class="btn btn-danger btn-sm mt-2">Take Test</a>
-                    </div>
-                </div>
-
-                <!-- Python Developer -->
-                <div class="col-sm-6 col-md-4 col-lg-3">
-                    <div class="card card-custom h-100 p-3 text-center">
-                        <img src="/img/domains/python.webp" class="mb-2" alt="Python Developer">
-                        <div class="domain-rating">
-                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                                class="fas fa-star"></i><i class="far fa-star"></i>
-                            <span>4.4 / 5</span>
-                        </div>
-                        <h5 class="fw-bold">Python Developer</h5>
-                        <p class="text-secondary fs-7">Python Basics, OOP, Projects</p>
-                        <a href="quiz/python.html" class="btn btn-danger btn-sm mt-2">Take Test</a>
-                    </div>
-                </div>
-
-                <!-- C / C++ -->
-                <div class="col-sm-6 col-md-4 col-lg-3">
-                    <div class="card card-custom h-100 p-3 text-center">
-                        <img src="img/domains/cpp.webp" class="mb-2">
-                        <div class="domain-rating">
-                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                                class="far fa-star"></i><i class="far fa-star"></i>
-                            <span>3.8 / 5</span>
-                        </div>
-                        <h5 class="fw-bold">C / C++ Programming</h5>
-                        <p class="text-secondary fs-7">Logic Building, DSA, OOP</p>
-                        <a href="quiz/cpp.html" class="btn btn-danger btn-sm mt-2">Take Test</a>
-                    </div>
-                </div>
-
-                <!-- Java Developer -->
-                <div class="col-sm-6 col-md-4 col-lg-3">
-                    <div class="card card-custom h-100 p-3 text-center">
-                        <img src="img/domains/java.webp" class="mb-2">
-                        <div class="domain-rating">
-                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                                class="fas fa-star"></i><i class="far fa-star"></i>
-                            <span>4.3 / 5</span>
-                        </div>
-                        <h5 class="fw-bold">Java Developer</h5>
-                        <p class="text-secondary fs-7">Core Java, OOP, Collections</p>
-                        <a href="quiz/java.html" class="btn btn-danger btn-sm mt-2">Take Test</a>
-                    </div>
-                </div>
-
-                <!-- .NET Developer -->
-                <div class="col-sm-6 col-md-4 col-lg-3">
-                    <div class="card card-custom h-100 p-3 text-center">
-                        <img src="img/domains/dotnet.webp" class="mb-2">
-                        <div class="domain-rating">
-                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                                class="far fa-star"></i><i class="far fa-star"></i>
-                            <span>3.9 / 5</span>
-                        </div>
-                        <h5 class="fw-bold">.NET Developer</h5>
-                        <p class="text-secondary fs-7">C#, ASP.NET, MVC</p>
-                        <a href="quiz/dotnet.html" class="btn btn-danger btn-sm mt-2">Take Test</a>
-                    </div>
-                </div>
-
-                <!-- Data Analytics -->
-                <div class="col-sm-6 col-md-4 col-lg-3">
-                    <div class="card card-custom h-100 p-3 text-center">
-                        <img src="img/domains/data-analytics.webp" class="mb-2">
-                        <div class="domain-rating">
-                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                                class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
-                            <span>4.2 / 5</span>
-                        </div>
-                        <h5 class="fw-bold">Data Analytics</h5>
-                        <p class="text-secondary fs-7">Excel, SQL, Power BI</p>
-                        <a href="quiz/data-analytics.html" class="btn btn-danger btn-sm mt-2">Take Test</a>
-                    </div>
-                </div>
-
-                <!-- Business Analytics -->
-                <div class="col-sm-6 col-md-4 col-lg-3">
-                    <div class="card card-custom h-100 p-3 text-center">
-                        <img src="img/domains/business-analytics.webp" class="mb-2">
-                        <div class="domain-rating">
-                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                                class="far fa-star"></i><i class="far fa-star"></i>
-                            <span>3.9 / 5</span>
-                        </div>
-                        <h5 class="fw-bold">Business Analytics</h5>
-                        <p class="text-secondary fs-7">Business Insights, Reporting</p>
-                        <a href="quiz/business-analytics.html" class="btn btn-danger btn-sm mt-2">Take Test</a>
-                    </div>
-                </div>
-
-                <!-- Data Science -->
-                <div class="col-sm-6 col-md-4 col-lg-3">
-                    <div class="card card-custom h-100 p-3 text-center position-relative">
-                        <span class="popular-badge">Most Popular</span>
-                        <img src="img/domains/data-science.webp" class="mb-2">
-                        <div class="domain-rating">
-                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                                class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
-                            <span>4.6 / 5</span>
-                        </div>
-                        <h5 class="fw-bold">Data Science</h5>
-                        <p class="text-secondary fs-7">Python, Statistics, ML</p>
-                        <a href="quiz/data-science.html" class="btn btn-danger btn-sm mt-2">Take Test</a>
-                    </div>
-                </div>
-
-                <!-- Artificial Intelligence -->
-                <div class="col-sm-6 col-md-4 col-lg-3">
-                    <div class="card card-custom h-100 p-3 text-center">
-                        <img src="img/domains/ai.webp" class="mb-2">
-                        <div class="domain-rating">
-                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                                class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
-                            <span>4.3 / 5</span>
-                        </div>
-                        <h5 class="fw-bold">Artificial Intelligence</h5>
-                        <p class="text-secondary fs-7">AI, NLP, Computer Vision</p>
-                        <a href="quiz/ai.html" class="btn btn-danger btn-sm mt-2">Take Test</a>
-                    </div>
-                </div>
-
-                <!-- Digital Marketing -->
-                <div class="col-sm-6 col-md-4 col-lg-3">
-                    <div class="card card-custom h-100 p-3 text-center">
-                        <img src="img/domains/digital-marketing.webp" class="mb-2">
-                        <div class="domain-rating">
-                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                                class="far fa-star"></i><i class="far fa-star"></i>
-                            <span>3.8 / 5</span>
-                        </div>
-                        <h5 class="fw-bold">Digital Marketing</h5>
-                        <p class="text-secondary fs-7">SEO, Ads, Social Media</p>
-                        <a href="quiz/digital-marketing.html" class="btn btn-danger btn-sm mt-2">Take Test</a>
-                    </div>
-                </div>
-
-                <!-- Machine Learning -->
-                <div class="col-sm-6 col-md-4 col-lg-3">
-                    <div class="card card-custom h-100 p-3 text-center">
-                        <img src="img/domains/machine-learning.webp" class="mb-2">
-                        <div class="domain-rating">
-                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                                class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
-                            <span>4.4 / 5</span>
-                        </div>
-                        <h5 class="fw-bold">Machine Learning</h5>
-                        <p class="text-secondary fs-7">Models, Algorithms</p>
-                        <a href="quiz/ml.html" class="btn btn-danger btn-sm mt-2">Take Test</a>
-                    </div>
-                </div>
-
-                <!-- Cybersecurity -->
-                <div class="col-sm-6 col-md-4 col-lg-3">
-                    <div class="card card-custom h-100 p-3 text-center">
-                        <img src="img/domains/cyber.webp" class="mb-2">
-                        <div class="domain-rating">
-                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                                class="far fa-star"></i><i class="far fa-star"></i>
-                            <span>3.9 / 5</span>
-                        </div>
-                        <h5 class="fw-bold">Cybersecurity</h5>
-                        <p class="text-secondary fs-7">Network, Threat Defense</p>
-                        <a href="quiz/cybersecurity.html" class="btn btn-danger btn-sm mt-2">Take Test</a>
-                    </div>
-                </div>
-
-                <!-- UX UI Design -->
-                <div class="col-sm-6 col-md-4 col-lg-3">
-                    <div class="card card-custom h-100 p-3 text-center">
-                        <img src="img/domains/ui-ux.webp" class="mb-2">
-                        <div class="domain-rating">
-                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                                class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
-                            <span>4.2 / 5</span>
-                        </div>
-                        <h5 class="fw-bold">UX / UI Design</h5>
-                        <p class="text-secondary fs-7">Figma, User Research</p>
-                        <a href="quiz/uiux.html" class="btn btn-danger btn-sm mt-2">Take Test</a>
-                    </div>
-                </div>
-
-                <!-- Android Developer -->
-                <div class="col-sm-6 col-md-4 col-lg-3">
-                    <div class="card card-custom h-100 p-3 text-center">
-                        <img src="img/domains/android.webp" class="mb-2">
-                        <div class="domain-rating">
-                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                                class="far fa-star"></i><i class="far fa-star"></i>
-                            <span>3.8 / 5</span>
-                        </div>
-                        <h5 class="fw-bold">Android Developer</h5>
-                        <p class="text-secondary fs-7">Android Studio, Kotlin</p>
-                        <a href="quiz/android.html" class="btn btn-danger btn-sm mt-2">Take Test</a>
-                    </div>
-                </div>
-
-                <!-- VLSI -->
-                <div class="col-sm-6 col-md-4 col-lg-3">
-                    <div class="card card-custom h-100 p-3 text-center">
-                        <img src="img/domains/vlsi.webp" class="mb-2">
-                        <div class="domain-rating">
-                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i><i
-                                class="far fa-star"></i><i class="far fa-star"></i>
-                            <span>3.2 / 5</span>
-                        </div>
-                        <h5 class="fw-bold">VLSI</h5>
-                        <p class="text-secondary fs-7">Chip Design, HDL</p>
-                        <a href="quiz/vlsi.html" class="btn btn-danger btn-sm mt-2">Take Test</a>
-                    </div>
-                </div>
-
-                <!-- Embedded Systems -->
-                <div class="col-sm-6 col-md-4 col-lg-3">
-                    <div class="card card-custom h-100 p-3 text-center">
-                        <img src="img/domains/embedded.webp" class="mb-2">
-                        <div class="domain-rating">
-                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                                class="far fa-star"></i><i class="far fa-star"></i>
-                            <span>3.9 / 5</span>
-                        </div>
-                        <h5 class="fw-bold">Embedded Systems</h5>
-                        <p class="text-secondary fs-7">Microcontrollers, IoT</p>
-                        <a href="quiz/embedded.html" class="btn btn-danger btn-sm mt-2">Take Test</a>
-                    </div>
-                </div>
-
-                <!-- Cloud Computing -->
-                <div class="col-sm-6 col-md-4 col-lg-3">
-                    <div class="card card-custom h-100 p-3 text-center position-relative">
-                        <span class="popular-badge">Most Popular</span>
-                        <img src="img/domains/cloud.webp" class="mb-2">
-                        <div class="domain-rating">
-                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                                class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
-                            <span>4.5 / 5</span>
-                        </div>
-                        <h5 class="fw-bold">Cloud Computing</h5>
-                        <p class="text-secondary fs-7">AWS, Azure, GCP</p>
-                        <a href="quiz/cloud.html" class="btn btn-danger btn-sm mt-2">Take Test</a>
-                    </div>
-                </div>
-
-                <!-- DevOps -->
-                <div class="col-sm-6 col-md-4 col-lg-3">
-                    <div class="card card-custom h-100 p-3 text-center position-relative">
-                        <span class="popular-badge">Most Popular</span>
-                        <img src="img/domains/devops.webp" class="mb-2">
-                        <div class="domain-rating">
-                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                                class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
-                            <span>4.6 / 5</span>
-                        </div>
-                        <h5 class="fw-bold">DevOps</h5>
-                        <p class="text-secondary fs-7">CI/CD, Docker, Kubernetes</p>
-                        <a href="quiz/devops.html" class="btn btn-danger btn-sm mt-2">Take Test</a>
-                    </div>
-                </div>
-
-                <!-- ================= END ALL DOMAINS ================= -->
-
-
-
-                <!-- You’ll add the remaining 16 domains similarly -->
-                <!-- e.g. Java, .NET, Data Science, ML, AI, UX/UI, Digital Marketing, Cybersecurity, DevOps, Cloud, Android, VLSI, Embedded, Analytics -->
-
-                <!-- Placeholder for additional domains -->
-            </div>
-
-            <!-- CTA -->
-            <div class="row text-center mt-5">
-                <div class="col-12">
-                    <a href="internProfile.html" class="btn btn-lg btn-danger fw-bold px-5 py-2 rounded-pill">
-                        Go To Your Profile
-                    </a>
-                </div>
-            </div>
-
+      </div>
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+        <div>
+          <h3 class="fw-bold mb-1">Choose Your Domain</h3>
+          <div id="domainsStatus">20 assessment domains available</div>
+        </div><label for="domainSearch" class="visually-hidden">Search domains</label><input id="domainSearch"
+          class="searchbox" type="search" placeholder="Search domain, e.g. Python, Data Science" autocomplete="off">
+      </div>
+      <div class="row g-4" id="assessmentSection">
+        <div class="col-sm-6 col-md-4 col-lg-3 domain-item" data-domain="Frontend Developer">
+          <div class="card card-custom h-100 p-3 text-center position-relative">
+            <span class="popular-badge">Most Popular</span>
+            <img src="/img/domains/frontend.webp" class="domain-img mb-2" loading="lazy"
+              alt="Frontend Developer assessment">
+            <div class="domain-rating" aria-label="Domain rating displayed by Alfido Tech"><span
+                class="stars">★★★★★</span> <span>4.6 / 5</span></div>
+            <h5 class="fw-bold">Frontend Developer</h5>
+            <p class="text-secondary fs-7">HTML, CSS, JavaScript, Responsive UI</p>
+            <a href="quiz/assessment.html?domain=Frontend%20Developer"
+              class="btn btn-danger btn-sm mt-auto align-self-center px-4">Take Test</a>
+          </div>
         </div>
-    </section>
-    <!-- ================= ASSESSMENT CERTIFICATION CONTENT END ================= -->
+        <div class="col-sm-6 col-md-4 col-lg-3 domain-item" data-domain="React.JS Developer">
+          <div class="card card-custom h-100 p-3 text-center position-relative">
+            <span class="popular-badge">Most Popular</span>
+            <img src="/img/domains/react.webp" class="domain-img mb-2" loading="lazy"
+              alt="React.JS Developer assessment">
+            <div class="domain-rating" aria-label="Domain rating displayed by Alfido Tech"><span
+                class="stars">★★★★★</span> <span>4.7 / 5</span></div>
+            <h5 class="fw-bold">React.JS Developer</h5>
+            <p class="text-secondary fs-7">Components, Hooks, State Management</p>
+            <a href="quiz/assessment.html?domain=React.JS%20Developer"
+              class="btn btn-danger btn-sm mt-auto align-self-center px-4">Take Test</a>
+          </div>
+        </div>
+        <div class="col-sm-6 col-md-4 col-lg-3 domain-item" data-domain="MERN Stack Developer">
+          <div class="card card-custom h-100 p-3 text-center position-relative">
+            <span class="popular-badge">Most Popular</span>
+            <img src="/img/domains/mern.webp" class="domain-img mb-2" loading="lazy"
+              alt="MERN Stack Developer assessment">
+            <div class="domain-rating" aria-label="Domain rating displayed by Alfido Tech"><span
+                class="stars">★★★★★</span> <span>4.8 / 5</span></div>
+            <h5 class="fw-bold">MERN Stack Developer</h5>
+            <p class="text-secondary fs-7">MongoDB, Express, React, Node</p>
+            <a href="quiz/assessment.html?domain=MERN%20Stack%20Developer"
+              class="btn btn-danger btn-sm mt-auto align-self-center px-4">Take Test</a>
+          </div>
+        </div>
+        <div class="col-sm-6 col-md-4 col-lg-3 domain-item" data-domain="Python Developer">
+          <div class="card card-custom h-100 p-3 text-center position-relative">
 
+            <img src="/img/domains/python.webp" class="domain-img mb-2" loading="lazy"
+              alt="Python Developer assessment">
+            <div class="domain-rating" aria-label="Domain rating displayed by Alfido Tech"><span
+                class="stars">★★★★★</span> <span>4.4 / 5</span></div>
+            <h5 class="fw-bold">Python Developer</h5>
+            <p class="text-secondary fs-7">Python Basics, OOP, Projects</p>
+            <a href="quiz/assessment.html?domain=Python%20Developer"
+              class="btn btn-danger btn-sm mt-auto align-self-center px-4">Take Test</a>
+          </div>
+        </div>
+        <div class="col-sm-6 col-md-4 col-lg-3 domain-item" data-domain="C / C++ Programming">
+          <div class="card card-custom h-100 p-3 text-center position-relative">
 
+            <img src="/img/domains/cpp.webp" class="domain-img mb-2" loading="lazy"
+              alt="C / C++ Programming assessment">
+            <div class="domain-rating" aria-label="Domain rating displayed by Alfido Tech"><span
+                class="stars">★★★★★</span> <span>3.8 / 5</span></div>
+            <h5 class="fw-bold">C / C++ Programming</h5>
+            <p class="text-secondary fs-7">Logic Building, DSA, OOP</p>
+            <a href="quiz/assessment.html?domain=C%20%2F%20C%2B%2B%20Programming"
+              class="btn btn-danger btn-sm mt-auto align-self-center px-4">Take Test</a>
+          </div>
+        </div>
+        <div class="col-sm-6 col-md-4 col-lg-3 domain-item" data-domain="Java Developer">
+          <div class="card card-custom h-100 p-3 text-center position-relative">
 
+            <img src="/img/domains/java.webp" class="domain-img mb-2" loading="lazy" alt="Java Developer assessment">
+            <div class="domain-rating" aria-label="Domain rating displayed by Alfido Tech"><span
+                class="stars">★★★★★</span> <span>4.3 / 5</span></div>
+            <h5 class="fw-bold">Java Developer</h5>
+            <p class="text-secondary fs-7">Core Java, OOP, Collections</p>
+            <a href="quiz/assessment.html?domain=Java%20Developer"
+              class="btn btn-danger btn-sm mt-auto align-self-center px-4">Take Test</a>
+          </div>
+        </div>
+        <div class="col-sm-6 col-md-4 col-lg-3 domain-item" data-domain=".NET Developer">
+          <div class="card card-custom h-100 p-3 text-center position-relative">
 
+            <img src="/img/domains/dotnet.webp" class="domain-img mb-2" loading="lazy" alt=".NET Developer assessment">
+            <div class="domain-rating" aria-label="Domain rating displayed by Alfido Tech"><span
+                class="stars">★★★★★</span> <span>3.9 / 5</span></div>
+            <h5 class="fw-bold">.NET Developer</h5>
+            <p class="text-secondary fs-7">C#, ASP.NET, MVC</p>
+            <a href="quiz/assessment.html?domain=.NET%20Developer"
+              class="btn btn-danger btn-sm mt-auto align-self-center px-4">Take Test</a>
+          </div>
+        </div>
+        <div class="col-sm-6 col-md-4 col-lg-3 domain-item" data-domain="Data Analytics">
+          <div class="card card-custom h-100 p-3 text-center position-relative">
 
+            <img src="/img/domains/data-analytics.webp" class="domain-img mb-2" loading="lazy"
+              alt="Data Analytics assessment">
+            <div class="domain-rating" aria-label="Domain rating displayed by Alfido Tech"><span
+                class="stars">★★★★★</span> <span>4.2 / 5</span></div>
+            <h5 class="fw-bold">Data Analytics</h5>
+            <p class="text-secondary fs-7">Excel, SQL, Power BI</p>
+            <a href="quiz/assessment.html?domain=Data%20Analytics"
+              class="btn btn-danger btn-sm mt-auto align-self-center px-4">Take Test</a>
+          </div>
+        </div>
+        <div class="col-sm-6 col-md-4 col-lg-3 domain-item" data-domain="Business Analytics">
+          <div class="card card-custom h-100 p-3 text-center position-relative">
 
+            <img src="/img/domains/business-analytics.webp" class="domain-img mb-2" loading="lazy"
+              alt="Business Analytics assessment">
+            <div class="domain-rating" aria-label="Domain rating displayed by Alfido Tech"><span
+                class="stars">★★★★★</span> <span>3.9 / 5</span></div>
+            <h5 class="fw-bold">Business Analytics</h5>
+            <p class="text-secondary fs-7">Business Insights, Reporting</p>
+            <a href="quiz/assessment.html?domain=Business%20Analytics"
+              class="btn btn-danger btn-sm mt-auto align-self-center px-4">Take Test</a>
+          </div>
+        </div>
+        <div class="col-sm-6 col-md-4 col-lg-3 domain-item" data-domain="Data Science">
+          <div class="card card-custom h-100 p-3 text-center position-relative">
+            <span class="popular-badge">Most Popular</span>
+            <img src="/img/domains/data-science.webp" class="domain-img mb-2" loading="lazy"
+              alt="Data Science assessment">
+            <div class="domain-rating" aria-label="Domain rating displayed by Alfido Tech"><span
+                class="stars">★★★★★</span> <span>4.6 / 5</span></div>
+            <h5 class="fw-bold">Data Science</h5>
+            <p class="text-secondary fs-7">Python, Statistics, ML</p>
+            <a href="quiz/assessment.html?domain=Data%20Science"
+              class="btn btn-danger btn-sm mt-auto align-self-center px-4">Take Test</a>
+          </div>
+        </div>
+        <div class="col-sm-6 col-md-4 col-lg-3 domain-item" data-domain="Artificial Intelligence">
+          <div class="card card-custom h-100 p-3 text-center position-relative">
 
-    <!-- Page Content -->
+            <img src="/img/domains/ai.webp" class="domain-img mb-2" loading="lazy"
+              alt="Artificial Intelligence assessment">
+            <div class="domain-rating" aria-label="Domain rating displayed by Alfido Tech"><span
+                class="stars">★★★★★</span> <span>4.3 / 5</span></div>
+            <h5 class="fw-bold">Artificial Intelligence</h5>
+            <p class="text-secondary fs-7">AI, NLP, Computer Vision</p>
+            <a href="quiz/assessment.html?domain=Artificial%20Intelligence"
+              class="btn btn-danger btn-sm mt-auto align-self-center px-4">Take Test</a>
+          </div>
+        </div>
+        <div class="col-sm-6 col-md-4 col-lg-3 domain-item" data-domain="Digital Marketing">
+          <div class="card card-custom h-100 p-3 text-center position-relative">
 
-    <div id="footer"></div>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+            <img src="/img/domains/digital-marketing.webp" class="domain-img mb-2" loading="lazy"
+              alt="Digital Marketing assessment">
+            <div class="domain-rating" aria-label="Domain rating displayed by Alfido Tech"><span
+                class="stars">★★★★★</span> <span>3.8 / 5</span></div>
+            <h5 class="fw-bold">Digital Marketing</h5>
+            <p class="text-secondary fs-7">SEO, Ads, Social Media</p>
+            <a href="quiz/assessment.html?domain=Digital%20Marketing"
+              class="btn btn-danger btn-sm mt-auto align-self-center px-4">Take Test</a>
+          </div>
+        </div>
+        <div class="col-sm-6 col-md-4 col-lg-3 domain-item" data-domain="Machine Learning">
+          <div class="card card-custom h-100 p-3 text-center position-relative">
 
-    <script>
-        document.addEventListener("DOMContentLoaded", () => {
-            const loadHTML = (url, id) =>
-                fetch(url).then(r => r.text())
-                    .then(h => document.getElementById(id).innerHTML = h);
+            <img src="/img/domains/machine-learning.webp" class="domain-img mb-2" loading="lazy"
+              alt="Machine Learning assessment">
+            <div class="domain-rating" aria-label="Domain rating displayed by Alfido Tech"><span
+                class="stars">★★★★★</span> <span>4.4 / 5</span></div>
+            <h5 class="fw-bold">Machine Learning</h5>
+            <p class="text-secondary fs-7">Models, Algorithms</p>
+            <a href="quiz/assessment.html?domain=Machine%20Learning"
+              class="btn btn-danger btn-sm mt-auto align-self-center px-4">Take Test</a>
+          </div>
+        </div>
+        <div class="col-sm-6 col-md-4 col-lg-3 domain-item" data-domain="Cybersecurity">
+          <div class="card card-custom h-100 p-3 text-center position-relative">
 
-            loadHTML("/header.html", "header");
-            loadHTML("/footer.html", "footer");
-        });
-    </script>
+            <img src="/img/domains/cyber.webp" class="domain-img mb-2" loading="lazy" alt="Cybersecurity assessment">
+            <div class="domain-rating" aria-label="Domain rating displayed by Alfido Tech"><span
+                class="stars">★★★★★</span> <span>3.9 / 5</span></div>
+            <h5 class="fw-bold">Cybersecurity</h5>
+            <p class="text-secondary fs-7">Network, Threat Defense</p>
+            <a href="quiz/assessment.html?domain=Cybersecurity"
+              class="btn btn-danger btn-sm mt-auto align-self-center px-4">Take Test</a>
+          </div>
+        </div>
+        <div class="col-sm-6 col-md-4 col-lg-3 domain-item" data-domain="UX / UI Design">
+          <div class="card card-custom h-100 p-3 text-center position-relative">
 
+            <img src="/img/domains/ui-ux.webp" class="domain-img mb-2" loading="lazy" alt="UX / UI Design assessment">
+            <div class="domain-rating" aria-label="Domain rating displayed by Alfido Tech"><span
+                class="stars">★★★★★</span> <span>4.2 / 5</span></div>
+            <h5 class="fw-bold">UX / UI Design</h5>
+            <p class="text-secondary fs-7">Figma, User Research</p>
+            <a href="quiz/assessment.html?domain=UX%20%2F%20UI%20Design"
+              class="btn btn-danger btn-sm mt-auto align-self-center px-4">Take Test</a>
+          </div>
+        </div>
+        <div class="col-sm-6 col-md-4 col-lg-3 domain-item" data-domain="Android Developer">
+          <div class="card card-custom h-100 p-3 text-center position-relative">
 
-    <script>
-        if ("serviceWorker" in navigator) {
-            window.addEventListener("load", () => {
-                navigator.serviceWorker
-                    .register("/sw.js")
-                    .then(() => console.log("Service Worker registered"))
-                    .catch(err => console.log("SW registration failed", err));
-            });
-        }
-    </script>
+            <img src="/img/domains/android.webp" class="domain-img mb-2" loading="lazy"
+              alt="Android Developer assessment">
+            <div class="domain-rating" aria-label="Domain rating displayed by Alfido Tech"><span
+                class="stars">★★★★★</span> <span>3.8 / 5</span></div>
+            <h5 class="fw-bold">Android Developer</h5>
+            <p class="text-secondary fs-7">Android Studio, Kotlin</p>
+            <a href="quiz/assessment.html?domain=Android%20Developer"
+              class="btn btn-danger btn-sm mt-auto align-self-center px-4">Take Test</a>
+          </div>
+        </div>
+        <div class="col-sm-6 col-md-4 col-lg-3 domain-item" data-domain="VLSI">
+          <div class="card card-custom h-100 p-3 text-center position-relative">
 
+            <img src="/img/domains/vlsi.webp" class="domain-img mb-2" loading="lazy" alt="VLSI assessment">
+            <div class="domain-rating" aria-label="Domain rating displayed by Alfido Tech"><span
+                class="stars">★★★★★</span> <span>3.2 / 5</span></div>
+            <h5 class="fw-bold">VLSI</h5>
+            <p class="text-secondary fs-7">Chip Design, HDL</p>
+            <a href="quiz/assessment.html?domain=VLSI" class="btn btn-danger btn-sm mt-auto align-self-center px-4">Take
+              Test</a>
+          </div>
+        </div>
+        <div class="col-sm-6 col-md-4 col-lg-3 domain-item" data-domain="Embedded Systems">
+          <div class="card card-custom h-100 p-3 text-center position-relative">
 
+            <img src="/img/domains/embedded.webp" class="domain-img mb-2" loading="lazy"
+              alt="Embedded Systems assessment">
+            <div class="domain-rating" aria-label="Domain rating displayed by Alfido Tech"><span
+                class="stars">★★★★★</span> <span>3.9 / 5</span></div>
+            <h5 class="fw-bold">Embedded Systems</h5>
+            <p class="text-secondary fs-7">Microcontrollers, IoT</p>
+            <a href="quiz/assessment.html?domain=Embedded%20Systems"
+              class="btn btn-danger btn-sm mt-auto align-self-center px-4">Take Test</a>
+          </div>
+        </div>
+        <div class="col-sm-6 col-md-4 col-lg-3 domain-item" data-domain="Cloud Computing">
+          <div class="card card-custom h-100 p-3 text-center position-relative">
+            <span class="popular-badge">Most Popular</span>
+            <img src="/img/domains/cloud.webp" class="domain-img mb-2" loading="lazy" alt="Cloud Computing assessment">
+            <div class="domain-rating" aria-label="Domain rating displayed by Alfido Tech"><span
+                class="stars">★★★★★</span> <span>4.5 / 5</span></div>
+            <h5 class="fw-bold">Cloud Computing</h5>
+            <p class="text-secondary fs-7">AWS, Azure, GCP</p>
+            <a href="quiz/assessment.html?domain=Cloud%20Computing"
+              class="btn btn-danger btn-sm mt-auto align-self-center px-4">Take Test</a>
+          </div>
+        </div>
+        <div class="col-sm-6 col-md-4 col-lg-3 domain-item" data-domain="DevOps">
+          <div class="card card-custom h-100 p-3 text-center position-relative">
+            <span class="popular-badge">Most Popular</span>
+            <img src="/img/domains/devops.webp" class="domain-img mb-2" loading="lazy" alt="DevOps assessment">
+            <div class="domain-rating" aria-label="Domain rating displayed by Alfido Tech"><span
+                class="stars">★★★★★</span> <span>4.6 / 5</span></div>
+            <h5 class="fw-bold">DevOps</h5>
+            <p class="text-secondary fs-7">CI/CD, Docker, Kubernetes</p>
+            <a href="quiz/assessment.html?domain=DevOps"
+              class="btn btn-danger btn-sm mt-auto align-self-center px-4">Take Test</a>
+          </div>
+        </div>
+      </div>
+      <p id="noResults" class="text-center mt-4" hidden>No matching domains found.</p>
+      <div class="row text-center mt-5">
+        <div class="col-12"><a href="internProfile.html" class="btn btn-lg btn-danger fw-bold px-5 py-2 rounded-pill">Go
+            To Your Profile</a></div>
+      </div>
+    </div>
+  </section>
+  <div id="footer"></div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => { const load = (url, id) => fetch(url).then(r => { if (!r.ok) throw Error('Could not load ' + url); return r.text() }).then(h => document.getElementById(id).innerHTML = h).catch(console.warn); load('/header.html', 'header'); load('/footer.html', 'footer'); const s = document.getElementById('domainSearch'), cards = [...document.querySelectorAll('.domain-item')], status = document.getElementById('domainsStatus'); s.addEventListener('input', () => { const q = s.value.toLocaleLowerCase().trim(); let count = 0; cards.forEach(c => { const ok = c.textContent.toLocaleLowerCase().includes(q); c.hidden = !ok; if (ok) count++ }); document.getElementById('noResults').hidden = count !== 0; status.textContent = count + ' of 20 domains' }); }); if ('serviceWorker' in navigator) { window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(console.warn)) }</script>
 </body>
 
 </html>
