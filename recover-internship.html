@@ -5,7 +5,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Recover Internship Certificate | Alfido Tech</title>
-    <meta name="description" content="Alfido Tech internship certificate portal">
+    <meta name="description" content="Recover a paid Alfido Tech internship certificate without repaying.">
     <style>
         * {
             box-sizing: border-box
@@ -364,6 +364,170 @@
                 padding-bottom: 48px
             }
         }
+
+        /* Glossy red brand refresh */
+        body {
+            background: #fff6f6;
+            color: #25212a
+        }
+
+        header {
+            border-bottom: 1px solid #f0d6d9;
+            padding-top: 14px;
+            padding-bottom: 14px
+        }
+
+        nav a {
+            color: #a71026
+        }
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+            isolation: isolate;
+            background: radial-gradient(ellipse at 86% 4%, #ff899966 0, transparent 48%), linear-gradient(125deg, #79091b 0%, #c10e2c 48%, #ed2944 75%, #a00920 100%);
+            border-bottom: 3px solid #e8b96c;
+            padding-top: 64px;
+            padding-bottom: 74px
+        }
+
+        .hero:before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            background: linear-gradient(155deg, #ffffff19 0%, #ffffff08 37%, transparent 38%), repeating-radial-gradient(ellipse at 105% 115%, transparent 0 23px, #ffffff12 24px 25px, transparent 26px 36px);
+            pointer-events: none
+        }
+
+        .hero h1 {
+            max-width: 850px;
+            font-size: clamp(34px, 5vw, 63px);
+            letter-spacing: -1.8px
+        }
+
+        .hero p {
+            color: #fff1f2;
+            font-size: 17px
+        }
+
+        .hero .eyebrow {
+            color: #ffe0a5
+        }
+
+        .card {
+            border-color: #eed9dd;
+            box-shadow: 0 12px 35px #7a102010
+        }
+
+        .eyebrow {
+            color: #a51a2c
+        }
+
+        h2 {
+            color: #301820
+        }
+
+        input,
+        select {
+            border-color: #e2cbd0;
+            background: #fffdfd
+        }
+
+        input[readonly] {
+            background: #fff1f2
+        }
+
+        input:focus,
+        select:focus {
+            outline-color: #b51629
+        }
+
+        button {
+            background: linear-gradient(180deg, #de2842 0%, #b50e29 52%, #970b21 100%);
+            border: 1px solid #a20d24;
+            box-shadow: inset 0 1px 0 #ffffff45, 0 5px 14px #a80d2529
+        }
+
+        button:hover {
+            background: linear-gradient(180deg, #ed3450, #a50c23)
+        }
+
+        .side {
+            background: radial-gradient(ellipse at top right, #f85b6555, transparent 58%), linear-gradient(150deg, #9b0b20, #67091b);
+            border-color: #a3172e
+        }
+
+        .side h2 {
+            color: white
+        }
+
+        .side p {
+            color: #ffe5e8
+        }
+
+        .side .eyebrow,
+        .side a,
+        .num {
+            color: #ffe1a6
+        }
+
+        .side hr {
+            border: 0;
+            border-top: 1px solid #ffffff33
+        }
+
+        .fee {
+            background: linear-gradient(120deg, #fff9e9, #fff0ed);
+            border-color: #e8c8a1;
+            color: #8e1928
+        }
+
+        .status {
+            background: #fff0f2;
+            color: #65202d
+        }
+
+        footer {
+            color: #85646b
+        }
+
+        .hero-cta {
+            display: inline-block;
+            margin-top: 21px;
+            background: white;
+            color: #a41128;
+            border-radius: 9px;
+            padding: 11px 19px;
+            font-weight: 750;
+            box-shadow: 0 5px 20px #63091c44
+        }
+
+        .hero-cta:hover {
+            text-decoration: none;
+            background: #fff1f2
+        }
+
+        @media(max-width:760px) {
+            .hero {
+                padding-top: 36px;
+                padding-bottom: 52px
+            }
+
+            .hero h1 {
+                letter-spacing: -1px
+            }
+
+            .hero p {
+                font-size: 15px
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            * {
+                scroll-behavior: auto !important
+            }
+        }
     </style>
 </head>
 
@@ -376,33 +540,31 @@
     <section class="hero">
         <div class="eyebrow">Alfido Tech / Credential Services</div>
         <h1>Recover Internship Certificate</h1>
-        <p>Official digital credential portal · Alfido Tech</p>
+        <p>Already paid? Check your certificate and download without paying again.</p>
     </section>
     <main>
-        <div class="layout">
-            <div class="card">
-                <div class="eyebrow">Credential recovery</div>
-                <h2>Find your certificate</h2>
-                <p class="muted">Enter the details used during registration.</p>
-                <form id="form"><label>Registration ID<input name="registration_id" required></label><label>Registered
-                        email<input name="email" type="email" required></label><button>Recover certificate</button>
-                </form>
-                <p id="message" class="status" role="status"></p>
-                <div id="result"></div>
-            </div>
-            <aside class="card side">
-                <div class="eyebrow">Need your PDF again?</div>
-                <h2>Access your issued credential.</h2>
-                <p>Use your registration ID and registered email to check your certificate status and retrieve the PDF
-                    when issued.</p>
-                <p><a href="/internship-certificate.html">Return to certificate application</a></p>
-            </aside>
-        </div>
+        <section class="card" style="max-width:750px;margin:auto">
+            <h2>Find your registration</h2>
+            <p>Enter the registration ID and email used at registration. Do not submit a second payment.</p>
+            <form id="recover">
+                <div class="grid"><label>Registration ID<input name="registration_id" required
+                            placeholder="ATREG-..."></label><label>Registered email<input name="email" type="email"
+                            required></label></div><button id="submit">Recover / Retry Download</button>
+            </form>
+            <p id="message" class="status" role="status"></p>
+            <pre id="details"></pre>
+            <div id="result"></div><button id="check" hidden>Refresh Status / Retry Download</button>
+        </section>
     </main>
-    <footer>Alfido Tech &nbsp; · &nbsp; Digital Credential Services &nbsp; · &nbsp; <a
-            href="https://www.alfidotech.com/">Official website</a></footer>
-    <script>const API = 'https://certificate.alfidotech.com'; const $ = id => document.getElementById(id); async function api(path, body, secret) { const r = await fetch(API + path, { method: body === undefined ? 'GET' : 'POST', headers: { ...(body === undefined ? {} : { 'Content-Type': 'application/json' }), ...(secret ? { Authorization: 'Bearer ' + secret } : {}) }, ...(body === undefined ? {} : { body: JSON.stringify(body) }) }); const d = await r.json(); if (!r.ok) throw Error(d.error || 'Request failed'); return d } function msg(t) { $('message').textContent = t } function links(d) { $('result').replaceChildren(); if (d.certificate_status === 'issued' && /^ATIC-\d{4}-[A-F0-9]{16}$/.test(d.certificate_id)) { for (const [label, suffix] of [['Verify certificate', ''], ['Download PDF', '/pdf?download=1']]) { const a = document.createElement('a'); a.href = API + '/internship/verify/' + d.certificate_id + suffix; a.textContent = label; a.style.marginRight = '20px'; $('result').append(a) } } }
-        $('form').onsubmit = async e => { e.preventDefault(); $('result').replaceChildren(); try { const proof = Object.fromEntries(new FormData(e.target)); const s = await api('/internship/status', proof); if (s.payment_status !== 'paid') { sessionStorage.setItem('alfido-internship', JSON.stringify(proof)); const a = document.createElement('a'); a.href = '/internship-certificate.html'; a.textContent = 'Continue existing registration'; $('result').append(a); msg(s.payment_ready ? 'Completion verified. Continue to payment or check an existing payment.' : 'Registration found. Awaiting completion verification.'); return; } const d = await api('/internship/recover', proof); links(d); msg(d.certificate_status === 'issued' ? 'Certificate recovered.' : 'Certificate generation pending. Try again shortly.') } catch (e) { msg(e.message) } };</script>
+    <footer>Alfido Tech · Digital Credential Services</footer>
+    <script>
+        const API = 'https://certificate.alfidotech.com'; const $ = id => document.getElementById(id); let record = null;
+        async function api(path, body) { const r = await fetch(API + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }); const d = await r.json(); if (!r.ok) throw Error(d.error || d.message || 'Request failed'); return d; }
+        function render(d) { $('details').textContent = ['Registration ID: ' + (d.registration_id || ''), 'Candidate ID: ' + (d.candidate_id || ''), 'Certificate ID: ' + (d.certificate_id || ''), 'Payment: ' + (d.payment_status || ''), 'Certificate: ' + (d.certificate_status || '')].join('\\n'); $('result').replaceChildren(); $('check').hidden = false; if (d.certificate_status === 'issued' && /^ATIC-\\d{4}-[A-F0-9]{16}$/.test(d.certificate_id)) { const base = API + '/internship/verify/' + d.certificate_id; for (const [title, url] of [['Download PDF', base + '/pdf?download=1'], ['Verify Certificate', base]]) { const a = document.createElement('a'); a.textContent = title; a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer'; $('result').append(a); } $('message').textContent = 'Certificate is ready. Download it below.'; } else if (d.payment_status === 'paid') $('message').textContent = 'Payment received; certificate pending. Use retry. Do not pay again.'; else $('message').textContent = 'Payment not completed on this registration.'; }
+        async function check() { if (!record) return; try { const status = await api('/internship/status', record); render(status); if (status.certificate_status !== 'issued' && status.payment_status === 'paid') { try { render(await api('/internship/recover', record)); } catch (e) { $('message').textContent = 'Payment is already received. ' + e.message + ' Contact support with your registration ID; do not pay again.'; } } } catch (e) { $('message').textContent = e.message; } }
+        $('recover').onsubmit = async e => { e.preventDefault(); record = Object.fromEntries(new FormData(e.target)); sessionStorage.setItem('alfido-internship', JSON.stringify(record)); $('submit').disabled = true; try { await check(); } finally { $('submit').disabled = false; } };
+        $('check').onclick = check; try { const saved = JSON.parse(sessionStorage.getItem('alfido-internship') || 'null'); if (saved) { record = saved; $('recover').elements.registration_id.value = saved.registration_id; $('recover').elements.email.value = saved.email; check(); } } catch (e) { }
+    </script>
 </body>
 
 </html>
