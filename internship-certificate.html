@@ -364,6 +364,170 @@
                 padding-bottom: 48px
             }
         }
+
+        /* Glossy red brand refresh */
+        body {
+            background: #fff6f6;
+            color: #25212a
+        }
+
+        header {
+            border-bottom: 1px solid #f0d6d9;
+            padding-top: 14px;
+            padding-bottom: 14px
+        }
+
+        nav a {
+            color: #a71026
+        }
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+            isolation: isolate;
+            background: radial-gradient(ellipse at 86% 4%, #ff899966 0, transparent 48%), linear-gradient(125deg, #79091b 0%, #c10e2c 48%, #ed2944 75%, #a00920 100%);
+            border-bottom: 3px solid #e8b96c;
+            padding-top: 64px;
+            padding-bottom: 74px
+        }
+
+        .hero:before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            background: linear-gradient(155deg, #ffffff19 0%, #ffffff08 37%, transparent 38%), repeating-radial-gradient(ellipse at 105% 115%, transparent 0 23px, #ffffff12 24px 25px, transparent 26px 36px);
+            pointer-events: none
+        }
+
+        .hero h1 {
+            max-width: 850px;
+            font-size: clamp(34px, 5vw, 63px);
+            letter-spacing: -1.8px
+        }
+
+        .hero p {
+            color: #fff1f2;
+            font-size: 17px
+        }
+
+        .hero .eyebrow {
+            color: #ffe0a5
+        }
+
+        .card {
+            border-color: #eed9dd;
+            box-shadow: 0 12px 35px #7a102010
+        }
+
+        .eyebrow {
+            color: #a51a2c
+        }
+
+        h2 {
+            color: #301820
+        }
+
+        input,
+        select {
+            border-color: #e2cbd0;
+            background: #fffdfd
+        }
+
+        input[readonly] {
+            background: #fff1f2
+        }
+
+        input:focus,
+        select:focus {
+            outline-color: #b51629
+        }
+
+        button {
+            background: linear-gradient(180deg, #de2842 0%, #b50e29 52%, #970b21 100%);
+            border: 1px solid #a20d24;
+            box-shadow: inset 0 1px 0 #ffffff45, 0 5px 14px #a80d2529
+        }
+
+        button:hover {
+            background: linear-gradient(180deg, #ed3450, #a50c23)
+        }
+
+        .side {
+            background: radial-gradient(ellipse at top right, #f85b6555, transparent 58%), linear-gradient(150deg, #9b0b20, #67091b);
+            border-color: #a3172e
+        }
+
+        .side h2 {
+            color: white
+        }
+
+        .side p {
+            color: #ffe5e8
+        }
+
+        .side .eyebrow,
+        .side a,
+        .num {
+            color: #ffe1a6
+        }
+
+        .side hr {
+            border: 0;
+            border-top: 1px solid #ffffff33
+        }
+
+        .fee {
+            background: linear-gradient(120deg, #fff9e9, #fff0ed);
+            border-color: #e8c8a1;
+            color: #8e1928
+        }
+
+        .status {
+            background: #fff0f2;
+            color: #65202d
+        }
+
+        footer {
+            color: #85646b
+        }
+
+        .hero-cta {
+            display: inline-block;
+            margin-top: 21px;
+            background: white;
+            color: #a41128;
+            border-radius: 9px;
+            padding: 11px 19px;
+            font-weight: 750;
+            box-shadow: 0 5px 20px #63091c44
+        }
+
+        .hero-cta:hover {
+            text-decoration: none;
+            background: #fff1f2
+        }
+
+        @media(max-width:760px) {
+            .hero {
+                padding-top: 36px;
+                padding-bottom: 52px
+            }
+
+            .hero h1 {
+                letter-spacing: -1px
+            }
+
+            .hero p {
+                font-size: 15px
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            * {
+                scroll-behavior: auto !important
+            }
+        }
     </style>
     <script src="https://sdk.cashfree.com/js/v3/cashfree.js"></script>
 </head>
@@ -377,12 +541,13 @@
     <section class="hero">
         <div class="eyebrow">Alfido Tech / Credential Services</div>
         <h1>Internship Completion Certificate</h1>
-        <p>Official digital credential portal · Alfido Tech</p>
+        <p>Official digital credential portal · Alfido Tech</p><a class="hero-cta" href="#application">Apply for
+            certificate →</a>
     </section>
     <main>
         <div class="layout">
             <div>
-                <div class="card">
+                <div class="card" id="application">
                     <div class="eyebrow">Application / 01</div>
                     <h2>Apply for your internship certificate</h2>
                     <p>Register now, even if your internship is ongoing. Payment and certificate issuance require a
