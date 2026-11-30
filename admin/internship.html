@@ -1,2 +1,421 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Internship Admin Dashboard | Alfido Tech</title><meta name="description" content="Alfido Tech internship certificate portal"><style>*{box-sizing:border-box}body{margin:0;background:#f3f5f8;color:#14243b;font:16px/1.55 system-ui}header{background:white;padding:18px max(5%,20px);border-bottom:1px solid #ddd}header img{width:180px}nav{float:right}a{color:#a91628}section.hero{background:#14243b;color:white;padding:35px 6%;border-bottom:4px solid #c49a4a}h1{margin:0;font-size:clamp(26px,4vw,40px)}main{max-width:1050px;margin:25px auto;padding:0 18px}.card{background:white;border:1px solid #dce2ea;border-radius:14px;padding:24px;margin-bottom:20px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}label{display:block;font-weight:600}input,select,button{font:inherit;padding:11px;border:1px solid #b9c3d0;border-radius:7px;width:100%;margin-top:5px}button{background:#b51629;color:white;border:0;font-weight:700;cursor:pointer}button:disabled{opacity:.5}small{color:#596b80}pre{white-space:pre-wrap;overflow-wrap:anywhere}table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:10px;border-bottom:1px solid #ddd;text-align:left}footer{text-align:center;padding:20px;color:#596b80}@media(max-width:650px){.grid{grid-template-columns:1fr}nav{float:none}}</style><meta name="robots" content="noindex,nofollow"></head><body><header><a href="https://www.alfidotech.com/"><img src="https://www.alfidotech.com/img/nav-bar.png" alt="Alfido Tech"></a><nav><a href="/internship-certificate.html">Certificate</a> · <a href="/recover-internship.html">Recovery</a></nav></header><section class="hero"><h1>Internship Admin Dashboard</h1><p>Official Alfido Tech credential portal</p></section><main><div class="card"><label>Admin secret<input id="secret" type="password" autocomplete="off"></label><button id="load">Load dashboard</button><p id="message" role="status"></p><pre id="totals"></pre></div><div class="card"><label>Search<input id="search" placeholder="Name, email, ID"></label><button id="export">Export loaded records CSV</button><div style="overflow:auto"><table><thead><tr><th>Name / Email</th><th>Certificate ID</th><th>Payment</th><th>Certificate</th><th>Action</th></tr></thead><tbody id="rows"></tbody></table></div></div></main><footer>Alfido Tech · Secure credential services</footer><script>const API='https://certificate.alfidotech.com';const $=id=>document.getElementById(id);async function api(path,body,secret){const r=await fetch(API+path,{method:body===undefined?'GET':'POST',headers:{...(body===undefined?{}:{'Content-Type':'application/json'}),...(secret?{Authorization:'Bearer '+secret}:{})},...(body===undefined?{}:{body:JSON.stringify(body)})});const d=await r.json();if(!r.ok)throw Error(d.error||'Request failed');return d}function msg(t){$('message').textContent=t}function links(d){$('result').replaceChildren();if(d.certificate_status==='issued'&&/^ATIC-\d{4}-[A-F0-9]{16}$/.test(d.certificate_id)){for(const [label,suffix] of [['Verify certificate',''],['Download PDF','/pdf?download=1']]){const a=document.createElement('a');a.href=API+'/internship/verify/'+d.certificate_id+suffix;a.textContent=label;a.style.marginRight='20px';$('result').append(a)}}}
-let rows=[];function render(){const q=$('search').value.toLowerCase();$('rows').replaceChildren();for(const r of rows.filter(r=>[r.full_name,r.email,r.certificate_id,r.candidate_id].some(x=>String(x).toLowerCase().includes(q)))){const tr=$('rows').insertRow();for(const x of [r.full_name+' / '+r.email,r.certificate_id,r.payment_status,r.certificate_status])tr.insertCell().textContent=x;const cell=tr.insertCell();if(r.certificate_status==='issued'&&/^ATIC-\d{4}-[A-F0-9]{16}$/.test(r.certificate_id)){const a=document.createElement('a');a.href=API+'/internship/verify/'+r.certificate_id+'/pdf?download=1';a.textContent='Download PDF';cell.append(a)}else{const b=document.createElement('button');b.textContent='Retry / verify';b.onclick=async()=>{try{await api('/admin/internship/retry',{certificate_id:r.certificate_id},$('secret').value);await load()}catch(e){msg(e.message)}};cell.append(b)}}}async function load(){try{const d=await api('/admin/internship/list',undefined,$('secret').value);rows=d.rows;$('totals').textContent='Registrations: '+d.totals.total+' | Paid: '+(d.totals.paid||0)+' | Issued: '+(d.totals.issued||0)+' | Revenue: ₹'+d.totals.revenue_paise/100;render();msg('Loaded '+rows.length+' records (maximum 500).')}catch(e){rows=[];render();$('totals').textContent='';msg(e.message)}}$('load').onclick=load;$('search').oninput=render;$('export').onclick=()=>{if(!rows.length)return;const keys=['full_name','email','candidate_id','certificate_id','domain','payment_status','certificate_status','amount_paise'];const quote=v=>'"'+String(v??'').replace(/^[=+@\-\t\r]/,"'$&").replaceAll('"','""')+'"';const blob=new Blob([keys.join(',')+'\n'+rows.map(r=>keys.map(k=>quote(r[k])).join(',')).join('\n')],{type:'text/csv'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='internship-records.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};</script></body></html>
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Internship Admin Dashboard | Alfido Tech</title>
+    <meta name="description" content="Alfido Tech internship certificate portal">
+    <style>
+        * {
+            box-sizing: border-box
+        }
+
+        [hidden] {
+            display: none !important
+        }
+
+        body {
+            margin: 0;
+            background: #f4f6fa;
+            color: #15243b;
+            font: 15px/1.65 system-ui, -apple-system, sans-serif
+        }
+
+        header {
+            background: white;
+            border-bottom: 1px solid #e1e6ef;
+            padding: 18px max(5%, 20px);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px
+        }
+
+        header img {
+            width: 180px;
+            display: block
+        }
+
+        nav {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            font-size: 13px;
+            font-weight: 650
+        }
+
+        a {
+            color: #a7192c;
+            text-decoration: none
+        }
+
+        a:hover {
+            text-decoration: underline
+        }
+
+        .hero {
+            background: radial-gradient(ellipse at 90% 0%, #304866, transparent 65%), #101e34;
+            color: white;
+            padding: 44px max(5%, 24px) 58px;
+            border-bottom: 3px solid #c5a064
+        }
+
+        .eyebrow {
+            font-size: 11px;
+            letter-spacing: 2px;
+            font-weight: 750;
+            text-transform: uppercase;
+            color: #b58a43
+        }
+
+        .hero .eyebrow {
+            color: #e6c88c
+        }
+
+        h1 {
+            margin: 8px 0;
+            font-size: clamp(28px, 4vw, 44px);
+            line-height: 1.15;
+            letter-spacing: -1.3px
+        }
+
+        .hero p {
+            color: #c9d5e6;
+            margin: 10px 0 0
+        }
+
+        main {
+            max-width: 1180px;
+            margin: -24px auto 32px;
+            padding: 0 22px;
+            position: relative
+        }
+
+        .card {
+            background: white;
+            border: 1px solid #e0e5ed;
+            border-radius: 18px;
+            padding: 28px;
+            margin-bottom: 22px;
+            box-shadow: 0 12px 35px #13243b0b
+        }
+
+        h2 {
+            font-size: 23px;
+            letter-spacing: -.5px;
+            margin: 5px 0 8px
+        }
+
+        h3 {
+            margin: 8px 0
+        }
+
+        .muted,
+        small {
+            color: #63748a
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 19px
+        }
+
+        label {
+            display: block;
+            font-weight: 650;
+            font-size: 13px
+        }
+
+        input,
+        select,
+        button {
+            font: inherit;
+            padding: 13px 14px;
+            border: 1px solid #cdd6e2;
+            border-radius: 9px;
+            width: 100%;
+            margin-top: 6px
+        }
+
+        input,
+        select {
+            background: #fbfcfe;
+            color: #14243b;
+            min-width: 0
+        }
+
+        input:focus,
+        select:focus {
+            outline: 2px solid #b58a43;
+            outline-offset: 1px
+        }
+
+        input[readonly] {
+            background: #eef2f7
+        }
+
+        button {
+            background: #b51629;
+            color: white;
+            border: 0;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 12px #b5162920
+        }
+
+        button:hover {
+            background: #941123
+        }
+
+        button:disabled {
+            opacity: .5;
+            cursor: not-allowed
+        }
+
+        button:focus-visible,
+        a:focus-visible {
+            outline: 3px solid #c5a064;
+            outline-offset: 3px
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+            gap: 22px;
+            align-items: start
+        }
+
+        .side {
+            background: #13243b;
+            color: white;
+            border-color: #263a55
+        }
+
+        .side p {
+            color: #c5d2e2
+        }
+
+        .side .eyebrow {
+            color: #e6c88c
+        }
+
+        .side a {
+            color: #f2d49b
+        }
+
+        .step {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            margin: 18px 0
+        }
+
+        .num {
+            flex: none;
+            width: 30px;
+            height: 30px;
+            border: 1px solid #b58a43;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            color: #e6c88c;
+            font-weight: 700
+        }
+
+        .fee {
+            background: #f8f4eb;
+            border: 1px solid #e7d9bb;
+            border-radius: 12px;
+            padding: 16px;
+            margin: 22px 0;
+            color: #77541e;
+            font-size: 21px
+        }
+
+        .status {
+            background: #f1f5fa;
+            border-radius: 10px;
+            padding: 13px;
+            overflow-wrap: anywhere
+        }
+
+        .status:empty {
+            display: none
+        }
+
+        pre {
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            font: 13px/1.7 ui-monospace, monospace
+        }
+
+        #result a {
+            display: inline-block;
+            background: #eaf3ee;
+            color: #185c3c;
+            padding: 10px 14px;
+            border-radius: 8px;
+            margin: 8px 8px 8px 0 !important
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            font-size: 13px
+        }
+
+        td,
+        th {
+            padding: 15px 12px;
+            border-bottom: 1px solid #e5eaf1;
+            text-align: left
+        }
+
+        th {
+            background: #f2f5f9;
+            color: #53647a;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: .5px
+        }
+
+        td button {
+            font-size: 12px;
+            white-space: nowrap
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 14px;
+            margin: 20px 0
+        }
+
+        .stat {
+            background: #f5f7fb;
+            border: 1px solid #e2e8f0;
+            padding: 17px;
+            border-radius: 12px
+        }
+
+        .stat span {
+            display: block;
+            color: #63748a;
+            font-size: 12px
+        }
+
+        .stat strong {
+            display: block;
+            font-size: 25px;
+            overflow-wrap: anywhere
+        }
+
+        .toolbar {
+            display: grid;
+            grid-template-columns: 1fr 230px;
+            gap: 16px;
+            align-items: end
+        }
+
+        .empty {
+            text-align: center;
+            color: #63748a;
+            padding: 28px
+        }
+
+        footer {
+            text-align: center;
+            padding: 22px;
+            color: #63748a;
+            font-size: 13px
+        }
+
+        @media(max-width:760px) {
+
+            .layout,
+            .grid,
+            .toolbar {
+                grid-template-columns: 1fr
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, minmax(0, 1fr))
+            }
+
+            header {
+                flex-wrap: wrap
+            }
+
+            header img {
+                width: 145px
+            }
+
+            .card {
+                padding: 20px
+            }
+
+            main {
+                padding: 0 14px
+            }
+
+            .hero {
+                padding-bottom: 48px
+            }
+        }
+    </style>
+    <meta name="robots" content="noindex,nofollow">
+</head>
+
+<body>
+    <header><a href="https://www.alfidotech.com/"><img src="https://www.alfidotech.com/img/nav-bar.png"
+                alt="Alfido Tech"></a>
+        <nav><a href="/internship-certificate.html">Certificate</a> · <a href="/recover-internship.html">Recovery</a>
+        </nav>
+    </header>
+    <section class="hero">
+        <div class="eyebrow">Alfido Tech / Credential Services</div>
+        <h1>Internship Admin Dashboard</h1>
+        <p>Official digital credential portal · Alfido Tech</p>
+    </section>
+    <main>
+        <div class="card">
+            <div class="eyebrow">Restricted access</div>
+            <h2>Administrator access</h2><label>Admin secret<input id="secret" type="password"
+                    autocomplete="off"></label><button id="load">Load dashboard</button>
+            <p id="message" class="status" role="status"></p>
+            <div id="totals" class="stats"></div>
+        </div>
+        <div class="card">
+            <div class="eyebrow">Certificate management</div>
+            <h2>Internship records</h2>
+            <div class="toolbar"><label>Search<input id="search" placeholder="Name, email, ID"></label><button
+                    id="export">Export loaded records CSV</button></div>
+            <div style="overflow:auto">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name / Email</th>
+                            <th>Certificate ID</th>
+                            <th>Payment</th>
+                            <th>Certificate</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="rows">
+                        <tr>
+                            <td colspan="5" class="empty">Load dashboard to view records.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+    <footer>Alfido Tech &nbsp; · &nbsp; Digital Credential Services &nbsp; · &nbsp; <a
+            href="https://www.alfidotech.com/">Official website</a></footer>
+    <script>const API = 'https://certificate.alfidotech.com'; const $ = id => document.getElementById(id); async function api(path, body, secret) { const r = await fetch(API + path, { method: body === undefined ? 'GET' : 'POST', headers: { ...(body === undefined ? {} : { 'Content-Type': 'application/json' }), ...(secret ? { Authorization: 'Bearer ' + secret } : {}) }, ...(body === undefined ? {} : { body: JSON.stringify(body) }) }); const d = await r.json(); if (!r.ok) throw Error(d.error || 'Request failed'); return d } function msg(t) { $('message').textContent = t } function links(d) { $('result').replaceChildren(); if (d.certificate_status === 'issued' && /^ATIC-\d{4}-[A-F0-9]{16}$/.test(d.certificate_id)) { for (const [label, suffix] of [['Verify certificate', ''], ['Download PDF', '/pdf?download=1']]) { const a = document.createElement('a'); a.href = API + '/internship/verify/' + d.certificate_id + suffix; a.textContent = label; a.style.marginRight = '20px'; $('result').append(a) } } }
+        let rows = []; function render() { const q = $('search').value.toLowerCase(); $('rows').replaceChildren(); for (const r of rows.filter(r => [r.full_name, r.email, r.certificate_id, r.candidate_id].some(x => String(x).toLowerCase().includes(q)))) { const tr = $('rows').insertRow(); for (const x of [r.full_name + ' / ' + r.email, r.certificate_id, r.payment_status, r.certificate_status]) tr.insertCell().textContent = x; const cell = tr.insertCell(); if (r.certificate_status === 'issued' && /^ATIC-\d{4}-[A-F0-9]{16}$/.test(r.certificate_id)) { const a = document.createElement('a'); a.href = API + '/internship/verify/' + r.certificate_id + '/pdf?download=1'; a.textContent = 'Download PDF'; cell.append(a) } else { const b = document.createElement('button'); b.textContent = 'Retry / verify'; b.onclick = async () => { try { await api('/admin/internship/retry', { certificate_id: r.certificate_id }, $('secret').value); await load() } catch (e) { msg(e.message) } }; cell.append(b) } } if (!$('rows').rows.length) { const td = $('rows').insertRow().insertCell(); td.colSpan = 5; td.className = 'empty'; td.textContent = 'No matching records.' } } async function load() { try { const d = await api('/admin/internship/list', undefined, $('secret').value); rows = d.rows; $('totals').replaceChildren(); for (const [label, value] of [['Registrations', d.totals.total], ['Paid', d.totals.paid || 0], ['Issued', d.totals.issued || 0], ['Revenue', '₹' + Number(d.totals.revenue_paise || 0) / 100]]) { const card = document.createElement('div'); card.className = 'stat'; const l = document.createElement('span'), v = document.createElement('strong'); l.textContent = label; v.textContent = value; card.append(l, v); $('totals').append(card) }; render(); msg('Loaded ' + rows.length + ' records (maximum 500).') } catch (e) { rows = []; render(); $('totals').textContent = ''; msg(e.message) } } $('load').onclick = load; $('search').oninput = render; $('export').onclick = () => { if (!rows.length) return; const keys = ['full_name', 'email', 'candidate_id', 'certificate_id', 'domain', 'payment_status', 'certificate_status', 'amount_paise']; const quote = v => '"' + String(v ?? '').replace(/^[=+@\-\t\r]/, "'$&").replaceAll('"', '""') + '"'; const blob = new Blob([keys.join(',') + '\n' + rows.map(r => keys.map(k => quote(r[k])).join(',')).join('\n')], { type: 'text/csv' }); const url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = 'internship-records.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000) };</script>
+</body>
+
+</html>
