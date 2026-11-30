@@ -1,12 +1,4 @@
-<!doctype html>
-<html lang="en">
-
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Recover Internship Certificate | Alfido Tech</title>
-    <meta name="description" content="Recover a paid Alfido Tech internship certificate without repaying.">
-    <style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Recover Internship Certificate | Alfido Tech</title><meta name="description" content="Recover a paid Alfido Tech internship certificate without repaying."><style>
         * {
             box-sizing: border-box
         }
@@ -528,43 +520,16 @@
                 scroll-behavior: auto !important
             }
         }
-    </style>
-</head>
-
-<body>
-    <header><a href="https://www.alfidotech.com/"><img src="https://www.alfidotech.com/img/nav-bar.png"
-                alt="Alfido Tech"></a>
-        <nav><a href="/internship-certificate.html">Certificate</a> · <a href="/recover-internship.html">Recovery</a>
-        </nav>
-    </header>
-    <section class="hero">
-        <div class="eyebrow">Alfido Tech / Credential Services</div>
-        <h1>Recover Internship Certificate</h1>
-        <p>Already paid? Check your certificate and download without paying again.</p>
-    </section>
-    <main>
-        <section class="card" style="max-width:750px;margin:auto">
-            <h2>Find your registration</h2>
-            <p>Enter the registration ID and email used at registration. Do not submit a second payment.</p>
-            <form id="recover">
-                <div class="grid"><label>Registration ID<input name="registration_id" required
-                            placeholder="ATREG-..."></label><label>Registered email<input name="email" type="email"
-                            required></label></div><button id="submit">Recover / Retry Download</button>
-            </form>
-            <p id="message" class="status" role="status"></p>
-            <pre id="details"></pre>
-            <div id="result"></div><button id="check" hidden>Refresh Status / Retry Download</button>
-        </section>
-    </main>
-    <footer>Alfido Tech · Digital Credential Services</footer>
-    <script>
-        const API = 'https://certificate.alfidotech.com'; const $ = id => document.getElementById(id); let record = null;
-        async function api(path, body) { const r = await fetch(API + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }); const d = await r.json(); if (!r.ok) throw Error(d.error || d.message || 'Request failed'); return d; }
-        function render(d) { $('details').textContent = ['Registration ID: ' + (d.registration_id || ''), 'Candidate ID: ' + (d.candidate_id || ''), 'Certificate ID: ' + (d.certificate_id || ''), 'Payment: ' + (d.payment_status || ''), 'Certificate: ' + (d.certificate_status || '')].join('\\n'); $('result').replaceChildren(); $('check').hidden = false; if (d.certificate_status === 'issued' && /^ATIC-\\d{4}-[A-F0-9]{16}$/.test(d.certificate_id)) { const base = API + '/internship/verify/' + d.certificate_id; for (const [title, url] of [['Download PDF', base + '/pdf?download=1'], ['Verify Certificate', base]]) { const a = document.createElement('a'); a.textContent = title; a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer'; $('result').append(a); } $('message').textContent = 'Certificate is ready. Download it below.'; } else if (d.payment_status === 'paid') $('message').textContent = 'Payment received; certificate pending. Use retry. Do not pay again.'; else $('message').textContent = 'Payment not completed on this registration.'; }
-        async function check() { if (!record) return; try { const status = await api('/internship/status', record); render(status); if (status.certificate_status !== 'issued' && status.payment_status === 'paid') { try { render(await api('/internship/recover', record)); } catch (e) { $('message').textContent = 'Payment is already received. ' + e.message + ' Contact support with your registration ID; do not pay again.'; } } } catch (e) { $('message').textContent = e.message; } }
-        $('recover').onsubmit = async e => { e.preventDefault(); record = Object.fromEntries(new FormData(e.target)); sessionStorage.setItem('alfido-internship', JSON.stringify(record)); $('submit').disabled = true; try { await check(); } finally { $('submit').disabled = false; } };
-        $('check').onclick = check; try { const saved = JSON.parse(sessionStorage.getItem('alfido-internship') || 'null'); if (saved) { record = saved; $('recover').elements.registration_id.value = saved.registration_id; $('recover').elements.email.value = saved.email; check(); } } catch (e) { }
-    </script>
-</body>
-
-</html>
+    </style></head>
+<body><header><a href="https://www.alfidotech.com/"><img src="https://www.alfidotech.com/img/nav-bar.png" alt="Alfido Tech"></a><nav><a href="/internship-certificate.html">Certificate</a> · <a href="/recover-internship.html">Recovery</a></nav></header>
+<section class="hero"><div class="eyebrow">Alfido Tech / Credential Services</div><h1>Recover Internship Certificate</h1><p>Already paid? Check your certificate and download without paying again.</p></section>
+<main><section class="card" style="max-width:750px;margin:auto"><h2>Find your registration</h2><p>Enter the registration ID and email used at registration. Do not submit a second payment.</p>
+<form id="recover"><div class="grid"><label>Registration ID<input name="registration_id" required placeholder="ATREG-..."></label><label>Registered email<input name="email" type="email" required></label></div><button id="submit">Recover / Retry Download</button></form><p id="message" class="status" role="status"></p><pre id="details"></pre><div id="result"></div><button id="check" hidden>Refresh Status / Retry Download</button></section></main><footer>Alfido Tech · Digital Credential Services</footer>
+<script>
+const API='https://certificate.alfidotech.com';const $=id=>document.getElementById(id);let record=null;
+async function api(path,body){const r=await fetch(API+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const d=await r.json();if(!r.ok)throw Error(d.error||d.message||'Request failed');return d;}
+function render(d){$('details').textContent=['Registration ID: '+(d.registration_id||''),'Candidate ID: '+(d.candidate_id||''),'Certificate ID: '+(d.certificate_id||''),'Payment: '+(d.payment_status||''),'Certificate: '+(d.certificate_status||'')].join('\\n');$('result').replaceChildren();$('check').hidden=false;if(d.certificate_status==='issued'&&/^ATIC-\\d{4}-[A-F0-9]{16}$/.test(d.certificate_id)){const base=API+'/internship/verify/'+d.certificate_id;for(const [title,url] of [['Download PDF',base+'/pdf?download=1'],['Verify Certificate',base]]){const a=document.createElement('a');a.textContent=title;a.href=url;a.target='_blank';a.rel='noopener noreferrer';$('result').append(a);}$('message').textContent='Certificate is ready. Download it below.';}else if(d.payment_status==='paid')$('message').textContent='Payment received; certificate pending. Use retry. Do not pay again.';else $('message').textContent='Payment not completed on this registration.';}
+async function check(){if(!record)return;try{const status=await api('/internship/status',record);render(status);if(status.certificate_status!=='issued'&&status.payment_status==='paid'){try{render(await api('/internship/recover',record));}catch(e){$('message').textContent='Payment is already received. '+e.message+' Contact support with your registration ID; do not pay again.';}}}catch(e){$('message').textContent=e.message;}}
+$('recover').onsubmit=async e=>{e.preventDefault();record=Object.fromEntries(new FormData(e.target));sessionStorage.setItem('alfido-internship',JSON.stringify(record));$('submit').disabled=true;try{await check();}finally{$('submit').disabled=false;}};
+$('check').onclick=check;try{const saved=JSON.parse(sessionStorage.getItem('alfido-internship')||'null');if(saved){record=saved;$('recover').elements.registration_id.value=saved.registration_id;$('recover').elements.email.value=saved.email;check();}}catch(e){}
+</script></body></html>

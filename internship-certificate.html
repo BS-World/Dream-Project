@@ -550,8 +550,7 @@
                 <div class="card" id="application">
                     <div class="eyebrow">Application / 01</div>
                     <h2>Apply for your internship certificate</h2>
-                    <p>Apply for a completed internship. Cashfree opens only when your completed internship matches our
-                        official records. Do not pay again for an existing paid registration.</p>
+                    <p>Apply for a completed internship. Cashfree opens only when your completed internship matches our official records. Do not pay again for an existing paid registration.</p>
                     <form id="form">
                         <div class="grid"><label>Full name<input name="full_name" required
                                     maxlength="100"></label><label>Registered email<input name="email" type="email"
@@ -579,8 +578,7 @@
                 <h2>From registration to certificate.</h2>
                 <div class="step"><span class="num">1</span>
                     <div><strong>Enter internship details</strong>
-                        <p>Enter your existing candidate ID, or leave it blank to match your verified completion record.
-                        </p>
+                        <p>Enter your existing candidate ID, or leave it blank to match your verified completion record.</p>
                     </div>
                 </div>
                 <div class="step"><span class="num">2</span>
@@ -601,183 +599,188 @@
     <footer>Alfido Tech &nbsp; · &nbsp; Digital Credential Services &nbsp; · &nbsp; <a
             href="https://www.alfidotech.com/">Official website</a></footer>
     <script>
-        'use strict';
-        const API = 'https://certificate.alfidotech.com';
-        const $ = id => document.getElementById(id);
-        const ID_OK = /^ATIC-\d{4}-[A-F0-9]{16}$/;
-        const savedKey = 'alfido-internship';
-        let plans = [], record = null, checking = false, paying = false;
+'use strict';
+const API = 'https://certificate.alfidotech.com';
+const $ = id => document.getElementById(id);
+const ID_OK = /^ATIC-\d{4}-[A-F0-9]{16}$/;
+const savedKey = 'alfido-internship';
+let plans = [], record = null, checking = false, paying = false;
 
-        async function api(path, body, secret) {
-            const response = await fetch(API + path, {
-                method: body === undefined ? 'GET' : 'POST',
-                headers: {
-                    ...(body === undefined ? {} : { 'Content-Type': 'application/json' }),
-                    ...(secret ? { Authorization: 'Bearer ' + secret } : {})
-                },
-                ...(body === undefined ? {} : { body: JSON.stringify(body) })
-            });
-            const data = await response.json();
-            if (!response.ok) throw new Error(data.error || data.message || `Request failed (${response.status})`);
-            return data;
-        }
-        function msg(value) { $('message').textContent = value; }
-        function links(data) {
-            $('result').replaceChildren();
-            if (data.certificate_status !== 'issued' || !ID_OK.test(data.certificate_id || '')) return;
-            const base = API + '/internship/verify/' + data.certificate_id;
-            for (const [label, href] of [
-                ['Download Certificate PDF', base + '/pdf?download=1'],
-                ['Verify Certificate', base],
-                ['View PDF', base + '/pdf']
-            ]) {
-                const a = document.createElement('a');
-                a.textContent = label;
-                a.href = href;
-                a.target = '_blank';
-                a.rel = 'noopener noreferrer';
-                $('result').append(a);
-            }
-        }
-        function show(data) {
-            $('details').textContent = [
-                'Registration ID: ' + (data.registration_id || ''),
-                'Candidate ID: ' + (data.candidate_id || ''),
-                'End date: ' + (data.end_date || ''),
-                'Certificate ID: ' + (data.certificate_id || ''),
-                'Payment: ' + (data.payment_status || 'pending'),
-                'Certificate: ' + (data.certificate_status || 'pending')
-            ].join('\n');
-            links(data);
-            $('pay').hidden = data.payment_status === 'paid' || data.payment_ready !== true || data.eligibility_status === 'rejected';
-            $('check').hidden = !record;
-            if (data.certificate_status === 'issued') msg('Certificate issued successfully. Download your PDF below.');
-            else if (data.payment_status === 'paid') msg('Payment received. Certificate is pending generation or completion verification. Do not pay again; use Refresh status / download.');
-            else if (data.payment_ready === true) msg('Completion verified. Payment is available.');
-            else msg('Payment is unavailable until Alfido Tech verifies actual internship completion.');
-        }
-        function calc() {
-            const plan = plans.find(item => item.plan_id === $('plan').value);
-            if (!plan) return;
-            $('fee').textContent = 'Certificate fee: ₹' + (plan.amount_paise / 100);
-            const start = $('start').value;
-            if (!start) { $('end').value = ''; return; }
-            const date = new Date(start + 'T00:00:00Z');
-            if (Number.isNaN(date.getTime())) return;
-            if (plan.duration_days) date.setUTCDate(date.getUTCDate() + plan.duration_days);
-            else {
-                const day = date.getUTCDate();
-                date.setUTCDate(1);
-                date.setUTCMonth(date.getUTCMonth() + plan.duration_months);
-                const endDay = new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth() + 1, 0)).getUTCDate();
-                date.setUTCDate(Math.min(day, endDay));
-            }
-            $('end').value = date.toISOString().slice(0, 10);
-        }
-        async function check({ afterCheckout = false } = {}) {
-            if (!record || checking) return;
-            checking = true;
-            $('check').disabled = true;
+async function api(path, body, secret) {
+    const response = await fetch(API + path, {
+        method: body === undefined ? 'GET' : 'POST',
+        headers: {
+            ...(body === undefined ? {} : {'Content-Type': 'application/json'}),
+            ...(secret ? {Authorization: 'Bearer ' + secret} : {})
+        },
+        ...(body === undefined ? {} : {body: JSON.stringify(body)})
+    });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || data.message || `Request failed (${response.status})`);
+    return data;
+}
+function msg(value) { $('message').textContent = value; }
+function links(data) {
+    $('result').replaceChildren();
+    if (data.certificate_status !== 'issued' || !ID_OK.test(data.certificate_id || '')) return;
+    const base = API + '/internship/verify/' + data.certificate_id;
+    for (const [label, href] of [
+        ['Download Certificate PDF', base + '/pdf?download=1'],
+        ['Verify Certificate', base],
+        ['View PDF', base + '/pdf']
+    ]) {
+        const a = document.createElement('a');
+        a.textContent = label;
+        a.href = href;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        $('result').append(a);
+    }
+}
+function show(data) {
+    $('details').textContent = [
+        'Registration ID: ' + (data.registration_id || ''),
+        'Candidate ID: ' + (data.candidate_id || ''),
+        'End date: ' + (data.end_date || ''),
+        'Certificate ID: ' + (data.certificate_id || ''),
+        'Payment: ' + (data.payment_status || 'pending'),
+        'Certificate: ' + (data.certificate_status || 'pending')
+    ].join('\n');
+    links(data);
+    $('pay').hidden = data.payment_status === 'paid' || data.payment_ready !== true || data.eligibility_status === 'rejected';
+    $('check').hidden = !record;
+    if (data.certificate_status === 'issued') msg('Certificate issued successfully. Download your PDF below.');
+    else if (data.payment_status === 'paid') msg('Payment received. Certificate is pending generation or completion verification. Do not pay again; use Refresh status / download.');
+    else if (data.payment_ready === true) msg('Completion verified. Payment is available.');
+    else msg('Payment is unavailable until Alfido Tech verifies actual internship completion.');
+}
+function calc() {
+    const plan = plans.find(item => item.plan_id === $('plan').value);
+    if (!plan) return;
+    $('fee').textContent = 'Certificate fee: ₹' + (plan.amount_paise / 100);
+    const start = $('start').value;
+    if (!start) { $('end').value = ''; return; }
+    const date = new Date(start + 'T00:00:00Z');
+    if (Number.isNaN(date.getTime())) return;
+    if (plan.duration_days) date.setUTCDate(date.getUTCDate() + plan.duration_days);
+    else {
+        const day = date.getUTCDate();
+        date.setUTCDate(1);
+        date.setUTCMonth(date.getUTCMonth() + plan.duration_months);
+        const endDay = new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth() + 1, 0)).getUTCDate();
+        date.setUTCDate(Math.min(day, endDay));
+    }
+    $('end').value = date.toISOString().slice(0, 10);
+}
+async function check({afterCheckout = false} = {}) {
+    if (!record || checking) return;
+    checking = true;
+    $('check').disabled = true;
+    try {
+        let status = await api('/internship/status', record);
+        show(status);
+        if (status.certificate_status === 'issued') return status;
+        // Recover a previously paid PDF or verify Cashfree after redirect.
+        if (status.payment_status === 'paid' || afterCheckout) {
             try {
-                let status = await api('/internship/status', record);
+                status = await api('/internship/payment/verify', record);
                 show(status);
-                if (status.certificate_status === 'issued') return status;
-                // Recover a previously paid PDF or verify Cashfree after redirect.
-                if (status.payment_status === 'paid' || afterCheckout) {
+            } catch (err) {
+                if (status.payment_status === 'paid') msg('Payment is already received. ' + err.message + ' Please contact support; do not pay again.');
+                else msg('Payment is not confirmed yet. ' + err.message);
+            }
+        }
+        // The Cashfree redirect/webhook and PDF generation can finish in different requests.
+        // Poll the existing order only: this never creates a fresh payment.
+        if (afterCheckout && status.certificate_status !== 'issued' && status.completion_verified &&
+            (status.payment_status === 'paid' || new URLSearchParams(location.search).has('order_id'))) {
+            for (let attempt = 0; attempt < 4; attempt++) {
+                await new Promise(resolve => setTimeout(resolve, 1600));
+                const latest = await api('/internship/status', record);
+                show(latest);
+                if (latest.certificate_status === 'issued') return latest;
+                if (latest.payment_status === 'paid' && latest.completion_verified) {
                     try {
                         status = await api('/internship/payment/verify', record);
                         show(status);
+                        if (status.certificate_status === 'issued') return status;
                     } catch (err) {
-                        if (status.payment_status === 'paid') msg('Payment is already received. ' + err.message + ' Please contact support; do not pay again.');
-                        else msg('Payment is not confirmed yet. ' + err.message);
+                        msg('Your payment is saved. Certificate issuance will retry; do not pay again. ' + err.message);
                     }
                 }
-                // The Cashfree redirect/webhook and PDF generation can finish in different requests.
-                // Poll the existing order only: this never creates a fresh payment.
-                if (afterCheckout && status.certificate_status !== 'issued' && status.completion_verified &&
-                    (status.payment_status === 'paid' || new URLSearchParams(location.search).has('order_id'))) {
-                    for (let attempt = 0; attempt < 4; attempt++) {
-                        await new Promise(resolve => setTimeout(resolve, 1600));
-                        const latest = await api('/internship/status', record);
-                        show(latest);
-                        if (latest.certificate_status === 'issued') return latest;
-                        if (latest.payment_status === 'paid' && latest.completion_verified) {
-                            try {
-                                status = await api('/internship/payment/verify', record);
-                                show(status);
-                                if (status.certificate_status === 'issued') return status;
-                            } catch (err) {
-                                msg('Your payment is saved. Certificate issuance will retry; do not pay again. ' + err.message);
-                            }
-                        }
-                    }
-                }
-                return status;
-            } catch (err) {
-                msg(err.message);
-            } finally {
-                checking = false;
-                $('check').disabled = false;
             }
         }
-        async function openCheckout() {
-            if (!record || paying) return;
-            paying = true;
-            $('pay').disabled = true;
-            try {
-                const status = await api('/internship/status', record);
-                show(status);
-                if (status.payment_status === 'paid') { await check({ afterCheckout: true }); return; }
-                if (status.payment_ready !== true) throw new Error('Verified completion is required before payment.');
-                msg('Opening secure Cashfree checkout...');
-                const order = await api('/internship/payment/create', record);
-                if (!order.payment_session_id) { show(order); return; }
-                if (!window.Cashfree) throw new Error('Cashfree SDK unavailable');
-                await Cashfree({ mode: 'production' }).checkout({
-                    paymentSessionId: order.payment_session_id,
-                    redirectTarget: '_self'
-                });
-                // No assumption about payment success until verified on the server.
-            } catch (err) { msg(err.message); }
-            finally { paying = false; $('pay').disabled = false; }
+        return status;
+    } catch (err) {
+        msg(err.message);
+    } finally {
+        checking = false;
+        $('check').disabled = false;
+    }
+}
+async function openCheckout() {
+    if (!record || paying) return;
+    paying = true;
+    $('pay').disabled = true;
+    try {
+        const status = await api('/internship/status', record);
+        show(status);
+        if (status.payment_status === 'paid') { await check({afterCheckout: true}); return; }
+        if (status.payment_ready !== true) throw new Error('Verified completion is required before payment.');
+        msg('Opening secure Cashfree checkout...');
+        const order = await api('/internship/payment/create', record);
+        if (!order.payment_session_id) { show(order); return; }
+        if (!window.Cashfree) throw new Error('Cashfree SDK unavailable');
+        await Cashfree({mode: 'production'}).checkout({
+            paymentSessionId: order.payment_session_id,
+            redirectTarget: '_self'
+        });
+        // No assumption about payment success until verified on the server.
+    } catch (err) { msg(err.message); }
+    finally { paying = false; $('pay').disabled = false; }
+}
+$('pay').onclick = openCheckout;
+$('check').onclick = () => check({afterCheckout: true});
+$('form').onsubmit = async event => {
+    event.preventDefault();
+    $('submit').disabled = true;
+    try {
+        record = null;
+        $('details').textContent = '';
+        $('result').replaceChildren();
+        $('pay').hidden = true;
+        $('check').hidden = true;
+        msg('Checking verified internship completion...');
+        const input = Object.fromEntries(new FormData(event.target));
+        const data = await api('/internship/register', input);
+        record = {registration_id: data.registration_id, email: input.email};
+        sessionStorage.setItem(savedKey, JSON.stringify(record));
+        show(data);
+        if (data.payment_status === 'paid') await check({afterCheckout: true});
+        else if (data.payment_ready === true) await openCheckout();
+        else msg('Completion record not verified. Payment has not started.');
+    } catch (err) {
+        msg(err.message + ' If you already paid, use the Recovery link above — do not register and pay again.');
+    } finally { $('submit').disabled = false; }
+};
+$('plan').onchange = $('start').onchange = calc;
+(async () => {
+    try {
+        const [items, domains] = await Promise.all([api('/internship/plans'), api('/domains')]);
+        plans = items;
+        for (const item of items) $('plan').add(new Option(item.duration_label, item.plan_id));
+        for (const item of domains) $('domain').add(new Option(item.domain, item.domain));
+        calc();
+        $('submit').disabled = false;
+        msg('Ready. Payment is available only for verified completed internships.');
+        try { record = JSON.parse(sessionStorage.getItem(savedKey) || 'null'); } catch { record = null; }
+        if (record) await check({afterCheckout: new URLSearchParams(location.search).has('order_id')});
+        else if (new URLSearchParams(location.search).has('order_id')) {
+            msg('To retrieve your paid certificate, open Recovery and enter your registration ID and email. Do not pay again.');
         }
-        $('pay').onclick = openCheckout;
-        $('check').onclick = () => check({ afterCheckout: true });
-        $('form').onsubmit = async event => {
-            event.preventDefault();
-            $('submit').disabled = true;
-            try {
-                msg('Checking verified internship completion...');
-                const input = Object.fromEntries(new FormData(event.target));
-                const data = await api('/internship/register', input);
-                record = { registration_id: data.registration_id, email: input.email };
-                sessionStorage.setItem(savedKey, JSON.stringify(record));
-                show(data);
-                if (data.payment_status === 'paid') await check({ afterCheckout: true });
-                else if (data.payment_ready === true) await openCheckout();
-                else msg('Completion record not verified. Payment has not started.');
-            } catch (err) {
-                msg(err.message + ' If you already paid, use the Recovery link above — do not register and pay again.');
-            } finally { $('submit').disabled = false; }
-        };
-        $('plan').onchange = $('start').onchange = calc;
-        (async () => {
-            try {
-                const [items, domains] = await Promise.all([api('/internship/plans'), api('/domains')]);
-                plans = items;
-                for (const item of items) $('plan').add(new Option(item.duration_label, item.plan_id));
-                for (const item of domains) $('domain').add(new Option(item.domain, item.domain));
-                calc();
-                $('submit').disabled = false;
-                msg('Ready. Payment is available only for verified completed internships.');
-                try { record = JSON.parse(sessionStorage.getItem(savedKey) || 'null'); } catch { record = null; }
-                if (record) await check({ afterCheckout: new URLSearchParams(location.search).has('order_id') });
-                else if (new URLSearchParams(location.search).has('order_id')) {
-                    msg('To retrieve your paid certificate, open Recovery and enter your registration ID and email. Do not pay again.');
-                }
-            } catch (err) { msg(err.message); }
-        })();
-    </script>
+    } catch (err) { msg(err.message); }
+})();
+</script>
 </body>
 
 </html>
