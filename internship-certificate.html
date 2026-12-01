@@ -832,7 +832,7 @@
         $('plan').onchange = $('start').onchange = calc;
         (async () => {
             try {
-                const [items, domains] = await Promise.all([api('/internship/plans'), api('/domains')]);
+                const [items, domains] = await Promise.all([api('/internship/plans'), api('/internship/domains')]);
                 plans = items;
                 for (const item of items) $('plan').add(new Option(item.duration_label, item.plan_id));
                 for (const item of domains) $('domain').add(new Option(item.domain, item.domain));
