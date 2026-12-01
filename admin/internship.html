@@ -1,4 +1,12 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Internship Admin Dashboard | Alfido Tech</title><style>
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="robots" content="noindex,nofollow">
+    <title>Internship Admin Dashboard | Alfido Tech</title>
+    <style>
         * {
             box-sizing: border-box
         }
@@ -520,77 +528,188 @@
                 scroll-behavior: auto !important
             }
         }
-    
 
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:18px 0}
-.stat{background:#fff1f2;border:1px solid #e2bdc4;border-radius:12px;padding:16px}
-.stat span{display:block;font-size:12px;color:#6e5159}.stat strong{font-size:26px;display:block}
-.toolbar{display:grid;grid-template-columns:1fr 210px;gap:14px;align-items:end}
-table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:14px 11px;border-bottom:1px solid #e8dbe0;text-align:left;vertical-align:top}th{background:#fff5f7;color:#6c4150}
-td button{padding:9px 10px;font-size:12px;white-space:normal;width:auto;max-width:220px;margin-right:8px}
-td a{display:inline-block;margin:4px 14px 4px 0;text-decoration:underline}
-@media(max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.toolbar{grid-template-columns:1fr}}
-</style></head>
-<body><header><a href="https://www.alfidotech.com/"><img src="https://www.alfidotech.com/img/nav-bar.png" alt="Alfido Tech"></a><nav><a href="/internship-certificate.html">Certificate</a> · <a href="/recover-internship.html">Recovery</a></nav></header>
-<section class="hero"><div class="eyebrow">Alfido Tech / Restricted Credential Services</div><h1>Internship Admin Dashboard</h1><p>Verified internship completion and paid certificate recovery</p></section>
-<main><section class="card"><div class="eyebrow">Restricted access</div><h2>Administrator access</h2><label>Admin secret<input id="secret" type="password" autocomplete="off"></label><button id="load">Load Dashboard</button><p id="message" class="status" role="status"></p><div id="totals" class="stats"></div></section>
-<section class="card"><div class="eyebrow">Certificate management</div><h2>Internship records</h2><div class="toolbar"><label>Search<input id="search" placeholder="Name, email or certificate ID"></label><button id="export">Export loaded records CSV</button></div><div style="overflow:auto"><table><thead><tr><th>Name / Email</th><th>Certificate ID</th><th>Completion / Payment</th><th>Certificate</th><th>Action</th></tr></thead><tbody id="rows"></tbody></table></div></section></main><footer>Alfido Tech · Digital Credential Services</footer><script>
-'use strict';
-const API='https://certificate.alfidotech.com';
-const $=id=>document.getElementById(id);
-const CERT_ID=/^ATIC-\d{4}-[A-F0-9]{16}$/;
-let rows=[];
-async function api(path,body){
- const r=await fetch(API+path,{method:body===undefined?'GET':'POST',headers:{...(body===undefined?{}:{'Content-Type':'application/json'}),Authorization:'Bearer '+$('secret').value},...(body===undefined?{}:{body:JSON.stringify(body)})});
- const d=await r.json();if(!r.ok)throw Error(d.error||d.message||'Request failed');return d;
-}
-function msg(t){$('message').textContent=t;}
-function btn(text,cb){const b=document.createElement('button');b.type='button';b.textContent=text;b.onclick=async()=>{b.disabled=true;try{await cb();}catch(e){msg(e.message);}finally{b.disabled=false;}};return b;}
-function anchor(text,url){const a=document.createElement('a');a.textContent=text;a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a;}
-function render(){
- const q=$('search').value.trim().toLowerCase();$('rows').replaceChildren();
- for(const r of rows.filter(r=>[r.full_name,r.email,r.candidate_id,r.certificate_id].some(x=>String(x||'').toLowerCase().includes(q)))){
-   const tr=$('rows').insertRow();
-   for(const value of [r.full_name+' / '+r.email,r.certificate_id,(r.completion_verified?'Completion verified':'Completion missing')+' / '+r.payment_status,r.certificate_status])tr.insertCell().textContent=value;
-   const cell=tr.insertCell();
-   if(!r.completion_verified && r.end_date <= new Date(Date.now()+19800000).toISOString().slice(0,10)){
-     cell.append(btn('Verify actual completion',async()=>{
-       if(!confirm('Only continue if you independently checked actual internship completion for '+r.full_name+' ('+r.domain+', '+r.start_date+' to '+r.end_date+'). Payment or elapsed dates alone are not proof.'))return;
-       const result=await api('/admin/internship/approve',{certificate_id:r.certificate_id,confirm_completed:true});
-       await load();msg(result.certificate_status==='issued'?'Verified and issued using existing payment.':'Completion verified.');
-     }));
-   }
-   if(r.payment_status==='paid'&&r.certificate_status!=='issued')cell.append(btn('Retry paid certificate',async()=>{
-     const result=await api('/admin/internship/retry',{certificate_id:r.certificate_id});
-     await load();msg(result.certificate_status==='issued'?'Certificate issued. Download PDF.':'Generation still processing; retry status.');
-   }));
-   if(r.certificate_status==='issued'&&CERT_ID.test(r.certificate_id)){
-     const url=API+'/internship/verify/'+r.certificate_id;
-     cell.append(anchor('Download PDF',url+'/pdf?download=1'),anchor('Verify',url));
-     if(r.payment_status==='paid')cell.append(btn('Regenerate Certificate',async()=>{
-       if(!confirm('Regenerate this previously issued certificate? Existing PDF will be replaced; no payment required.'))return;
-       const result=await api('/admin/internship/regenerate',{certificate_id:r.certificate_id});
-       await load();msg(result.certificate_status==='issued'?'Certificate regenerated.':'Regeneration requires follow-up.');
-     }));
-   }
- }
- if(!$('rows').rows.length){const t=$('rows').insertRow().insertCell();t.colSpan=5;t.className='status';t.textContent='No matching records.';}
-}
-async function load(){
- try{
-   const d=await api('/admin/internship/list');rows=d.rows||[];$('totals').replaceChildren();
-   for(const [label,value] of [['Registrations',d.totals.total],['Paid',d.totals.paid||0],['Issued',d.totals.issued||0],['Revenue','₹'+Number(d.totals.revenue_paise||0)/100]]){
-     const card=document.createElement('div');card.className='stat';const l=document.createElement('span'),v=document.createElement('strong');l.textContent=label;v.textContent=value;card.append(l,v);$('totals').append(card);
-   }
-   render();msg('Loaded '+rows.length+' records (maximum 500).');
- }catch(e){rows=[];render();$('totals').replaceChildren();msg(e.message);}
-}
-$('load').onclick=load;$('search').oninput=render;
-$('export').onclick=()=>{
- if(!rows.length)return;
- const keys=['full_name','email','candidate_id','certificate_id','domain','completion_verified','eligibility_status','payment_status','certificate_status','amount_paise'];
- const quote=v=>'"'+String(v??'').replace(/^[=+@\-\t\r]/,"'$&").replaceAll('"','""')+'"';
- const blob=new Blob([keys.join(',')+'\n'+rows.map(r=>keys.map(k=>quote(r[k])).join(',')).join('\n')],{type:'text/csv'});
- const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='alfido-internship-records.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
-};
-</script></body></html>
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 14px;
+            margin: 18px 0
+        }
+
+        .stat {
+            background: #fff1f2;
+            border: 1px solid #e2bdc4;
+            border-radius: 12px;
+            padding: 16px
+        }
+
+        .stat span {
+            display: block;
+            font-size: 12px;
+            color: #6e5159
+        }
+
+        .stat strong {
+            font-size: 26px;
+            display: block
+        }
+
+        .toolbar {
+            display: grid;
+            grid-template-columns: 1fr 210px;
+            gap: 14px;
+            align-items: end
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px
+        }
+
+        td,
+        th {
+            padding: 14px 11px;
+            border-bottom: 1px solid #e8dbe0;
+            text-align: left;
+            vertical-align: top
+        }
+
+        th {
+            background: #fff5f7;
+            color: #6c4150
+        }
+
+        td button {
+            padding: 9px 10px;
+            font-size: 12px;
+            white-space: normal;
+            width: auto;
+            max-width: 220px;
+            margin-right: 8px
+        }
+
+        td a {
+            display: inline-block;
+            margin: 4px 14px 4px 0;
+            text-decoration: underline
+        }
+
+        @media(max-width:760px) {
+            .stats {
+                grid-template-columns: repeat(2, minmax(0, 1fr))
+            }
+
+            .toolbar {
+                grid-template-columns: 1fr
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header><a href="https://www.alfidotech.com/"><img src="https://www.alfidotech.com/img/nav-bar.png"
+                alt="Alfido Tech"></a>
+        <nav><a href="/internship-certificate.html">Certificate</a> · <a href="/recover-internship.html">Recovery</a>
+        </nav>
+    </header>
+    <section class="hero">
+        <div class="eyebrow">Alfido Tech / Restricted Credential Services</div>
+        <h1>Internship Admin Dashboard</h1>
+        <p>Verified internship completion and paid certificate recovery</p>
+    </section>
+    <main>
+        <section class="card">
+            <div class="eyebrow">Restricted access</div>
+            <h2>Administrator access</h2><label>Admin secret<input id="secret" type="password"
+                    autocomplete="off"></label><button id="load">Load Dashboard</button>
+            <p id="message" class="status" role="status"></p>
+            <div id="totals" class="stats"></div>
+        </section>
+        <section class="card">
+            <div class="eyebrow">Certificate management</div>
+            <h2>Internship records</h2>
+            <div class="toolbar"><label>Search<input id="search"
+                        placeholder="Name, email or certificate ID"></label><button id="export">Export loaded records
+                    CSV</button></div>
+            <div style="overflow:auto">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name / Email</th>
+                            <th>Certificate ID</th>
+                            <th>Completion / Payment</th>
+                            <th>Certificate</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="rows"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+    <footer>Alfido Tech · Digital Credential Services</footer>
+    <script>
+        'use strict';
+        const API = 'https://certificate.alfidotech.com';
+        const $ = id => document.getElementById(id);
+        const CERT_ID = /^ATIC-\d{4}-[A-F0-9]{16}$/;
+        let rows = [];
+        async function api(path, body) {
+            const r = await fetch(API + path, { method: body === undefined ? 'GET' : 'POST', headers: { ...(body === undefined ? {} : { 'Content-Type': 'application/json' }), Authorization: 'Bearer ' + $('secret').value }, ...(body === undefined ? {} : { body: JSON.stringify(body) }) });
+            const d = await r.json(); if (!r.ok) throw Error(d.error || d.message || 'Request failed'); return d;
+        }
+        function msg(t) { $('message').textContent = t; }
+        function btn(text, cb) { const b = document.createElement('button'); b.type = 'button'; b.textContent = text; b.onclick = async () => { b.disabled = true; try { await cb(); } catch (e) { msg(e.message); } finally { b.disabled = false; } }; return b; }
+        function anchor(text, url) { const a = document.createElement('a'); a.textContent = text; a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer'; return a; }
+        function render() {
+            const q = $('search').value.trim().toLowerCase(); $('rows').replaceChildren();
+            for (const r of rows.filter(r => [r.full_name, r.email, r.candidate_id, r.certificate_id].some(x => String(x || '').toLowerCase().includes(q)))) {
+                const tr = $('rows').insertRow();
+                for (const value of [r.full_name + ' / ' + r.email, r.certificate_id, (r.completion_verified ? 'Completion verified' : 'Completion missing') + ' / ' + r.payment_status, r.certificate_status + ' / ' + (r.certificate_type || 'legacy')]) tr.insertCell().textContent = value;
+                const cell = tr.insertCell();
+                if (!r.completion_verified && r.end_date <= new Date(Date.now() + 19800000).toISOString().slice(0, 10)) {
+                    cell.append(btn('Verify actual completion', async () => {
+                        if (!confirm('Only continue if you independently checked actual internship completion for ' + r.full_name + ' (' + r.domain + ', ' + r.start_date + ' to ' + r.end_date + '). Payment or elapsed dates alone are not proof.')) return;
+                        const result = await api('/admin/internship/approve', { certificate_id: r.certificate_id, confirm_completed: true });
+                        await load(); msg(result.certificate_status === 'issued' ? 'Completion evidence saved; existing issued PDF retained.' : 'Completion verified.');
+                    }));
+                }
+                if (r.payment_status === 'paid' && r.certificate_status !== 'issued') cell.append(btn('Retry paid certificate', async () => {
+                    const result = await api('/admin/internship/retry', { certificate_id: r.certificate_id });
+                    await load(); msg(result.certificate_status === 'issued' ? 'Certificate issued. Download PDF.' : 'Generation still processing; retry status.');
+                }));
+                if (r.certificate_status === 'issued' && CERT_ID.test(r.certificate_id)) {
+                    const url = API + '/internship/verify/' + r.certificate_id;
+                    cell.append(anchor('Download PDF', url + '/pdf?download=1'), anchor('Verify', url));
+                    if (r.payment_status === 'paid') cell.append(btn('Regenerate Certificate', async () => {
+                        if (!confirm('Regenerate this previously issued certificate? Existing PDF will be replaced; no payment required.')) return;
+                        const result = await api('/admin/internship/regenerate', { certificate_id: r.certificate_id });
+                        await load(); msg(result.certificate_status === 'issued' ? 'Certificate regenerated.' : 'Regeneration requires follow-up.');
+                    }));
+                }
+            }
+            if (!$('rows').rows.length) { const t = $('rows').insertRow().insertCell(); t.colSpan = 5; t.className = 'status'; t.textContent = 'No matching records.'; }
+        }
+        async function load() {
+            try {
+                const d = await api('/admin/internship/list'); rows = d.rows || []; $('totals').replaceChildren();
+                for (const [label, value] of [['Registrations', d.totals.total], ['Paid', d.totals.paid || 0], ['Issued', d.totals.issued || 0], ['Revenue', '₹' + Number(d.totals.revenue_paise || 0) / 100]]) {
+                    const card = document.createElement('div'); card.className = 'stat'; const l = document.createElement('span'), v = document.createElement('strong'); l.textContent = label; v.textContent = value; card.append(l, v); $('totals').append(card);
+                }
+                render(); msg('Loaded ' + rows.length + ' records (maximum 500).');
+            } catch (e) { rows = []; render(); $('totals').replaceChildren(); msg(e.message); }
+        }
+        $('load').onclick = load; $('search').oninput = render;
+        $('export').onclick = () => {
+            if (!rows.length) return;
+            const keys = ['full_name', 'email', 'candidate_id', 'certificate_id', 'domain', 'completion_verified', 'eligibility_status', 'payment_status', 'certificate_status', 'amount_paise'];
+            const quote = v => '"' + String(v ?? '').replace(/^[=+@\-\t\r]/, "'$&").replaceAll('"', '""') + '"';
+            const blob = new Blob([keys.join(',') + '\n' + rows.map(r => keys.map(k => quote(r[k])).join(',')).join('\n')], { type: 'text/csv' });
+            const url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = 'alfido-internship-records.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+        };
+    </script>
+</body>
+
+</html>

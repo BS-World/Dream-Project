@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Internship Completion Certificate | Alfido Tech</title>
+    <title>Internship Certificate | Alfido Tech</title>
     <meta name="description" content="Alfido Tech internship certificate portal">
     <style>
         * {
@@ -540,7 +540,7 @@
     </header>
     <section class="hero">
         <div class="eyebrow">Alfido Tech / Credential Services</div>
-        <h1>Internship Completion Certificate</h1>
+        <h1>Internship Certificate</h1>
         <p>Official digital credential portal · Alfido Tech</p><a class="hero-cta" href="#application">Apply for
             certificate →</a>
     </section>
@@ -550,7 +550,7 @@
                 <div class="card" id="application">
                     <div class="eyebrow">Application / 01</div>
                     <h2>Apply for your internship certificate</h2>
-                    <p>Apply for a completed internship. Cashfree opens only when your completed internship matches our official records. Do not pay again for an existing paid registration.</p>
+                    <p>Pay securely for an internship credential. Completion certificates are issued based on your declaration; independent completion verification is not required. Do not pay again for an existing paid registration.</p>
                     <form id="form">
                         <div class="grid"><label>Full name<input name="full_name" required
                                     maxlength="100"></label><label>Registered email<input name="email" type="email"
@@ -562,7 +562,7 @@
                                     id="plan" required></select></label><label>Start date<input name="start_date"
                                     id="start" type="date" required></label><label>Calculated end date<input id="end"
                                     readonly></label></div>
-                        <h3 class="fee" id="fee"></h3><button id="submit" disabled>Register &amp; Pay Now</button>
+                        <label style="display:flex;align-items:center;gap:8px"><input style="width:auto" type="checkbox" name="completion_declaration" value="yes" required> I confirm that I completed the internship on the dates entered.</label><h3 class="fee" id="fee"></h3><button id="submit" disabled>Register &amp; Pay Now</button>
                     </form>
                 </div>
                 <div class="card">
@@ -578,12 +578,12 @@
                 <h2>From registration to certificate.</h2>
                 <div class="step"><span class="num">1</span>
                     <div><strong>Enter internship details</strong>
-                        <p>Enter your existing candidate ID, or leave it blank to match your verified completion record.</p>
+                        <p>Enter your existing candidate ID, or leave it blank to match a verified record or receive a new registration ID.</p>
                     </div>
                 </div>
                 <div class="step"><span class="num">2</span>
                     <div><strong>Secure Cashfree payment</strong>
-                        <p>Continue after completion validation.</p>
+                        <p>Continue directly to secure payment.</p>
                     </div>
                 </div>
                 <div class="step"><span class="num">3</span>
@@ -644,15 +644,16 @@ function show(data) {
         'End date: ' + (data.end_date || ''),
         'Certificate ID: ' + (data.certificate_id || ''),
         'Payment: ' + (data.payment_status || 'pending'),
+        'Certificate type: ' + (data.certificate_type || 'pending'),
         'Certificate: ' + (data.certificate_status || 'pending')
     ].join('\n');
     links(data);
     $('pay').hidden = data.payment_status === 'paid' || data.payment_ready !== true || data.eligibility_status === 'rejected';
     $('check').hidden = !record;
     if (data.certificate_status === 'issued') msg('Certificate issued successfully. Download your PDF below.');
-    else if (data.payment_status === 'paid') msg('Payment received. Certificate is pending generation or completion verification. Do not pay again; use Refresh status / download.');
-    else if (data.payment_ready === true) msg('Completion verified. Payment is available.');
-    else msg('Payment is unavailable until Alfido Tech verifies actual internship completion.');
+    else if (data.payment_status === 'paid') msg('Payment received. Certificate is pending generation. Do not pay again; use Refresh status / download.');
+    else if (data.payment_ready === true) msg('Payment is available.');
+    else msg('Payment unavailable. Contact support.');
 }
 function calc() {
     const plan = plans.find(item => item.plan_id === $('plan').value);
@@ -692,14 +693,14 @@ async function check({afterCheckout = false} = {}) {
         }
         // The Cashfree redirect/webhook and PDF generation can finish in different requests.
         // Poll the existing order only: this never creates a fresh payment.
-        if (afterCheckout && status.certificate_status !== 'issued' && status.completion_verified &&
+        if (afterCheckout && status.certificate_status !== 'issued' &&
             (status.payment_status === 'paid' || new URLSearchParams(location.search).has('order_id'))) {
             for (let attempt = 0; attempt < 4; attempt++) {
                 await new Promise(resolve => setTimeout(resolve, 1600));
                 const latest = await api('/internship/status', record);
                 show(latest);
                 if (latest.certificate_status === 'issued') return latest;
-                if (latest.payment_status === 'paid' && latest.completion_verified) {
+                if (latest.payment_status === 'paid') {
                     try {
                         status = await api('/internship/payment/verify', record);
                         show(status);
@@ -726,7 +727,7 @@ async function openCheckout() {
         const status = await api('/internship/status', record);
         show(status);
         if (status.payment_status === 'paid') { await check({afterCheckout: true}); return; }
-        if (status.payment_ready !== true) throw new Error('Verified completion is required before payment.');
+        if (status.payment_ready !== true) throw new Error('Payment unavailable for this registration.');
         msg('Opening secure Cashfree checkout...');
         const order = await api('/internship/payment/create', record);
         if (!order.payment_session_id) { show(order); return; }
@@ -750,7 +751,7 @@ $('form').onsubmit = async event => {
         $('result').replaceChildren();
         $('pay').hidden = true;
         $('check').hidden = true;
-        msg('Checking verified internship completion...');
+        msg('Registering your internship...');
         const input = Object.fromEntries(new FormData(event.target));
         const data = await api('/internship/register', input);
         record = {registration_id: data.registration_id, email: input.email};
@@ -758,7 +759,7 @@ $('form').onsubmit = async event => {
         show(data);
         if (data.payment_status === 'paid') await check({afterCheckout: true});
         else if (data.payment_ready === true) await openCheckout();
-        else msg('Completion record not verified. Payment has not started.');
+        else msg('Registration saved. Payment unavailable; contact support.');
     } catch (err) {
         msg(err.message + ' If you already paid, use the Recovery link above — do not register and pay again.');
     } finally { $('submit').disabled = false; }
@@ -772,7 +773,7 @@ $('plan').onchange = $('start').onchange = calc;
         for (const item of domains) $('domain').add(new Option(item.domain, item.domain));
         calc();
         $('submit').disabled = false;
-        msg('Ready. Payment is available only for verified completed internships.');
+        msg('Ready. Confirm completion and continue to payment.');
         try { record = JSON.parse(sessionStorage.getItem(savedKey) || 'null'); } catch { record = null; }
         if (record) await check({afterCheckout: new URLSearchParams(location.search).has('order_id')});
         else if (new URLSearchParams(location.search).has('order_id')) {
