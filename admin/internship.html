@@ -605,6 +605,14 @@
                 grid-template-columns: 1fr
             }
         }
+    
+        .email-toolbar {grid-template-columns:minmax(0,1fr) 180px 210px}
+        .email-pill {display:inline-block;padding:3px 9px;border-radius:20px;background:#edf0f4;color:#475569;font-weight:700;white-space:nowrap}
+        .email-pill.sent {background:#e5f5eb;color:#17643b}
+        .email-pill.pending,.email-pill.sending {background:#fff3d5;color:#805500}
+        .email-pill.failed {background:#ffe4e7;color:#9b1630}
+        .email-detail {display:block;margin-top:6px;min-width:145px;overflow-wrap:anywhere;max-width:240px}
+        @media(max-width:760px){.email-toolbar{grid-template-columns:1fr}}
     </style>
 </head>
 
@@ -629,9 +637,9 @@
         </section>
         <section class="card">
             <div class="eyebrow">Certificate management</div>
-            <h2>Internship records</h2>
-            <div class="toolbar"><label>Search<input id="search"
-                        placeholder="Name, email or certificate ID"></label><button id="export">Export loaded records
+            <h2>Internship records</h2><p class="muted">Email sent means accepted by the email provider, not guaranteed inbox delivery. Email counters cover loaded records only (maximum 500).</p>
+            <div class="toolbar email-toolbar"><label>Search<input id="search"
+                        placeholder="Name, email or certificate ID"></label><label>Email status<select id="emailFilter"><option value="all">All statuses</option><option value="sent">Sent</option><option value="pending">Pending</option><option value="sending">Sending</option><option value="failed">Failed</option><option value="not_scheduled">Not scheduled</option><option value="unknown">Unknown</option></select></label><button id="export">Export loaded records
                     CSV</button></div>
             <div style="overflow:auto">
                 <table>
@@ -641,6 +649,7 @@
                             <th>Certificate ID</th>
                             <th>Completion / Payment</th>
                             <th>Certificate</th>
+                            <th>Email delivery</th>
                             <th>Action</th>
                         </tr>
                     </thead>
@@ -656,6 +665,38 @@
         const $ = id => document.getElementById(id);
         const CERT_ID = /^ATIC-\d{4}-[A-F0-9]{16}$/;
         let rows = [];
+        let emailBusy = false;
+        const emailState = r => r.email_status || 'unknown';
+        const emailLabel = s => ({sent:'Sent',pending:'Pending',sending:'Sending',failed:'Failed',not_scheduled:'Not scheduled',unknown:'Unknown'})[s] || s;
+        function istTime(value) {
+            if (!value) return '—';
+            const raw = String(value).replace(' ', 'T');
+            const date = new Date(/(?:Z|[+-]\d{2}:?\d{2})$/i.test(raw) ? raw : raw + 'Z');
+            return Number.isNaN(date.getTime()) ? String(value) : date.toLocaleString('en-IN', {timeZone:'Asia/Kolkata',dateStyle:'medium',timeStyle:'medium'}) + ' IST';
+        }
+        function detail(cell, value) { const el = document.createElement('small'); el.className='email-detail'; el.textContent=value; cell.append(el); }
+        function emailCell(tr,r) {
+            const cell=tr.insertCell(), state=emailState(r), pill=document.createElement('span');
+            pill.className='email-pill'; if (['sent','pending','sending','failed'].includes(state)) pill.classList.add(state);
+            pill.textContent=emailLabel(state); cell.append(pill);
+            detail(cell,'Attempts: '+(r.email_attempts ?? '—'));
+            if(r.email_sent_at) detail(cell,'Accepted: '+istTime(r.email_sent_at));
+            if(r.email_last_attempt_at) detail(cell,'Last attempt: '+istTime(r.email_last_attempt_at));
+            if(r.email_last_error) detail(cell,'Error: '+r.email_last_error);
+            if(state==='failed') detail(cell,'Check provider logs before retrying. Manual retry is not enabled.');
+            if(state==='not_scheduled' && r.payment_status==='paid' && r.certificate_status==='issued' && r.certificate_type==='completion' && r.eligibility_status && r.eligibility_status!=='rejected' && CERT_ID.test(r.certificate_id)) {
+                const button=btn('Send Certificate Email',async()=>{
+                    if(emailBusy || !confirm('Send the original certificate PDF to '+r.email+' for '+r.full_name+'?')) return;
+                    emailBusy=true;
+                    try {
+                        const result=await api('/admin/internship/send-email',{certificate_id:r.certificate_id,confirm_send:true});
+                        await load(); msg(result.message || 'Email accepted by provider.');
+                    } catch(err) { await load(); msg('Email request: '+err.message+' — check current status before another attempt.'); }
+                    finally {emailBusy=false; render();}
+                });
+                button.disabled=emailBusy; cell.append(button);
+            }
+        }
         async function api(path, body) {
             const r = await fetch(API + path, { method: body === undefined ? 'GET' : 'POST', headers: { ...(body === undefined ? {} : { 'Content-Type': 'application/json' }), Authorization: 'Bearer ' + $('secret').value }, ...(body === undefined ? {} : { body: JSON.stringify(body) }) });
             const d = await r.json(); if (!r.ok) throw Error(d.error || d.message || 'Request failed'); return d;
@@ -665,9 +706,10 @@
         function anchor(text, url) { const a = document.createElement('a'); a.textContent = text; a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer'; return a; }
         function render() {
             const q = $('search').value.trim().toLowerCase(); $('rows').replaceChildren();
-            for (const r of rows.filter(r => [r.full_name, r.email, r.candidate_id, r.certificate_id].some(x => String(x || '').toLowerCase().includes(q)))) {
+            for (const r of rows.filter(r => ($('emailFilter').value === 'all' || emailState(r) === $('emailFilter').value) && [r.full_name, r.email, r.candidate_id, r.certificate_id].some(x => String(x || '').toLowerCase().includes(q)))) {
                 const tr = $('rows').insertRow();
                 for (const value of [r.full_name + ' / ' + r.email, r.certificate_id, (r.completion_verified ? 'Completion verified' : 'Completion missing') + ' / ' + r.payment_status, r.certificate_status + ' / ' + (r.certificate_type || 'legacy')]) tr.insertCell().textContent = value;
+                emailCell(tr,r);
                 const cell = tr.insertCell();
                 if (!r.completion_verified && r.end_date <= new Date(Date.now() + 19800000).toISOString().slice(0, 10)) {
                     cell.append(btn('Verify actual completion', async () => {
@@ -690,21 +732,21 @@
                     }));
                 }
             }
-            if (!$('rows').rows.length) { const t = $('rows').insertRow().insertCell(); t.colSpan = 5; t.className = 'status'; t.textContent = 'No matching records.'; }
+            if (!$('rows').rows.length) { const t = $('rows').insertRow().insertCell(); t.colSpan = 6; t.className = 'status'; t.textContent = 'No matching records.'; }
         }
         async function load() {
             try {
                 const d = await api('/admin/internship/list'); rows = d.rows || []; $('totals').replaceChildren();
-                for (const [label, value] of [['Registrations', d.totals.total], ['Paid', d.totals.paid || 0], ['Issued', d.totals.issued || 0], ['Revenue', '₹' + Number(d.totals.revenue_paise || 0) / 100]]) {
+                for (const [label, value] of [['Registrations', d.totals.total], ['Paid', d.totals.paid || 0], ['Issued', d.totals.issued || 0], ['Revenue', '₹' + Number(d.totals.revenue_paise || 0) / 100], ['Emails sent (loaded)', rows.filter(r=>emailState(r)==='sent').length], ['Pending / sending (loaded)', rows.filter(r=>['pending','sending'].includes(emailState(r))).length], ['Failed (loaded)', rows.filter(r=>emailState(r)==='failed').length], ['Not scheduled (loaded)', rows.filter(r=>emailState(r)==='not_scheduled').length]]) {
                     const card = document.createElement('div'); card.className = 'stat'; const l = document.createElement('span'), v = document.createElement('strong'); l.textContent = label; v.textContent = value; card.append(l, v); $('totals').append(card);
                 }
                 render(); msg('Loaded ' + rows.length + ' records (maximum 500).');
             } catch (e) { rows = []; render(); $('totals').replaceChildren(); msg(e.message); }
         }
-        $('load').onclick = load; $('search').oninput = render;
+        $('load').onclick = load; $('search').oninput = render; $('emailFilter').onchange = render;
         $('export').onclick = () => {
             if (!rows.length) return;
-            const keys = ['full_name', 'email', 'candidate_id', 'certificate_id', 'domain', 'completion_verified', 'eligibility_status', 'payment_status', 'certificate_status', 'amount_paise'];
+            const keys = ['full_name', 'email', 'candidate_id', 'certificate_id', 'domain', 'completion_verified', 'eligibility_status', 'payment_status', 'certificate_status', 'amount_paise', 'email_status', 'email_attempts', 'email_sent_at', 'email_last_attempt_at', 'email_message_id', 'email_last_error'];
             const quote = v => '"' + String(v ?? '').replace(/^[=+@\-\t\r]/, "'$&").replaceAll('"', '""') + '"';
             const blob = new Blob([keys.join(',') + '\n' + rows.map(r => keys.map(k => quote(r[k])).join(',')).join('\n')], { type: 'text/csv' });
             const url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = 'alfido-internship-records.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
