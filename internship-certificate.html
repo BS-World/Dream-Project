@@ -616,9 +616,24 @@
                                     id="plan" required></select></label><label>Start date<input name="start_date"
                                     id="start" type="date" required></label><label>Calculated end date<input id="end"
                                     readonly></label></div>
-                        <label style="display:flex;align-items:center;gap:8px"><input style="width:auto" type="checkbox"
-                                name="completion_declaration" value="yes" required> I confirm that I completed the
-                            internship on the dates entered.</label>
+                        <div id="certificateNotice" class="status" hidden></div>
+
+<label id="declarationBox"
+    style="display:flex;align-items:flex-start;gap:10px">
+
+    <input
+        id="declaration"
+        style="width:auto;margin-top:5px"
+        type="checkbox"
+        name="completion_declaration"
+        value="yes"
+        required>
+
+    <span id="declarationText">
+        Please select your internship dates.
+    </span>
+
+</label>
                         <h3 class="fee" id="fee"></h3><button id="submit" disabled>Register &amp; Pay Now</button>
                     </form>
                 </div>
@@ -679,22 +694,126 @@
         }
         function msg(value) { $('message').textContent = value; }
         function links(data) {
-            $('result').replaceChildren();
-            if (data.certificate_status !== 'issued' || !ID_OK.test(data.certificate_id || '')) return;
-            const base = API + '/internship/verify/' + data.certificate_id;
-            for (const [label, href] of [
-                ['Download Certificate PDF', base + '/pdf?download=1'],
-                ['Verify Certificate', base],
-                ['View PDF', base + '/pdf']
-            ]) {
-                const a = document.createElement('a');
-                a.textContent = label;
-                a.href = href;
-                a.target = '_blank';
-                a.rel = 'noopener noreferrer';
-                $('result').append(a);
+
+    const result = $('result');
+    result.replaceChildren();
+
+    const certificates = Array.isArray(data.certificates)
+        ? data.certificates
+        : [data];
+
+    for (const certificate of certificates) {
+
+        if (
+            certificate.certificate_status !== 'issued' ||
+            !ID_OK.test(certificate.certificate_id || '')
+        ) continue;
+
+        const registration =
+            certificate.certificate_type === 'registration';
+
+        const title = registration
+            ? 'Internship Completion Certificate'
+            : 'Internship Completion Certificate';
+
+        const section = document.createElement('section');
+
+        section.style.cssText =
+            'border:1px solid #eed9dd;padding:18px;border-radius:12px;margin:15px 0';
+
+        const heading = document.createElement('h3');
+        heading.textContent = title;
+        section.append(heading);
+
+        const base = API + '/internship/verify/' +
+            certificate.certificate_id;
+
+        for (const [label, href] of [
+            ['Download PDF', base + '/pdf?download=1'],
+            ['Verify Certificate', base],
+            ['View PDF', base + '/pdf']
+        ]) {
+
+            const a = document.createElement('a');
+
+            a.textContent = label;
+            a.href = href;
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+
+            section.append(a);
+        }
+
+        result.append(section);
+
+        if (registration) {
+
+            const info = document.createElement('p');
+
+            const today = new Date(
+                Date.now() + 19800000
+            ).toISOString().slice(0, 10);
+
+            if (
+                certificate.end_date &&
+                certificate.end_date <= today &&
+                certificate.eligibility_status !== 'rejected' &&
+                !data.completion_certificate
+            ) {
+
+                info.textContent =
+                    'If you have completed your internship, request a secure completion link. No additional payment is required.';
+
+                const button = document.createElement('button');
+
+                button.type = 'button';
+                button.textContent = 'Request Completion Certificate';
+
+                button.onclick = async () => {
+
+                    if (!record?.email) {
+                        msg('Please use certificate recovery first.');
+                        return;
+                    }
+
+                    button.disabled = true;
+
+                    try {
+
+                        const response = await api(
+                            '/internship/completion/request',
+                            {
+                                certificate_id:
+                                    certificate.certificate_id,
+
+                                email: record.email
+                            }
+                        );
+
+                        msg(response.message);
+
+                    } catch (err) {
+
+                        msg(err.message);
+
+                    } finally {
+
+                        button.disabled = false;
+                    }
+                };
+
+                section.append(info, button);
+
+            } else if (!data.completion_certificate) {
+
+                info.textContent =
+                    'This document confirms registration only. Completion certification is available after your internship ends and you confirm completion.';
+
+                section.append(info);
             }
         }
+    }
+}
         function show(data) {
             $('details').textContent = [
                 'Registration ID: ' + (data.registration_id || ''),
@@ -729,12 +848,57 @@
                 msg('Payment unavailable. Contact support.');
             }
         }
+        function updateCertificateType() {
+
+    const end = $('end').value;
+
+    const today = new Date(
+        Date.now() + 19800000
+    ).toISOString().slice(0, 10);
+
+    const declaration = $('declaration');
+    const notice = $('certificateNotice');
+
+    declaration.checked = false;
+    notice.hidden = !end;
+
+    if (!end) {
+        $('declarationText').textContent =
+            'Please select your internship dates.';
+        return;
+    }
+
+    if (end <= today) {
+
+        declaration.name = 'completion_declaration';
+
+        $('declarationText').textContent =
+            'I confirm that I have actually completed my internship on the dates entered and that all submitted information is accurate.';
+
+        notice.textContent =
+            'Certificate Type: Internship Completion Certificate. Completion is based on your declaration unless independently verified.';
+
+    } else {
+
+        declaration.name = 'registration_declaration';
+
+        $('declarationText').textContent =
+            'I confirm that my internship registration details are accurate. I understand that the registration certificate does not certify internship completion.';
+
+        notice.textContent =
+            'Certificate Type: Internship Registration Certificate. After completing your internship, you can obtain your Completion Certificate without any additional payment.';
+    }
+}
         function calc() {
             const plan = plans.find(item => item.plan_id === $('plan').value);
             if (!plan) return;
             $('fee').textContent = 'Certificate fee: ₹' + (plan.amount_paise / 100);
             const start = $('start').value;
-            if (!start) { $('end').value = ''; return; }
+            if (!start) {
+    $('end').value = '';
+    updateCertificateType();
+    return;
+}
             const date = new Date(start + 'T00:00:00Z');
             if (Number.isNaN(date.getTime())) return;
             if (plan.duration_days) date.setUTCDate(date.getUTCDate() + plan.duration_days);
@@ -746,6 +910,7 @@
                 date.setUTCDate(Math.min(day, endDay));
             }
             $('end').value = date.toISOString().slice(0, 10);
+            updateCertificateType();
         }
         async function check({ afterCheckout = false } = {}) {
             if (!record || checking) return;
@@ -754,7 +919,20 @@
             try {
                 let status = await api('/internship/status', record);
                 show(status);
-                if (status.certificate_status === 'issued') return status;
+                if (status.certificate_status === 'issued') {
+
+    if (status.certificate_type === 'registration') {
+
+        status = await api(
+            '/internship/recover',
+            record
+        );
+
+        show(status);
+    }
+
+    return status;
+}
                 // Recover a previously paid PDF or verify Cashfree after redirect.
                 if (status.payment_status === 'paid' || afterCheckout) {
                     try {
@@ -847,7 +1025,7 @@
                 for (const item of domains) $('domain').add(new Option(item.domain, item.domain));
                 calc();
                 $('submit').disabled = false;
-                msg('Ready. Confirm completion and continue to payment.');
+                msg('Ready. Enter your internship details, confirm the applicable declaration and continue to secure payment.');
                 try { record = JSON.parse(sessionStorage.getItem(savedKey) || 'null'); } catch { record = null; }
                 if (record) await check({ afterCheckout: new URLSearchParams(location.search).has('order_id') });
                 else if (new URLSearchParams(location.search).has('order_id')) {

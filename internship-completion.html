@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="referrer" content="no-referrer">
+
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self'; connect-src https://certificate.alfidotech.com; base-uri 'none'; form-action 'none';">
+
+    <meta name="theme-color" content="#B51629">
+
+    <title>Confirm Internship Completion | Alfido Tech</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #fff6f6;
+            color: #25212a;
+            font: 15px/1.7 system-ui, sans-serif;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        header {
+            background: #fff;
+            padding: 18px 24px;
+            text-align: center;
+            border-bottom: 1px solid #eed9dd;
+        }
+
+        header img {
+            width: 190px;
+            max-width: 100%;
+        }
+
+        .hero {
+            background: linear-gradient(
+                125deg, #79091b, #c10e2c, #ed2944, #a00920
+            );
+            color: white;
+            padding: 48px 24px 65px;
+            text-align: center;
+            border-bottom: 3px solid #e8b96c;
+        }
+
+        .hero h1 {
+            font-size: clamp(27px, 5vw, 42px);
+            line-height: 1.2;
+            margin: 12px 0;
+        }
+
+        .eyebrow {
+            font-size: 11px;
+            font-weight: 750;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #ffe0a5;
+        }
+
+        main {
+            max-width: 740px;
+            margin: -25px auto 35px;
+            padding: 0 16px;
+            position: relative;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid #eed9dd;
+            border-radius: 18px;
+            padding: 28px;
+            box-shadow: 0 12px 35px #7a102015;
+        }
+
+        h2 {
+            color: #301820;
+            margin-top: 0;
+        }
+
+        .notice {
+            background: #fff8e9;
+            border: 1px solid #e8c8a1;
+            border-radius: 12px;
+            padding: 16px;
+            color: #77541e;
+            margin: 20px 0;
+        }
+
+        label {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 16px;
+            border: 1px solid #eed9dd;
+            border-radius: 12px;
+            background: #fffafa;
+            cursor: pointer;
+        }
+
+        input[type="checkbox"] {
+            width: 19px;
+            height: 19px;
+            flex-shrink: 0;
+            margin-top: 4px;
+            accent-color: #b51629;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            margin-top: 20px;
+            border: 1px solid #a20d24;
+            border-radius: 10px;
+            background: linear-gradient(
+                180deg, #de2842, #b50e29, #970b21
+            );
+            color: white;
+            font: inherit;
+            font-weight: 750;
+            cursor: pointer;
+        }
+
+        button:disabled {
+            opacity: .5;
+            cursor: not-allowed;
+        }
+
+        .status {
+            background: #fff0f2;
+            padding: 14px;
+            border-radius: 10px;
+            margin-top: 18px;
+            overflow-wrap: anywhere;
+        }
+
+        .status:empty {
+            display: none;
+        }
+
+        .success {
+            background: #edf8f0;
+            border: 1px solid #c6e5ce;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 20px;
+            color: #185c3c;
+        }
+
+        .success a {
+            display: block;
+            text-align: center;
+            padding: 12px;
+            margin-top: 12px;
+            background: #185c3c;
+            color: white;
+            text-decoration: none;
+            border-radius: 9px;
+            font-weight: 700;
+        }
+
+        a {
+            color: #a71026;
+        }
+
+        footer {
+            text-align: center;
+            color: #85646b;
+            padding: 24px;
+            font-size: 13px;
+        }
+
+        @media(max-width: 600px) {
+            .card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <img src="/img/nav-bar.png" alt="Alfido Tech">
+    </header>
+
+    <section class="hero">
+        <div class="eyebrow">
+            Alfido Tech / Digital Credential Services
+        </div>
+
+        <h1>Confirm Your Internship Completion</h1>
+
+        <p>
+            Complete your declaration and receive your
+            QR-verifiable Internship Completion Certificate.
+        </p>
+    </section>
+
+    <main>
+        <section class="card">
+
+            <h2>Internship Completion Declaration</h2>
+
+            <p>
+                If you have successfully completed your internship,
+                confirm your completion using the declaration below.
+            </p>
+
+            <div class="notice">
+                <strong>No additional payment required.</strong>
+                <br>
+                Your existing internship certificate payment
+                covers this completion certificate.
+            </div>
+
+            <form id="completionForm">
+
+                <label>
+                    <input type="checkbox" id="declaration" required>
+
+                    <span>
+                        I confirm that I have actually completed my
+                        internship and that the information submitted
+                        during registration is accurate. I understand
+                        that this completion is based on my declaration
+                        and is not independently verified.
+                    </span>
+                </label>
+
+                <button type="submit" id="generate" disabled>
+                    Confirm &amp; Generate Certificate
+                </button>
+
+            </form>
+
+            <div id="message" class="status"
+                role="status" aria-live="polite"></div>
+
+            <div id="result" class="success" hidden>
+
+                <h2>Certificate Issued Successfully!</h2>
+
+                <p id="certificateDetails"></p>
+
+                <p>
+                    Your Internship Completion Certificate is
+                    ready to download.
+                </p>
+
+                <a id="download" target="_blank"
+                    rel="noopener noreferrer">
+                    Download Certificate PDF
+                </a>
+
+                <a id="verify" target="_blank"
+                    rel="noopener noreferrer">
+                    Verify Certificate
+                </a>
+
+            </div>
+
+            <p>
+                Link expired or already closed?
+                <a href="/recover-internship.html">
+                    Recover your certificate
+                </a>
+                or request a new completion link.
+            </p>
+
+        </section>
+    </main>
+
+    <footer>
+        Alfido Tech · Digital Credential Services
+        <br>
+        <a href="/">Official Website</a>
+    </footer>
+
+    <script>
+        'use strict';
+
+        const API = 'https://certificate.alfidotech.com';
+
+        const $ = id => document.getElementById(id);
+
+        const ID_OK = /^ATIC-\d{4}-[A-F0-9]{16}$/;
+
+        let token = new URLSearchParams(
+            location.hash.slice(1)
+        ).get('token') || '';
+
+        // Remove the secure token from the visible URL.
+        history.replaceState(
+            null,
+            '',
+            location.pathname
+        );
+
+        const validToken = /^[a-f0-9]{64}$/.test(token);
+
+        let processing = false;
+
+        function msg(value) {
+            $('message').textContent = value;
+        }
+
+        if (!validToken) {
+
+            $('completionForm').hidden = true;
+
+            msg(
+                'Invalid or missing completion link. ' +
+                'Please request a new secure link.'
+            );
+
+        } else {
+
+            msg(
+                'Confirm your declaration to continue. ' +
+                'The server will validate your secure link.'
+            );
+        }
+
+        $('declaration').onchange = () => {
+
+            $('generate').disabled =
+                !validToken ||
+                !$('declaration').checked ||
+                processing;
+        };
+
+        $('completionForm').onsubmit = async event => {
+
+            event.preventDefault();
+
+            if (
+                processing ||
+                !validToken ||
+                !token ||
+                !$('declaration').checked
+            ) return;
+
+            processing = true;
+
+            $('generate').disabled = true;
+            $('declaration').disabled = true;
+
+            msg('Generating your completion certificate...');
+
+            try {
+
+                const response = await fetch(
+                    API + '/internship/completion/confirm',
+                    {
+                        method: 'POST',
+
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+
+                        cache: 'no-store',
+
+                        body: JSON.stringify({
+                            token,
+                            completion_declaration: 'yes'
+                        })
+                    }
+                );
+
+                const data = await response.json();
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        data.error ||
+                        data.message ||
+                        'Certificate generation failed.'
+                    );
+                }
+
+                if (
+                    data.certificate_status !== 'issued' ||
+                    data.certificate_type !== 'completion' ||
+                    !ID_OK.test(data.certificate_id || '')
+                ) {
+
+                    throw new Error(
+                        'Certificate generation is pending. ' +
+                        'Please retry or contact support.'
+                    );
+                }
+
+                const base =
+                    API + '/internship/verify/' +
+                    data.certificate_id;
+
+                $('certificateDetails').textContent =
+                    'Certificate ID: ' + data.certificate_id;
+
+                $('download').href =
+                    base + '/pdf?download=1';
+
+                $('verify').href = base;
+
+                $('completionForm').hidden = true;
+
+                $('result').hidden = false;
+
+                token = '';
+
+                msg(
+                    'Your certificate has been issued. ' +
+                    'An email with your certificate will be ' +
+                    'processed automatically.'
+                );
+
+                $('result').scrollIntoView({
+                    block: 'center',
+                    behavior: window.matchMedia(
+                        '(prefers-reduced-motion: reduce)'
+                    ).matches ? 'auto' : 'smooth'
+                });
+
+            } catch (err) {
+
+                msg(err.message);
+
+            } finally {
+
+                processing = false;
+
+                $('declaration').disabled = false;
+
+                $('generate').disabled =
+                    !token || !$('declaration').checked;
+            }
+        };
+    </script>
+
+</body>
+</html>
