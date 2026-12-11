@@ -5,7 +5,9 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="robots" content="noindex,nofollow">
-    <title>Internship Admin Dashboard | Alfido Tech</title>
+    <meta name="referrer" content="no-referrer">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src https://www.alfidotech.com; connect-src https://certificate.alfidotech.com; base-uri 'none'; form-action 'none'">
+    <title>Internship Admin Dashboard V3 | Alfido Tech</title>
     <style>
         * {
             box-sizing: border-box
@@ -606,7 +608,8 @@
             }
         }
     
-        .email-toolbar {grid-template-columns:minmax(0,1fr) 180px 210px}
+        .email-toolbar {grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+        main {max-width:1600px} table {min-width:1200px}
         .email-pill {display:inline-block;padding:3px 9px;border-radius:20px;background:#edf0f4;color:#475569;font-weight:700;white-space:nowrap}
         .email-pill.sent {background:#e5f5eb;color:#17643b}
         .email-pill.pending,.email-pill.sending {background:#fff3d5;color:#805500}
@@ -624,22 +627,22 @@
     </header>
     <section class="hero">
         <div class="eyebrow">Alfido Tech / Restricted Credential Services</div>
-        <h1>Internship Admin Dashboard</h1>
-        <p>Verified internship completion and paid certificate recovery</p>
+        <h1>Internship Admin Dashboard V3</h1>
+        <p>Registration, completion and follow-up certificate management</p>
     </section>
     <main>
         <section class="card">
             <div class="eyebrow">Restricted access</div>
             <h2>Administrator access</h2><label>Admin secret<input id="secret" type="password"
-                    autocomplete="off"></label><button id="load">Load Dashboard</button>
+                    autocomplete="off"></label><button id="load">Load Dashboard</button><button id="logout">Sign out</button>
             <p id="message" class="status" role="status"></p>
             <div id="totals" class="stats"></div>
         </section>
         <section class="card">
             <div class="eyebrow">Certificate management</div>
-            <h2>Internship records</h2><p class="muted">Email sent means accepted by the email provider, not guaranteed inbox delivery. Email counters cover loaded records only (maximum 500).</p>
+            <h2>Internship records</h2><p class="muted">Email sent means accepted by the email provider, not guaranteed inbox delivery. Totals cover the database; filters and CSV cover loaded records only (maximum 500).</p>
             <div class="toolbar email-toolbar"><label>Search<input id="search"
-                        placeholder="Name, email or certificate ID"></label><label>Email status<select id="emailFilter"><option value="all">All statuses</option><option value="sent">Sent</option><option value="pending">Pending</option><option value="sending">Sending</option><option value="failed">Failed</option><option value="not_scheduled">Not scheduled</option><option value="unknown">Unknown</option></select></label><button id="export">Export loaded records
+                        placeholder="Name, email or certificate ID"></label><label>Email status<select id="emailFilter"><option value="all">All statuses</option><option value="sent">Sent</option><option value="pending">Pending</option><option value="sending">Sending</option><option value="failed">Failed</option><option value="not_scheduled">Not scheduled</option><option value="unknown">Unknown</option></select></label><label>Certificate type<select id="typeFilter"><option value="all">All types</option><option value="registration">Registration</option><option value="completion">Completion</option><option value="followup">Follow-up</option></select></label><label>Internship status<select id="periodFilter"><option value="all">All periods</option><option value="upcoming">Upcoming</option><option value="ongoing">Ongoing</option><option value="ended">Ended</option></select></label><button id="export">Export loaded records
                     CSV</button></div>
             <div style="overflow:auto">
                 <table>
@@ -649,7 +652,7 @@
                             <th>Certificate ID</th>
                             <th>Completion / Payment</th>
                             <th>Certificate</th>
-                            <th>Email delivery</th>
+                            <th>Email delivery</th><th>Follow-up completion / email</th>
                             <th>Action</th>
                         </tr>
                     </thead>
@@ -664,7 +667,7 @@
         const API = 'https://certificate.alfidotech.com';
         const $ = id => document.getElementById(id);
         const CERT_ID = /^ATIC-\d{4}-[A-F0-9]{16}$/;
-        let rows = [];
+        let rows = [], token = "", session = 0;
         let emailBusy = false;
         const emailState = r => r.email_status || 'unknown';
         const emailLabel = s => ({sent:'Sent',pending:'Pending',sending:'Sending',failed:'Failed',not_scheduled:'Not scheduled',unknown:'Unknown'})[s] || s;
@@ -698,7 +701,7 @@
             }
         }
         async function api(path, body) {
-            const r = await fetch(API + path, { method: body === undefined ? 'GET' : 'POST', headers: { ...(body === undefined ? {} : { 'Content-Type': 'application/json' }), Authorization: 'Bearer ' + $('secret').value }, ...(body === undefined ? {} : { body: JSON.stringify(body) }) });
+            const r = await fetch(API + path, { cache:'no-store', redirect:'error', method: body === undefined ? 'GET' : 'POST', headers: { ...(body === undefined ? {} : { 'Content-Type': 'application/json' }), Authorization: 'Bearer ' + token }, ...(body === undefined ? {} : { body: JSON.stringify(body) }) });
             const d = await r.json(); if (!r.ok) throw Error(d.error || d.message || 'Request failed'); return d;
         }
         function msg(t) { $('message').textContent = t; }
@@ -706,12 +709,28 @@
         function anchor(text, url) { const a = document.createElement('a'); a.textContent = text; a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer'; return a; }
         function render() {
             const q = $('search').value.trim().toLowerCase(); $('rows').replaceChildren();
-            for (const r of rows.filter(r => ($('emailFilter').value === 'all' || emailState(r) === $('emailFilter').value) && [r.full_name, r.email, r.candidate_id, r.certificate_id].some(x => String(x || '').toLowerCase().includes(q)))) {
+            for (const r of rows.filter(r => ($('emailFilter').value === 'all' || emailState(r) === $('emailFilter').value || r.followup_email_status === $('emailFilter').value) && ($('typeFilter').value === 'all' || ($('typeFilter').value === 'followup' ? !!r.followup_certificate_id : r.certificate_type === $('typeFilter').value)) && ($('periodFilter').value === 'all' || r.internship_status === $('periodFilter').value) && [r.full_name, r.email, r.candidate_id, r.certificate_id, r.followup_certificate_id, r.registration_id, r.domain].some(x => String(x || '').toLowerCase().includes(q)))) {
                 const tr = $('rows').insertRow();
-                for (const value of [r.full_name + ' / ' + r.email, r.certificate_id, (r.completion_verified ? 'Completion verified' : 'Completion missing') + ' / ' + r.payment_status, r.certificate_status + ' / ' + (r.certificate_type || 'legacy')]) tr.insertCell().textContent = value;
+                for (const value of [r.full_name + ' / ' + r.email, r.certificate_id, (r.completion_verified ? 'Completion verified' : r.completion_reference === 'self-declared-v1' ? 'Self-declared' : 'Not independently verified') + ' / ' + r.payment_status, r.certificate_status + ' / ' + (r.certificate_type || 'legacy')]) tr.insertCell().textContent = value;
                 emailCell(tr,r);
+                const f = tr.insertCell();
+                detail(f, r.internship_status || 'Unknown period');
+                if (r.followup_certificate_id) {
+                    detail(f,r.followup_certificate_id);
+                    detail(f,'Status: '+r.followup_certificate_status);
+                    detail(f,'Declared: '+istTime(r.followup_declared_at));
+                    detail(f,'Email: '+emailLabel(r.followup_email_status || 'unknown'));
+                    detail(f,'Attempts: '+(r.followup_email_attempts ?? '—'));
+                    detail(f,'Accepted: '+istTime(r.followup_email_sent_at));
+                    detail(f,'Last attempt: '+istTime(r.followup_email_last_attempt_at));
+                    if(r.followup_email_last_error) detail(f,r.followup_email_last_error);
+                    if(r.followup_certificate_status==='issued' && CERT_ID.test(r.followup_certificate_id)) {
+                        const url=API+'/internship/verify/'+r.followup_certificate_id;
+                        f.append(anchor('Download completion PDF',url+'/pdf?download=1'),anchor('Verify completion',url));
+                    }
+                } else detail(f,'No follow-up record');
                 const cell = tr.insertCell();
-                if (!r.completion_verified && r.end_date <= new Date(Date.now() + 19800000).toISOString().slice(0, 10)) {
+                if (r.eligibility_status !== 'rejected' && !r.completion_verified && r.end_date <= new Date(Date.now() + 19800000).toISOString().slice(0, 10)) {
                     cell.append(btn('Verify actual completion', async () => {
                         if (!confirm('Only continue if you independently checked actual internship completion for ' + r.full_name + ' (' + r.domain + ', ' + r.start_date + ' to ' + r.end_date + '). Payment or elapsed dates alone are not proof.')) return;
                         const result = await api('/admin/internship/approve', { certificate_id: r.certificate_id, confirm_completed: true });
@@ -725,29 +744,30 @@
                 if (r.certificate_status === 'issued' && CERT_ID.test(r.certificate_id)) {
                     const url = API + '/internship/verify/' + r.certificate_id;
                     cell.append(anchor('Download PDF', url + '/pdf?download=1'), anchor('Verify', url));
-                    if (r.payment_status === 'paid') cell.append(btn('Regenerate Certificate', async () => {
+                    /* Regeneration disabled until historical PDF preservation is audited. */
+                    if (false) cell.append(btn('Regenerate Certificate', async () => {
                         if (!confirm('Regenerate this previously issued certificate? Existing PDF will be replaced; no payment required.')) return;
                         const result = await api('/admin/internship/regenerate', { certificate_id: r.certificate_id });
                         await load(); msg(result.certificate_status === 'issued' ? 'Certificate regenerated.' : 'Regeneration requires follow-up.');
                     }));
                 }
             }
-            if (!$('rows').rows.length) { const t = $('rows').insertRow().insertCell(); t.colSpan = 6; t.className = 'status'; t.textContent = 'No matching records.'; }
+            if (!$('rows').rows.length) { const t = $('rows').insertRow().insertCell(); t.colSpan = 7; t.className = 'status'; t.textContent = 'No matching records.'; }
         }
         async function load() {
             try {
-                const d = await api('/admin/internship/list'); rows = d.rows || []; $('totals').replaceChildren();
-                for (const [label, value] of [['Registrations', d.totals.total], ['Paid', d.totals.paid || 0], ['Issued', d.totals.issued || 0], ['Revenue', '₹' + Number(d.totals.revenue_paise || 0) / 100], ['Emails sent (loaded)', rows.filter(r=>emailState(r)==='sent').length], ['Pending / sending (loaded)', rows.filter(r=>['pending','sending'].includes(emailState(r))).length], ['Failed (loaded)', rows.filter(r=>emailState(r)==='failed').length], ['Not scheduled (loaded)', rows.filter(r=>emailState(r)==='not_scheduled').length]]) {
-                    const card = document.createElement('div'); card.className = 'stat'; const l = document.createElement('span'), v = document.createElement('strong'); l.textContent = label; v.textContent = value; card.append(l, v); $('totals').append(card);
+                const current=session; const d = await api('/admin/internship/list'); if(current!==session)return; rows = d.rows || []; $('totals').replaceChildren();
+                for (const [label, value] of [['Registrations',d.totals.total],['Paid',d.totals.paid],['Recorded paid amount','₹'+Number(d.totals.revenue_paise||0)/100],['All issued',d.totals.total_certificates_issued],['Registration issued',d.totals.registration_issued],['Completion issued (all)',d.totals.total_completion_certificates],['Follow-up issued',d.totals.followup_issued],['Completion awaited',d.totals.completion_awaited],['Upcoming paid',d.totals.upcoming],['Ongoing paid',d.totals.ongoing],['Ended paid',d.totals.ended],['Emails accepted (all)',d.totals.total_emails_sent],['Emails failed (all)',d.totals.total_emails_failed],['Parent emails pending',d.totals.email_pending],['Follow-up emails pending',d.totals.followup_email_pending]]) {
+                    const card = document.createElement('div'); card.className = 'stat'; const l = document.createElement('span'), v = document.createElement('strong'); l.textContent = label; v.textContent = value ?? 'Unavailable'; card.append(l, v); $('totals').append(card);
                 }
                 render(); msg('Loaded ' + rows.length + ' records (maximum 500).');
             } catch (e) { rows = []; render(); $('totals').replaceChildren(); msg(e.message); }
         }
-        $('load').onclick = load; $('search').oninput = render; $('emailFilter').onchange = render;
+        $('load').onclick = () => { if($('secret').value){session++; token=$('secret').value; $('secret').value='';} load(); }; $('logout').onclick=()=>{session++;token='';$('secret').value='';rows=[];render();$('totals').replaceChildren();msg('Signed out');}; $('typeFilter').onchange=$('periodFilter').onchange=render; $('search').oninput = render; $('emailFilter').onchange = render;
         $('export').onclick = () => {
             if (!rows.length) return;
-            const keys = ['full_name', 'email', 'candidate_id', 'certificate_id', 'domain', 'completion_verified', 'eligibility_status', 'payment_status', 'certificate_status', 'amount_paise', 'email_status', 'email_attempts', 'email_sent_at', 'email_last_attempt_at', 'email_message_id', 'email_last_error'];
-            const quote = v => '"' + String(v ?? '').replace(/^[=+@\-\t\r]/, "'$&").replaceAll('"', '""') + '"';
+            const keys = ['full_name', 'email', 'candidate_id', 'certificate_id', 'domain', 'completion_verified', 'eligibility_status', 'payment_status', 'certificate_status', 'amount_paise', 'email_status', 'email_attempts', 'email_sent_at', 'email_last_attempt_at', 'email_message_id', 'email_last_error','registration_id','certificate_type','internship_status','followup_certificate_id','followup_certificate_status','followup_declared_at','followup_issued_at','followup_email_status','followup_email_attempts','followup_email_sent_at','followup_email_last_attempt_at','followup_email_last_error'];
+            const quote = v => '"' + String(v ?? '').replace(/^(?:\s*[=+@-]|[\t\r\n])/, "'$&").replaceAll('"', '""') + '"';
             const blob = new Blob([keys.join(',') + '\n' + rows.map(r => keys.map(k => quote(r[k])).join(',')).join('\n')], { type: 'text/csv' });
             const url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = 'alfido-internship-records.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
         };
