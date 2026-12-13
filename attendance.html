@@ -3,11 +3,13 @@
 
 <head>
 
+
+
     <!-- Basic Meta -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Alfido Tech - Attendance Record</title>
+    <title>Alfido Tech - Attendance Record</title> 
 
     <meta name="title" content="Alfido Tech - Attendance Record ">
 
@@ -28,6 +30,7 @@
     <!-- Canonical -->
     <link rel="canonical" href="https://www.alfidotech.com/attendance.html">
 
+
     <!-- Theme / Browser -->
     <meta name="theme-color" content="#d43635">
 
@@ -39,10 +42,12 @@
 
     <meta name="apple-mobile-web-app-title" content="Alfido Tech Attendance">
 
-    <!-- Favicon -->
-    <link rel="icon" type="image/webp" href="/img/nav-bar.png">
 
-    <link rel="apple-touch-icon" href="/img/nav-bar.png">
+    <!-- Favicon -->
+    <link rel="icon" type="image/webp" href="https://www.alfidotech.com/img/nav-bar.png">
+
+    <link rel="apple-touch-icon" href="https://www.alfidotech.com/img/nav-bar.png">
+
 
     <!-- Open Graph / Facebook / WhatsApp -->
     <meta property="og:type" content="website">
@@ -54,9 +59,9 @@
     <meta property="og:description"
         content="Generate a professional internship attendance record PDF with candidate details, internship duration, attendance summary and authorized signatures.">
 
-    <meta property="og:image" content="/img/alfido-intern-dashboard-og.webp">
+    <meta property="og:image" content="https://www.alfidotech.com/img/attendance-og.webp">
 
-    <meta property="og:image:secure_url" content="/img/alfido-intern-dashboard-og.webp">
+    <meta property="og:image:secure_url" content="https://www.alfidotech.com/img/attendance-og.webp">
 
     <meta property="og:image:type" content="image/webp">
 
@@ -70,6 +75,7 @@
 
     <meta property="og:locale" content="en_IN">
 
+
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image">
 
@@ -78,34 +84,47 @@
     <meta name="twitter:description"
         content="Generate and download professional internship attendance records from Alfido Tech.">
 
-    <meta name="twitter:image" content="/img/alfido-intern-dashboard-og.webp">
+    <meta name="twitter:image" content="https://www.alfidotech.com/img/attendance-og.webp">
 
     <meta name="twitter:image:alt" content="Alfido Tech Attendance Record Generator">
+
 
     <!-- Mobile Browser -->
     <meta name="format-detection" content="telephone=no">
 
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
 
+
     <!-- Preload Logo -->
-    <link rel="preload" as="image" href="/img/nav-bar.png">
+    <link rel="preload" as="image" href="https://www.alfidotech.com/img/nav-bar.png">
+
 
     <!-- Bootstrap 5 -->
-    <link href="/assets/vendor/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+
+
 
     <!-- =====================================================
          BOOTSTRAP 5
     ====================================================== -->
 
-    <link href="/assets/vendor/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
 
     <!-- =====================================================
          FONT AWESOME
     ====================================================== -->
 
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+
+
     <!-- =====================================================
          GOOGLE FONT
     ====================================================== -->
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 
     <!-- =====================================================
          JSPDF
@@ -114,12 +133,14 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js">
     </script>
 
+
     <!-- =====================================================
          JSPDF AUTOTABLE
     ====================================================== -->
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js">
     </script>
+
 
     <style>
         /* =========================================================
@@ -140,6 +161,7 @@
 
         }
 
+
         /* =========================================================
    GENERAL
 ========================================================= */
@@ -147,6 +169,7 @@
         * {
             box-sizing: border-box;
         }
+
 
         body {
 
@@ -159,6 +182,7 @@
             color: var(--dark);
 
         }
+
 
         /* =========================================================
    TOP BAR
@@ -180,6 +204,7 @@
 
         }
 
+
         .topbar-brand {
 
             display: flex;
@@ -193,6 +218,7 @@
             font-weight: 800;
 
         }
+
 
         .topbar-logo {
 
@@ -210,6 +236,7 @@
 
         }
 
+
         /* =========================================================
    HERO
 ========================================================= */
@@ -223,6 +250,7 @@
 
         }
 
+
         .hero h1 {
 
             font-size: 30px;
@@ -233,6 +261,7 @@
 
         }
 
+
         .hero p {
 
             color: var(--muted);
@@ -240,6 +269,7 @@
             margin: 0;
 
         }
+
 
         /* =========================================================
    FORM CARD
@@ -260,6 +290,7 @@
 
         }
 
+
         .card-heading {
 
             padding: 20px 25px;
@@ -275,11 +306,13 @@
 
         }
 
+
         .form-body {
 
             padding: 28px;
 
         }
+
 
         .form-label {
 
@@ -291,11 +324,13 @@
 
         }
 
+
         .required {
 
             color: var(--alfido-red);
 
         }
+
 
         .form-control,
         .form-select {
@@ -309,6 +344,7 @@
 
         }
 
+
         .form-control:focus,
         .form-select:focus {
 
@@ -319,6 +355,7 @@
                 0 0 0 .2rem rgba(212, 54, 53, .12);
 
         }
+
 
         .info-box {
 
@@ -336,6 +373,7 @@
             color: #59616d;
 
         }
+
 
         /* =========================================================
    BUTTON
@@ -366,6 +404,7 @@
 
         }
 
+
         .btn-generate:hover {
 
             color: #fff;
@@ -374,6 +413,7 @@
                 #a52222;
 
         }
+
 
         .btn-reset {
 
@@ -384,6 +424,7 @@
             font-weight: 600;
 
         }
+
 
         /* =========================================================
    PREVIEW
@@ -397,6 +438,7 @@
 
         }
 
+
         .preview-wrapper {
 
             background: #e5e9ed;
@@ -408,6 +450,7 @@
             overflow-x: auto;
 
         }
+
 
         .pdf-page {
 
@@ -429,6 +472,7 @@
 
         }
 
+
         /* =========================================================
    PDF HEADER
 ========================================================= */
@@ -444,6 +488,7 @@
 
         }
 
+
         .pdf-brand {
 
             display: flex;
@@ -453,6 +498,7 @@
             justify-content: space-between;
 
         }
+
 
         .pdf-logo {
 
@@ -469,6 +515,7 @@
 
         }
 
+
         .official-text {
 
             text-align: right;
@@ -479,11 +526,13 @@
 
         }
 
+
         .official-text strong {
 
             color: #666;
 
         }
+
 
         .document-title {
 
@@ -497,6 +546,7 @@
 
         }
 
+
         .document-subtitle {
 
             text-align: center;
@@ -506,6 +556,7 @@
             font-size: 9px;
 
         }
+
 
         /* =========================================================
    CANDIDATE BOX
@@ -524,6 +575,7 @@
 
         }
 
+
         .candidate-grid {
 
             display: grid;
@@ -535,6 +587,7 @@
 
         }
 
+
         .candidate-item {
 
             font-size: 8.5px;
@@ -543,6 +596,7 @@
 
         }
 
+
         .candidate-item strong {
 
             display: inline-block;
@@ -550,6 +604,7 @@
             min-width: 86px;
 
         }
+
 
         /* =========================================================
    ATTENDANCE HEADING
@@ -570,6 +625,7 @@
 
         }
 
+
         /* =========================================================
    ATTENDANCE TABLE
 ========================================================= */
@@ -584,6 +640,7 @@
 
         }
 
+
         .attendance-table th,
         .attendance-table td {
 
@@ -596,6 +653,7 @@
 
         }
 
+
         .attendance-table th {
 
             background: #f4f4f4;
@@ -604,11 +662,13 @@
 
         }
 
+
         .attendance-table td:nth-child(2) {
 
             text-align: left;
 
         }
+
 
         /* =========================================================
    SUMMARY
@@ -623,6 +683,7 @@
             margin-top: 12px;
 
         }
+
 
         .summary-item {
 
@@ -639,6 +700,7 @@
 
         }
 
+
         .summary-number {
 
             color: var(--alfido-red);
@@ -649,6 +711,7 @@
 
         }
 
+
         .summary-label {
 
             color: #777;
@@ -656,6 +719,7 @@
             font-size: 7px;
 
         }
+
 
         /* =========================================================
    DECLARATION
@@ -680,6 +744,7 @@
 
         }
 
+
         /* =========================================================
    SIGNATURE AREA
 ========================================================= */
@@ -701,6 +766,7 @@
 
         }
 
+
         .signature {
 
             width: 160px;
@@ -714,6 +780,7 @@
             align-items: center;
 
         }
+
 
         /* =========================================================
    MENTOR SIGNATURE
@@ -733,6 +800,7 @@
 
         }
 
+
         /* =========================================================
    HR SIGNATURE
 ========================================================= */
@@ -750,6 +818,7 @@
             margin-bottom: 2px;
 
         }
+
 
         /* =========================================================
    SIGNATURE LINE
@@ -770,6 +839,7 @@
 
         }
 
+
         .signature-small {
 
             font-size: 6.8px;
@@ -779,6 +849,7 @@
             margin-top: 2px;
 
         }
+
 
         /* =========================================================
    PDF FOOTER
@@ -804,6 +875,7 @@
 
         }
 
+
         /* =========================================================
    DOWNLOAD
 ========================================================= */
@@ -815,6 +887,7 @@
             padding: 25px 0;
 
         }
+
 
         .download-btn {
 
@@ -833,6 +906,7 @@
 
         }
 
+
         .download-btn:hover {
 
             background: #146c43;
@@ -840,6 +914,7 @@
             color: #fff;
 
         }
+
 
         /* =========================================================
    FOOTER
@@ -856,6 +931,7 @@
             padding: 25px;
 
         }
+
 
         /* =========================================================
    MOBILE
@@ -897,49 +973,57 @@
         }
     </style>
 
-<link rel="stylesheet" href="/assets/vendor/css/all.min.css">
-<link rel="preload" href="/assets/jakarta.woff2?v=153fc85b7029" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/alfido.css?v=5700520eebc4">
-<script defer src="/assets/alfido.js?v=a8f7426ebce7"></script>
-<link rel="stylesheet" href="/assets/pages.css?v=71d65ab5735a">
 </head>
 
-<body class="at-inner at-attendance">
-<nav id="at-nav" aria-label="Main navigation"><div class="wrap">
- <a href="/" class="at-logo" aria-label="Alfido Tech home"><img src="/assets/brand.webp" width="600" height="183" alt="Alfido Tech"></a>
- <div id="at-links">
- <a href="/" class="">Home</a>
- <details><summary>Internships<svg class="ai" aria-hidden="true" height="24" width="24"><use href="/assets/icons.svg#chevron-down"/></svg></summary><div><a href="/domains.html" class="">Explore internships</a>
-<a href="/registration.html" class="">Apply for an internship</a>
-<a href="/internProfile.html" class="">Intern profile</a>
-<a href="/task.html" class="">Project tasks</a>
-<a href="/submission.html" class="">Submit work</a>
-<a href="/internship-certificate.html" class="">Internship certificate</a></div></details>
- <a href="/assessment.html" class="">Assessments</a>
- <a href="/service.html" class="">IT Services</a>
- <details><summary>Resources<svg class="ai" aria-hidden="true" height="24" width="24"><use href="/assets/icons.svg#chevron-down"/></svg></summary><div><a href="/certificate.html" class="">Verify a certificate</a>
-<a href="/recover-internship.html" class="">Recover internship certificate</a>
-<a href="/recover-certificate.html" class="">Recover assessment certificate</a>
-<a href="/offer.html" class="">Offer letter</a>
-<a href="/lor.html" class="">Letter of recommendation</a>
-<a href="/report.html" class="">Weekly report card</a>
-<a href="/editor.html" class="">Code editor</a>
-<a href="/blog.html" class="">Blog</a></div></details>
- <a href="/contact.html" class="">Contact</a>
- </div>
- <a href="/registration.html" class="action">Apply Now<svg class="ai" aria-hidden="true" height="24" width="24"><use href="/assets/icons.svg#graduation-cap"/></svg></a>
- <button aria-expanded="false" aria-label="Open navigation" aria-controls="at-links" id="at-menu" type="button"><svg class="ai" aria-hidden="true" height="24" width="24"><use href="/assets/icons.svg#menu"/></svg><svg class="ai" aria-hidden="true" height="24" width="24"><use href="/assets/icons.svg#x"/></svg></button>
-</div></nav>
+
+<body>
+
 
     <!-- =========================================================
      TOP BAR
 ========================================================= -->
 
+    <header class="topbar">
+
+        <div class="container">
+
+            <div class="topbar-brand">
+
+                <img src="https://www.alfidotech.com/img/nav-bar.png" class="topbar-logo" alt="Alfido Tech">
+
+                <span>
+                    Alfido Tech
+                </span>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+
     <!-- =========================================================
      HERO
 ========================================================= -->
 
-    <section class="at-banner"><div class="wrap"><div><div class="kicker">Intern workspace</div><h1>Attendance record</h1><p>Prepare an internship attendance record and preview it before downloading.</p></div><div class="emblem"><svg class="ai" aria-hidden="true" height="24" width="24"><use href="/assets/icons.svg#calendar-days"/></svg></div></div></section>
+    <section class="hero">
+
+        <div class="container">
+
+            <h1>
+                Attendance Record Generator
+            </h1>
+
+            <p>
+                Generate your official Alfido Tech internship attendance record.
+            </p>
+
+        </div>
+
+    </section>
+
+
 
     <!-- =========================================================
      MAIN
@@ -947,11 +1031,13 @@
 
     <div class="container pb-5">
 
+
         <!-- =====================================================
          FORM CARD
     ====================================================== -->
 
         <div class="card main-card">
+
 
             <div class="card-heading">
 
@@ -961,7 +1047,9 @@
 
             </div>
 
+
             <div class="form-body">
+
 
                 <div class="info-box mb-4">
 
@@ -973,9 +1061,13 @@
 
                 </div>
 
+
+
                 <form id="attendanceForm">
 
+
                     <div class="row g-4">
+
 
                         <!-- FULL NAME -->
 
@@ -993,6 +1085,8 @@
 
                         </div>
 
+
+
                         <!-- CANDIDATE ID -->
 
                         <div class="col-md-6">
@@ -1008,6 +1102,8 @@
                                 placeholder="Example: BS/REG/101256" required>
 
                         </div>
+
+
 
                         <!-- DOMAIN -->
 
@@ -1057,6 +1153,8 @@
 
                         </div>
 
+
+
                         <!-- DURATION -->
 
                         <div class="col-md-6">
@@ -1105,6 +1203,8 @@
 
                         </div>
 
+
+
                         <!-- START DATE -->
 
                         <div class="col-md-6">
@@ -1120,6 +1220,8 @@
 
                         </div>
 
+
+
                         <!-- END DATE -->
 
                         <div class="col-md-6">
@@ -1134,6 +1236,8 @@
                             <input type="date" class="form-control" id="endDate" required>
 
                         </div>
+
+
 
                         <!-- COLLEGE -->
 
@@ -1151,6 +1255,8 @@
 
                         </div>
 
+
+
                         <!-- ORGANIZATION -->
 
                         <div class="col-md-6">
@@ -1165,11 +1271,17 @@
 
                         </div>
 
+
                     </div>
+
+
 
                     <hr class="my-4">
 
+
+
                     <div class="d-flex flex-column flex-sm-row justify-content-end gap-3">
+
 
                         <button type="reset" class="btn btn-outline-secondary btn-reset px-4">
 
@@ -1180,6 +1292,7 @@
 
                         </button>
 
+
                         <button type="submit" class="btn btn-generate">
 
                             <i class="fa-solid fa-file-pdf me-2">
@@ -1189,13 +1302,18 @@
 
                         </button>
 
+
                     </div>
 
+
                 </form>
+
 
             </div>
 
         </div>
+
+
 
         <!-- =====================================================
          PREVIEW
@@ -1203,15 +1321,20 @@
 
         <section id="previewSection">
 
+
             <h4 class="fw-bold mb-3">
 
                 Attendance Record Preview
 
             </h4>
 
+
+
             <div class="preview-wrapper">
 
+
                 <div id="pdfPage" class="pdf-page">
+
 
                     <!-- =================================================
                      PDF HEADER
@@ -1219,10 +1342,13 @@
 
                     <div class="pdf-header">
 
+
                         <div class="pdf-brand">
 
-                            <img src="/img/nav-bar.png" class="pdf-logo"
+
+                            <img src="https://www.alfidotech.com/img/nav-bar.png" class="pdf-logo"
                                 alt="Alfido Tech Logo">
+
 
                             <div class="official-text">
 
@@ -1236,7 +1362,10 @@
 
                             </div>
 
+
                         </div>
+
+
 
                         <div class="document-title">
 
@@ -1244,13 +1373,17 @@
 
                         </div>
 
+
                         <div class="document-subtitle">
 
                             Internship Attendance Statement
 
                         </div>
 
+
                     </div>
+
+
 
                     <!-- =================================================
                      CANDIDATE INFORMATION
@@ -1258,7 +1391,9 @@
 
                     <div class="candidate-box">
 
+
                         <div class="candidate-grid">
+
 
                             <div class="candidate-item">
 
@@ -1270,6 +1405,7 @@
 
                             </div>
 
+
                             <div class="candidate-item">
 
                                 <strong>
@@ -1279,6 +1415,7 @@
                                 <span id="pCandidateId"></span>
 
                             </div>
+
 
                             <div class="candidate-item">
 
@@ -1290,6 +1427,7 @@
 
                             </div>
 
+
                             <div class="candidate-item">
 
                                 <strong>
@@ -1299,6 +1437,7 @@
                                 <span id="pDuration"></span>
 
                             </div>
+
 
                             <div class="candidate-item">
 
@@ -1310,6 +1449,7 @@
 
                             </div>
 
+
                             <div class="candidate-item">
 
                                 <strong>
@@ -1319,6 +1459,7 @@
                                 <span id="pEndDate"></span>
 
                             </div>
+
 
                             <div class="candidate-item">
 
@@ -1330,6 +1471,7 @@
 
                             </div>
 
+
                             <div class="candidate-item">
 
                                 <strong>
@@ -1340,9 +1482,12 @@
 
                             </div>
 
+
                         </div>
 
                     </div>
+
+
 
                     <!-- =================================================
                      ATTENDANCE HEADING
@@ -1353,6 +1498,8 @@
                         ATTENDANCE DETAILS
 
                     </div>
+
+
 
                     <!-- =================================================
                      ATTENDANCE TABLE
@@ -1378,17 +1525,21 @@
 
                         </thead>
 
+
                         <tbody id="attendanceBody">
 
                         </tbody>
 
                     </table>
 
+
+
                     <!-- =================================================
                      SUMMARY
                 ================================================== -->
 
                     <div class="summary-box">
+
 
                         <div class="summary-item">
 
@@ -1406,6 +1557,8 @@
 
                         </div>
 
+
+
                         <div class="summary-item">
 
                             <div class="summary-number" id="workingDays">
@@ -1421,6 +1574,8 @@
                             </div>
 
                         </div>
+
+
 
                         <div class="summary-item">
 
@@ -1438,6 +1593,8 @@
 
                         </div>
 
+
+
                         <div class="summary-item">
 
                             <div class="summary-number" id="attendancePercentage">
@@ -1454,7 +1611,10 @@
 
                         </div>
 
+
                     </div>
+
+
 
                     <!-- =================================================
                      DECLARATION
@@ -1476,18 +1636,23 @@
 
                     </div>
 
+
+
                     <!-- =================================================
                      SIGNATURES
                 ================================================== -->
 
                     <div class="signature-area">
 
+
                         <!-- MENTOR -->
 
                         <div class="signature">
 
-                            <img src="/img/mentor.webp" alt="Mentor Signature"
+
+                            <img src="https://www.alfidotech.com/img/mentor.webp" alt="Mentor Signature"
                                 class="mentor-signature">
+
 
                             <div class="signature-line">
 
@@ -1495,19 +1660,25 @@
 
                             </div>
 
+
                             <div class="signature-small">
 
                                 Internship Mentor
 
                             </div>
 
+
                         </div>
+
+
 
                         <!-- HR -->
 
                         <div class="signature">
 
-                            <img src="/img/hr.png" alt="HR Signature" class="hr-signature">
+
+                            <img src="https://www.alfidotech.com/img/hr.png" alt="HR Signature" class="hr-signature">
+
 
                             <div class="signature-line">
 
@@ -1515,15 +1686,20 @@
 
                             </div>
 
+
                             <div class="signature-small">
 
                                 Alfido Tech
 
                             </div>
 
+
                         </div>
 
+
                     </div>
+
+
 
                     <!-- =================================================
                      FOOTER
@@ -1531,11 +1707,13 @@
 
                     <div class="pdf-footer">
 
+
                         <span>
 
                             Alfido Tech | Internship Program
 
                         </span>
+
 
                         <span>
 
@@ -1544,6 +1722,7 @@
 
                         </span>
 
+
                         <span>
 
                             Generated:
@@ -1551,17 +1730,22 @@
 
                         </span>
 
+
                     </div>
+
 
                 </div>
 
             </div>
+
+
 
             <!-- =====================================================
              DOWNLOAD
         ====================================================== -->
 
             <div class="download-area">
+
 
                 <button id="downloadBtn" class="btn download-btn">
 
@@ -1571,15 +1755,30 @@
 
                 </button>
 
+
             </div>
+
 
         </section>
 
+
     </div>
+
+
 
     <!-- =========================================================
      FOOTER
 ========================================================= -->
+
+    <footer class="site-footer">
+
+        ©
+        <span id="currentYear"></span>
+        Alfido Tech. All Rights Reserved.
+
+    </footer>
+
+
 
     <script>
 
@@ -1588,13 +1787,14 @@
         ========================================================= */
 
         const ALFIDO_LOGO =
-            "/img/nav-bar.png";
+            "https://www.alfidotech.com/img/nav-bar.png";
 
         const MENTOR_SIGNATURE =
-            "/img/mentor.webp";
+            "https://www.alfidotech.com/img/mentor.webp";
 
         const HR_SIGNATURE =
-            "/img/hr.png";
+            "https://www.alfidotech.com/img/hr.png";
+
 
         /* =========================================================
            ELEMENTS
@@ -1605,15 +1805,18 @@
                 "attendanceForm"
             );
 
+
         const previewSection =
             document.getElementById(
                 "previewSection"
             );
 
+
         const downloadBtn =
             document.getElementById(
                 "downloadBtn"
             );
+
 
         /* =========================================================
            YEAR
@@ -1623,6 +1826,7 @@
             "currentYear"
         ).textContent =
             new Date().getFullYear();
+
 
         /* =========================================================
            LOCAL DATE PARSER
@@ -1644,6 +1848,7 @@
 
         }
 
+
         /* =========================================================
            FORMAT DATE
         ========================================================= */
@@ -1656,8 +1861,10 @@
 
             }
 
+
             const date =
                 parseLocalDate(dateString);
+
 
             return date.toLocaleDateString(
                 "en-IN",
@@ -1669,6 +1876,7 @@
             );
 
         }
+
 
         /* =========================================================
            FORMAT PDF DATE
@@ -1692,11 +1900,13 @@
             const year =
                 now.getFullYear();
 
+
             return formatDate(
                 `${year}-${month}-${day}`
             );
 
         }
+
 
         /* =========================================================
            LOAD IMAGE AS DATA URL
@@ -1713,6 +1923,7 @@
                     img.crossOrigin =
                         "anonymous";
 
+
                     img.onload =
                         function () {
 
@@ -1723,16 +1934,20 @@
                                         "canvas"
                                     );
 
+
                                 canvas.width =
                                     img.naturalWidth;
 
+
                                 canvas.height =
                                     img.naturalHeight;
+
 
                                 const ctx =
                                     canvas.getContext(
                                         "2d"
                                     );
+
 
                                 ctx.drawImage(
                                     img,
@@ -1740,11 +1955,13 @@
                                     0
                                 );
 
+
                                 resolve(
                                     canvas.toDataURL(
                                         "image/png"
                                     )
                                 );
+
 
                             } catch (error) {
 
@@ -1753,6 +1970,7 @@
                             }
 
                         };
+
 
                     img.onerror =
                         function () {
@@ -1766,6 +1984,7 @@
 
                         };
 
+
                     img.src =
                         url;
 
@@ -1773,6 +1992,7 @@
             );
 
         }
+
 
         /* =========================================================
            GENERATE ATTENDANCE
@@ -1783,12 +2003,15 @@
             end
         ) {
 
+
             const tbody =
                 document.getElementById(
                     "attendanceBody"
                 );
 
+
             tbody.innerHTML = "";
+
 
             /*
              * IMPORTANT:
@@ -1797,11 +2020,14 @@
              * This prevents 01 Oct -> 30 Sep bug.
              */
 
+
             let current =
                 parseLocalDate(start);
 
+
             const endDate =
                 parseLocalDate(end);
+
 
             let serial = 1;
 
@@ -1811,25 +2037,32 @@
 
             let presentDays = 0;
 
+
+
             while (
                 current <= endDate
             ) {
 
+
                 const year =
                     current.getFullYear();
+
 
                 const month =
                     String(
                         current.getMonth() + 1
                     ).padStart(2, "0");
 
+
                 const day =
                     String(
                         current.getDate()
                     ).padStart(2, "0");
 
+
                 const dateString =
                     `${year}-${month}-${day}`;
+
 
                 const dayName =
                     current.toLocaleDateString(
@@ -1839,12 +2072,16 @@
                         }
                     );
 
+
                 const dayNumber =
                     current.getDay();
+
 
                 let status;
 
                 let remarks;
+
+
 
                 /*
                  * SATURDAY / SUNDAY
@@ -1862,6 +2099,7 @@
                         "Weekly Off";
 
                 }
+
 
                 /*
                  * MONDAY - FRIDAY
@@ -1881,12 +2119,16 @@
 
                 }
 
+
                 totalDays++;
+
+
 
                 const row =
                     document.createElement(
                         "tr"
                     );
+
 
                 row.innerHTML = `
 
@@ -1912,9 +2154,12 @@
 
         `;
 
+
                 tbody.appendChild(row);
 
+
                 serial++;
+
 
                 /*
                  * NEXT DAY
@@ -1926,7 +2171,10 @@
 
             }
 
+
+
             let percentage = 0;
+
 
             if (
                 workingDays > 0
@@ -1942,20 +2190,25 @@
 
             }
 
+
+
             document.getElementById(
                 "totalDays"
             ).textContent =
                 totalDays;
+
 
             document.getElementById(
                 "workingDays"
             ).textContent =
                 workingDays;
 
+
             document.getElementById(
                 "presentDays"
             ).textContent =
                 presentDays;
+
 
             document.getElementById(
                 "attendancePercentage"
@@ -1963,6 +2216,7 @@
                 percentage + "%";
 
         }
+
 
         /* =========================================================
            FORM SUBMIT
@@ -1974,45 +2228,56 @@
 
                 event.preventDefault();
 
+
+
                 const fullName =
                     document.getElementById(
                         "fullName"
                     ).value.trim();
+
 
                 const candidateId =
                     document.getElementById(
                         "candidateId"
                     ).value.trim();
 
+
                 const domain =
                     document.getElementById(
                         "domain"
                     ).value;
+
 
                 const duration =
                     document.getElementById(
                         "duration"
                     ).value;
 
+
                 const startDate =
                     document.getElementById(
                         "startDate"
                     ).value;
+
 
                 const endDate =
                     document.getElementById(
                         "endDate"
                     ).value;
 
+
                 const college =
                     document.getElementById(
                         "collegeName"
                     ).value.trim();
 
+
                 const organization =
                     document.getElementById(
                         "organizationName"
                     ).value;
+
+
 
                 /* =====================================================
                    DATE VALIDATION
@@ -2031,6 +2296,8 @@
 
                 }
 
+
+
                 /* =====================================================
                    PREVIEW DATA
                 ====================================================== */
@@ -2040,50 +2307,61 @@
                 ).textContent =
                     fullName;
 
+
                 document.getElementById(
                     "pCandidateId"
                 ).textContent =
                     candidateId;
+
 
                 document.getElementById(
                     "pDomain"
                 ).textContent =
                     domain;
 
+
                 document.getElementById(
                     "pDuration"
                 ).textContent =
                     duration;
+
 
                 document.getElementById(
                     "pStartDate"
                 ).textContent =
                     formatDate(startDate);
 
+
                 document.getElementById(
                     "pEndDate"
                 ).textContent =
                     formatDate(endDate);
+
 
                 document.getElementById(
                     "pCollege"
                 ).textContent =
                     college;
 
+
                 document.getElementById(
                     "pOrganization"
                 ).textContent =
                     organization;
+
 
                 document.getElementById(
                     "footerCandidateId"
                 ).textContent =
                     candidateId;
 
+
                 document.getElementById(
                     "generatedDate"
                 ).textContent =
                     getTodayFormatted();
+
+
 
                 /* =====================================================
                    GENERATE TABLE
@@ -2094,12 +2372,15 @@
                     endDate
                 );
 
+
+
                 /* =====================================================
                    SHOW PREVIEW
                 ====================================================== */
 
                 previewSection.style.display =
                     "block";
+
 
                 setTimeout(
                     function () {
@@ -2115,6 +2396,7 @@
             }
         );
 
+
         /* =========================================================
            DOWNLOAD PDF
         ========================================================= */
@@ -2123,11 +2405,14 @@
             "click",
             async function () {
 
+
                 const oldText =
                     downloadBtn.innerHTML;
 
+
                 downloadBtn.disabled =
                     true;
+
 
                 downloadBtn.innerHTML = `
 
@@ -2137,12 +2422,17 @@
 
         `;
 
+
+
                 try {
+
 
                     const {
                         jsPDF
                     } =
                         window.jspdf;
+
+
 
                     /* =================================================
                        CREATE PDF
@@ -2165,11 +2455,16 @@
 
                         });
 
+
+
                     const pageWidth =
                         doc.internal.pageSize.getWidth();
 
+
                     const pageHeight =
                         doc.internal.pageSize.getHeight();
+
+
 
                     /* =================================================
                        DATA
@@ -2180,40 +2475,49 @@
                             "fullName"
                         ).value.trim();
 
+
                     const candidateId =
                         document.getElementById(
                             "candidateId"
                         ).value.trim();
+
 
                     const domain =
                         document.getElementById(
                             "domain"
                         ).value;
 
+
                     const duration =
                         document.getElementById(
                             "duration"
                         ).value;
+
 
                     const startDate =
                         document.getElementById(
                             "startDate"
                         ).value;
 
+
                     const endDate =
                         document.getElementById(
                             "endDate"
                         ).value;
+
 
                     const college =
                         document.getElementById(
                             "collegeName"
                         ).value.trim();
 
+
                     const organization =
                         document.getElementById(
                             "organizationName"
                         ).value;
+
+
 
                     /* =================================================
                        LOAD IMAGES
@@ -2224,6 +2528,8 @@
                     let mentorData = null;
 
                     let hrData = null;
+
+
 
                     try {
 
@@ -2241,6 +2547,8 @@
 
                     }
 
+
+
                     try {
 
                         mentorData =
@@ -2256,6 +2564,8 @@
                         );
 
                     }
+
+
 
                     try {
 
@@ -2273,6 +2583,8 @@
 
                     }
 
+
+
                     /* =================================================
                        TOP RED BAR
                     ================================================== */
@@ -2283,6 +2595,7 @@
                         53
                     );
 
+
                     doc.rect(
                         0,
                         0,
@@ -2290,6 +2603,8 @@
                         6,
                         "F"
                     );
+
+
 
                     /* =================================================
                        LOGO
@@ -2316,6 +2631,8 @@
 
                     }
 
+
+
                     /* =================================================
                        OFFICIAL DOCUMENT
                     ================================================== */
@@ -2325,13 +2642,16 @@
                         "bold"
                     );
 
+
                     doc.setFontSize(8);
+
 
                     doc.setTextColor(
                         90,
                         90,
                         90
                     );
+
 
                     doc.text(
                         "OFFICIAL DOCUMENT",
@@ -2342,10 +2662,12 @@
                         }
                     );
 
+
                     doc.setFont(
                         "helvetica",
                         "normal"
                     );
+
 
                     doc.text(
                         "Internship Program",
@@ -2355,6 +2677,8 @@
                             align: "right"
                         }
                     );
+
+
 
                     /* =================================================
                        HEADER LINE
@@ -2366,9 +2690,11 @@
                         53
                     );
 
+
                     doc.setLineWidth(
                         0.8
                     );
+
 
                     doc.line(
                         15,
@@ -2376,6 +2702,8 @@
                         pageWidth - 15,
                         36
                     );
+
+
 
                     /* =================================================
                        TITLE
@@ -2387,14 +2715,17 @@
                         35
                     );
 
+
                     doc.setFont(
                         "helvetica",
                         "bold"
                     );
 
+
                     doc.setFontSize(
                         18
                     );
+
 
                     doc.text(
                         "ATTENDANCE RECORD",
@@ -2405,20 +2736,24 @@
                         }
                     );
 
+
                     doc.setFont(
                         "helvetica",
                         "normal"
                     );
 
+
                     doc.setFontSize(
                         8
                     );
+
 
                     doc.setTextColor(
                         110,
                         110,
                         110
                     );
+
 
                     doc.text(
                         "Internship Attendance Statement",
@@ -2429,6 +2764,8 @@
                         }
                     );
 
+
+
                     /* =================================================
                        CANDIDATE BOX
                     ================================================== */
@@ -2436,17 +2773,20 @@
                     const infoY =
                         60;
 
+
                     doc.setFillColor(
                         249,
                         249,
                         249
                     );
 
+
                     doc.setDrawColor(
                         220,
                         220,
                         220
                     );
+
 
                     doc.roundedRect(
                         15,
@@ -2458,14 +2798,18 @@
                         "FD"
                     );
 
+
+
                     doc.setFont(
                         "helvetica",
                         "bold"
                     );
 
+
                     doc.setFontSize(
                         8
                     );
+
 
                     doc.setTextColor(
                         40,
@@ -2473,11 +2817,13 @@
                         40
                     );
 
+
                     doc.text(
                         "Candidate Name:",
                         20,
                         infoY + 9
                     );
+
 
                     doc.text(
                         "Candidate ID:",
@@ -2485,11 +2831,13 @@
                         infoY + 9
                     );
 
+
                     doc.text(
                         "Domain:",
                         20,
                         infoY + 19
                     );
+
 
                     doc.text(
                         "Duration:",
@@ -2497,11 +2845,13 @@
                         infoY + 19
                     );
 
+
                     doc.text(
                         "Start Date:",
                         20,
                         infoY + 29
                     );
+
 
                     doc.text(
                         "End Date:",
@@ -2509,11 +2859,13 @@
                         infoY + 29
                     );
 
+
                     doc.text(
                         "College:",
                         20,
                         infoY + 37
                     );
+
 
                     doc.text(
                         "Organization:",
@@ -2521,10 +2873,14 @@
                         infoY + 37
                     );
 
+
+
                     doc.setFont(
                         "helvetica",
                         "normal"
                     );
+
+
 
                     doc.text(
                         fullName,
@@ -2532,11 +2888,13 @@
                         infoY + 9
                     );
 
+
                     doc.text(
                         candidateId,
                         137,
                         infoY + 9
                     );
+
 
                     doc.text(
                         domain,
@@ -2544,11 +2902,13 @@
                         infoY + 19
                     );
 
+
                     doc.text(
                         duration,
                         137,
                         infoY + 19
                     );
+
 
                     doc.text(
                         formatDate(startDate),
@@ -2556,11 +2916,13 @@
                         infoY + 29
                     );
 
+
                     doc.text(
                         formatDate(endDate),
                         137,
                         infoY + 29
                     );
+
 
                     /*
                      * College may be long.
@@ -2572,17 +2934,21 @@
                             48
                         );
 
+
                     doc.text(
                         collegeText,
                         53,
                         infoY + 37
                     );
 
+
                     doc.text(
                         organization,
                         137,
                         infoY + 37
                     );
+
+
 
                     /* =================================================
                        TABLE HEADING
@@ -2594,6 +2960,7 @@
                         53
                     );
 
+
                     doc.rect(
                         15,
                         106,
@@ -2602,14 +2969,17 @@
                         "F"
                     );
 
+
                     doc.setFont(
                         "helvetica",
                         "bold"
                     );
 
+
                     doc.setFontSize(
                         8.5
                     );
+
 
                     doc.setTextColor(
                         255,
@@ -2617,11 +2987,14 @@
                         255
                     );
 
+
                     doc.text(
                         "ATTENDANCE DETAILS",
                         20,
                         111.5
                     );
+
+
 
                     /* =================================================
                        GET TABLE ROWS
@@ -2629,10 +3002,12 @@
 
                     const rows = [];
 
+
                     const tableRows =
                         document.querySelectorAll(
                             "#attendanceBody tr"
                         );
+
 
                     tableRows.forEach(
                         function (row) {
@@ -2641,6 +3016,7 @@
                                 row.querySelectorAll(
                                     "td"
                                 );
+
 
                             rows.push([
 
@@ -2658,6 +3034,8 @@
 
                         }
                     );
+
+
 
                     /* =================================================
                        AUTOTABLE
@@ -2791,6 +3169,7 @@
                         didDrawPage:
                             function () {
 
+
                                 /*
                                  * PAGE FOOTER
                                  */
@@ -2801,9 +3180,11 @@
                                     220
                                 );
 
+
                                 doc.setLineWidth(
                                     0.2
                                 );
+
 
                                 doc.line(
                                     15,
@@ -2812,14 +3193,17 @@
                                     pageHeight - 13
                                 );
 
+
                                 doc.setFont(
                                     "helvetica",
                                     "normal"
                                 );
 
+
                                 doc.setFontSize(
                                     6.5
                                 );
+
 
                                 doc.setTextColor(
                                     120,
@@ -2827,11 +3211,13 @@
                                     120
                                 );
 
+
                                 doc.text(
                                     "Alfido Tech | Internship Program",
                                     15,
                                     pageHeight - 8
                                 );
+
 
                                 doc.text(
                                     "Candidate ID: " +
@@ -2843,6 +3229,7 @@
                                             "center"
                                     }
                                 );
+
 
                                 doc.text(
                                     "Page " +
@@ -2859,12 +3246,16 @@
 
                     });
 
+
+
                     /* =================================================
                        FINAL TABLE POSITION
                     ================================================== */
 
                     let finalY =
                         doc.lastAutoTable.finalY + 7;
+
+
 
                     /*
                      * Make sure summary has enough room.
@@ -2881,6 +3272,8 @@
 
                     }
 
+
+
                     /* =================================================
                        SUMMARY
                     ================================================== */
@@ -2890,6 +3283,7 @@
                         249,
                         249
                     );
+
 
                     doc.roundedRect(
                         15,
@@ -2901,25 +3295,31 @@
                         "F"
                     );
 
+
                     const total =
                         document.getElementById(
                             "totalDays"
                         ).textContent;
+
 
                     const working =
                         document.getElementById(
                             "workingDays"
                         ).textContent;
 
+
                     const present =
                         document.getElementById(
                             "presentDays"
                         ).textContent;
 
+
                     const percentage =
                         document.getElementById(
                             "attendancePercentage"
                         ).textContent;
+
+
 
                     const summaryX = [
 
@@ -2933,6 +3333,7 @@
 
                     ];
 
+
                     const summaryLabels = [
 
                         "Total Days",
@@ -2944,6 +3345,7 @@
                         "Attendance"
 
                     ];
+
 
                     const summaryValues = [
 
@@ -2957,20 +3359,25 @@
 
                     ];
 
+
+
                     doc.setFont(
                         "helvetica",
                         "bold"
                     );
 
+
                     doc.setFontSize(
                         8
                     );
+
 
                     doc.setTextColor(
                         212,
                         54,
                         53
                     );
+
 
                     for (
                         let i = 0;
@@ -2990,15 +3397,19 @@
 
                     }
 
+
+
                     doc.setFontSize(
                         11
                     );
+
 
                     doc.setTextColor(
                         35,
                         35,
                         35
                     );
+
 
                     for (
                         let i = 0;
@@ -3018,24 +3429,30 @@
 
                     }
 
+
+
                     /* =================================================
                        DECLARATION
                     ================================================== */
 
                     finalY += 27;
 
+
                     const declaration =
 
                         "Declaration: This attendance record has been generated for the internship program conducted by Alfido Tech. The record represents the attendance status during the internship period mentioned above and is issued for official academic and internship documentation purposes.";
+
 
                     doc.setFont(
                         "helvetica",
                         "normal"
                     );
 
+
                     doc.setFontSize(
                         7.5
                     );
+
 
                     doc.setTextColor(
                         75,
@@ -3043,11 +3460,13 @@
                         75
                     );
 
+
                     const declarationLines =
                         doc.splitTextToSize(
                             declaration,
                             pageWidth - 40
                         );
+
 
                     doc.text(
                         declarationLines,
@@ -3055,12 +3474,16 @@
                         finalY
                     );
 
+
                     const declarationHeight =
                         declarationLines.length *
                         3.5;
 
+
                     finalY +=
                         declarationHeight + 8;
+
+
 
                     /* =================================================
                        SIGNATURE AREA
@@ -3078,8 +3501,11 @@
 
                     }
 
+
                     const signatureY =
                         finalY + 8;
+
+
 
                     /* =================================================
                        MENTOR SIGNATURE
@@ -3106,6 +3532,8 @@
 
                     }
 
+
+
                     /* =================================================
                        HR SIGNATURE
                        28 x 18 MM
@@ -3131,6 +3559,8 @@
 
                     }
 
+
+
                     /* =================================================
                        SIGNATURE LINES
                     ================================================== */
@@ -3141,9 +3571,11 @@
                         50
                     );
 
+
                     doc.setLineWidth(
                         0.3
                     );
+
 
                     /* Mentor */
 
@@ -3159,6 +3591,7 @@
 
                     );
 
+
                     /* HR */
 
                     doc.line(
@@ -3173,6 +3606,8 @@
 
                     );
 
+
+
                     /* =================================================
                        SIGNATURE TITLES
                     ================================================== */
@@ -3182,15 +3617,18 @@
                         "bold"
                     );
 
+
                     doc.setFontSize(
                         8
                     );
+
 
                     doc.setTextColor(
                         30,
                         30,
                         30
                     );
+
 
                     doc.text(
 
@@ -3207,6 +3645,7 @@
 
                     );
 
+
                     doc.text(
 
                         "HR / Authorized Signatory",
@@ -3222,6 +3661,8 @@
 
                     );
 
+
+
                     /* =================================================
                        SIGNATURE SUBTITLE
                     ================================================== */
@@ -3231,15 +3672,18 @@
                         "normal"
                     );
 
+
                     doc.setFontSize(
                         7
                     );
+
 
                     doc.setTextColor(
                         110,
                         110,
                         110
                     );
+
 
                     doc.text(
 
@@ -3256,6 +3700,7 @@
 
                     );
 
+
                     doc.text(
 
                         "Alfido Tech",
@@ -3271,12 +3716,16 @@
 
                     );
 
+
+
                     /* =================================================
                        FINAL FOOTER
                     ================================================== */
 
                     const footerY =
                         signatureY + 22;
+
+
 
                     /*
                      * Footer only if there is enough space.
@@ -3287,15 +3736,18 @@
                         pageHeight - 5
                     ) {
 
+
                         doc.setDrawColor(
                             220,
                             220,
                             220
                         );
 
+
                         doc.setLineWidth(
                             0.2
                         );
+
 
                         doc.line(
 
@@ -3309,20 +3761,24 @@
 
                         );
 
+
                         doc.setFont(
                             "helvetica",
                             "normal"
                         );
 
+
                         doc.setFontSize(
                             6.5
                         );
+
 
                         doc.setTextColor(
                             120,
                             120,
                             120
                         );
+
 
                         doc.text(
 
@@ -3333,6 +3789,7 @@
                             footerY + 6
 
                         );
+
 
                         doc.text(
 
@@ -3349,6 +3806,7 @@
                             }
 
                         );
+
 
                         doc.text(
 
@@ -3368,6 +3826,8 @@
 
                     }
 
+
+
                     /* =================================================
                        FILE NAME
                     ================================================== */
@@ -3381,6 +3841,7 @@
                             )
                             .toLowerCase();
 
+
                     const safeCandidateId =
 
                         candidateId
@@ -3388,6 +3849,7 @@
                                 /[^a-z0-9]/gi,
                                 "_"
                             );
+
 
                     const fileName =
 
@@ -3401,6 +3863,8 @@
 
                         ".pdf";
 
+
+
                     /* =================================================
                        DOWNLOAD
                     ================================================== */
@@ -3408,6 +3872,7 @@
                     doc.save(
                         fileName
                     );
+
 
                 }
 
@@ -3417,16 +3882,19 @@
                         error
                     );
 
+
                     alert(
                         "PDF generate karte waqt error aaya. Browser Console check karein."
                     );
 
                 }
 
+
                 finally {
 
                     downloadBtn.disabled =
                         false;
+
 
                     downloadBtn.innerHTML =
                         oldText;
@@ -3435,6 +3903,7 @@
 
             }
         );
+
 
         /* =========================================================
            RESET
@@ -3459,34 +3928,7 @@
 
     </script>
 
-<footer id="at-foot"><div class="wrap">
- <div class="at-cols">
- <div><a href="/" class="at-logo" aria-label="Alfido Tech home"><img src="/assets/brand.webp" width="600" height="183" alt="Alfido Tech"></a><p>Remote internships, skill assessments and digital services from Hyderabad, India.</p><a href="mailto:info@alfidotech.com" class="">info@alfidotech.com</a><a href="tel:+919977465250" class="">+91 99774 65250</a></div>
- <div><h3>Internships</h3><a href="/domains.html" class="">Explore internships</a>
-<a href="/registration.html" class="">Apply for an internship</a>
-<a href="/internProfile.html" class="">Intern profile</a>
-<a href="/task.html" class="">Project tasks</a>
-<a href="/submission.html" class="">Submit work</a>
-<a href="/assessment.html" class="">Skill assessments</a></div>
- <div><h3>Certificates &amp; tools</h3><a href="/internship-certificate.html" class="">Internship certificate</a>
-<a href="/certificate.html" class="">Verify a certificate</a>
-<a href="/recover-internship.html" class="">Recover internship certificate</a>
-<a href="/recover-certificate.html" class="">Recover assessment certificate</a>
-<a href="/offer.html" class="">Offer letter</a>
-<a href="/lor.html" class="">Letter of recommendation</a>
-<a href="/report.html" class="">Weekly report card</a>
-<a href="/editor.html" class="">Code editor</a></div>
- <div><h3>Alfido Tech</h3><a href="/about-us.html" class="">About us</a>
-<a href="/service.html" class="">IT services</a>
-<a href="/contact.html" class="">Contact us</a>
-<a href="/blog.html" class="">Blog</a></div>
- <div><h3>Connect</h3><a href="https://www.linkedin.com/company/alfido-tech/" class="">LinkedIn</a><a href="https://whatsapp.com/channel/0029Va9oTsF1CYoKbCt5TJ41" class="">WhatsApp</a><a href="https://www.facebook.com/people/Alfido-Tech/61552559429791/" class="">Facebook</a><a href="https://t.me/+s9WykS4sL7hlN2I1" class="">Telegram</a><a href="https://www.instagram.com/alfido_tech/" class="">Instagram</a><a href="https://twitter.com/alfidotech" class="">X</a></div>
- </div><div class="at-copy"><span>© 2026 Alfido Tech</span><a href="/privacy-policy.html" class="">Privacy</a>
-<a href="/terms-and-conditions.html" class="">Terms</a>
-<a href="/refund-policy.html" class="">Refunds</a>
-<a href="/cookie-policy.html" class="">Cookies</a>
-<a href="/disclaimer.html" class="">Disclaimer</a></div>
-</div></footer>
+
 </body>
 
 </html>
