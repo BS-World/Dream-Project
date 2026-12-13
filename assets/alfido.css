@@ -1,4 +1,4 @@
-@font-face{font-family:Jakarta;src:url(jakarta.woff2) format('woff2');font-style:normal;font-weight:200 800;font-display:swap}
+@font-face{font-family:Jakarta;src:url("/assets/jakarta.woff2?v=153fc85b7029") format('woff2');font-style:normal;font-weight:200 800;font-display:swap}
 :root{--red-at:#d01927;--ink:#0b1c2c;--navy:#0a1c2c;--gold:#ffbd2d;--copy:#506072;--edge:#dce3ea;--mist:#f5f8fb;--font-at:Jakarta,Arial,sans-serif;--bar:86px;--shade:0 12px 35px #122b4510}
 html{scroll-padding-top:calc(var(--bar) + 18px)}
 body.at-page{margin:0;color:var(--ink);background:white;font:500 1rem/1.65 var(--font-at)}

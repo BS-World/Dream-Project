@@ -1,4 +1,12 @@
 (() => {
+ // A cache can serve an empty stylesheet with HTTP 200, which does not fire an error event.
+ // This deferred script runs after styles. Retry at most once, even on older HTML.
+ const theme = document.querySelector('link[rel="stylesheet"][href^="/assets/alfido.css"]');
+ if (theme && !getComputedStyle(document.documentElement).getPropertyValue('--red-at').trim()) {
+   const fresh = new URL(theme.href);
+   fresh.searchParams.set('retry', 'theme-v3');
+   theme.href = fresh.href;
+ }
  const q = sel => document.querySelector(sel);
  const all = sel => Array.from(document.querySelectorAll(sel));
  const params = new URLSearchParams(location.search);
