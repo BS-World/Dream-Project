@@ -1,72 +1,18 @@
-const CACHE_NAME = "alfido-tech-v1";
-const OFFLINE_URL = "/offline.html";
-
-const ASSETS_TO_CACHE = [
-  "/",
-  "/index.html",
-  "/css/styles.css",
-  "/img/Logo.png",
-  "/img/favicon/favicon-32x32.png",
-  "/img/favicon/android-icon-192x192.png",
-  OFFLINE_URL
-];
-
-/* ================= INSTALL ================= */
-self.addEventListener("install", event => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then(cache => cache.addAll(ASSETS_TO_CACHE))
-  );
-  self.skipWaiting();
+const CACHE = 'alfido-tech-v2';
+const SHELL = ['/offline.html','/assets/alfido.css','/assets/alfido.js','/assets/brand.webp','/assets/icons.svg','/assets/jakarta.woff2'];
+self.addEventListener('install', event => {
+  event.waitUntil(caches.open(CACHE).then(store => store.addAll(SHELL)).then(() => self.skipWaiting()));
 });
-
-/* ================= ACTIVATE ================= */
-self.addEventListener("activate", event => {
-  event.waitUntil(
-    caches.keys().then(keys =>
-      Promise.all(
-        keys
-          .filter(key => key !== CACHE_NAME)
-          .map(key => caches.delete(key))
-      )
-    )
-  );
-  self.clients.claim();
+self.addEventListener('activate', event => {
+  event.waitUntil(caches.delete('alfido-tech-v1').then(() => self.clients.claim()));
 });
-
-/* ================= FETCH ================= */
-self.addEventListener("fetch", event => {
-  const req = event.request;
-
-  /* ❌ Ignore non-GET requests */
-  if (req.method !== "GET") return;
-
-  /* ❌ Ignore chrome / browser extension requests */
-  if (
-    req.url.startsWith("chrome-extension://") ||
-    req.url.startsWith("moz-extension://") ||
-    req.url.startsWith("edge-extension://")
-  ) {
-    return;
-  }
-
-  event.respondWith(
-    fetch(req)
-      .then(response => {
-        /* ❌ Do not cache opaque or invalid responses */
-        if (!response || response.status !== 200 || response.type === "opaque") {
-          return response;
-        }
-
-        const clone = response.clone();
-        caches.open(CACHE_NAME).then(cache => {
-          cache.put(req, clone);
-        });
-
-        return response;
-      })
-      .catch(() => {
-        return caches.match(req).then(res => res || caches.match(OFFLINE_URL));
-      })
-  );
+self.addEventListener('fetch', event => {
+  const request = event.request;
+  const url = new URL(request.url);
+  if (request.method !== 'GET' || url.origin !== self.location.origin) return;
+  if (request.mode !== 'navigate' && !SHELL.includes(url.pathname)) return;
+  event.respondWith(fetch(request).catch(async () => {
+    const store = await caches.open(CACHE);
+    return (await store.match(request.mode === 'navigate' ? '/offline.html' : url.pathname)) || Response.error();
+  }));
 });
-/* ================= SYNC ================= */

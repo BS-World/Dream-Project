@@ -79,13 +79,12 @@
 
 
     <!-- Bootstrap 5 -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
 
     <!-- Google Font -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
-        rel="stylesheet">
 
-    <link rel="stylesheet" href="css/styles.css">
+
+
 
     <!-- Google Tag Manager -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-HKXWNH34MG"></script>
@@ -96,775 +95,169 @@
         gtag('config', 'G-HKXWNH34MG');
     </script>
 
-    <style>
-        body {
-            font-family: 'Poppins', sans-serif;
-        }
 
-        .hero {
-            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
-            color: #fff;
-        }
 
-        .badge-custom {
-            background: rgba(255, 255, 255, 0.15);
-            padding: 6px 14px;
-            border-radius: 50px;
-            font-size: 14px;
-        }
-
-        .service-card {
-            border: none;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .service-card:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
-        }
-
-
-
-        /* ================= HERO ================= */
-        .hero {
-            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
-            color: #fff;
-        }
-
-        /* Badge */
-        .badge-custom {
-            background: rgba(255, 255, 255, 0.15);
-            padding: 8px 16px;
-            border-radius: 50px;
-            font-size: 14px;
-            backdrop-filter: blur(6px);
-        }
-
-        /* Image animation */
-        .hero-img-wrapper img {
-            animation: floatHero 6s ease-in-out infinite;
-        }
-
-        @keyframes floatHero {
-            0% {
-                transform: translateY(0);
-            }
-
-            50% {
-                transform: translateY(-10px);
-            }
-
-            100% {
-                transform: translateY(0);
-            }
-        }
-
-        /* Mobile spacing */
-        @media (max-width: 768px) {
-            .hero {
-                text-align: center;
-            }
-
-            .hero .btn {
-                width: 100%;
-            }
-        }
-
-        .hero-header {
-            min-height: 70vh;
-            padding-top: 120px;
-            padding-bottom: 80px;
-
-            background:
-                linear-gradient(135deg,
-                    rgba(20, 5, 5, 0.85),
-                    rgba(120, 10, 10, 0.85),
-                    rgba(20, 5, 5, 0.9)),
-                url("img/banar.webp");
-
-            background-repeat: no-repeat;
-            background-size: 200%;
-            /* zoomed – 50% visible */
-            background-position: center;
-
-            display: flex;
-            align-items: center;
-        }
-
-
-
-        @media (max-width: 768px) {
-            .hero-header {
-                min-height: 75vh;
-                padding-top: 100px;
-                padding-bottom: 60px;
-            }
-
-            .hero-header h1 {
-                font-size: 2rem;
-            }
-        }
-
-        /* Overlay */
-        .popup-overlay {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.6);
-            align-items: center;
-            justify-content: center;
-            z-index: 1000;
-            opacity: 0;
-            transition: opacity 0.5s ease;
-            /* fade effect */
-        }
-
-        .popup-overlay.show {
-            display: flex;
-            opacity: 1;
-        }
-
-        .popup-overlay.hide {
-            opacity: 0;
-            transition: opacity 0.5s ease;
-        }
-
-        /* Popup Box */
-        .popup-box {
-            background: #fff;
-            padding: 30px;
-            border-radius: 12px;
-            text-align: center;
-            max-width: 400px;
-            width: 90%;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
-            animation: fadeInUp 0.4s ease;
-        }
-
-        /* Success Tick */
-        .tick {
-            font-size: 60px;
-            color: green;
-            animation: pop 0.4s ease;
-        }
-
-        /* Tick Pop Animation */
-        @keyframes pop {
-            0% {
-                transform: scale(0.5);
-                opacity: 0;
-            }
-
-            50% {
-                transform: scale(1.2);
-                opacity: 1;
-            }
-
-            100% {
-                transform: scale(1);
-            }
-        }
-
-        /* Box Fade-in */
-        @keyframes fadeInUp {
-            from {
-                transform: translateY(30px);
-                opacity: 0;
-            }
-
-            to {
-                transform: translateY(0);
-                opacity: 1;
-            }
-        }
-        .domain-level {
-            font-size: 0.75rem;
-            padding: 4px 10px;
-            border-radius: 20px;
-            background: rgba(255, 193, 7, 0.15);
-            border: 1px solid rgba(255, 193, 7, 0.35);
-            color: #ee190a;
-            font-weight: 600;
-        }
-         /* ================= STAR HOVER GLOW ================= */
-        .domain-rating i {
-            transition: transform 0.25s ease, text-shadow 0.25s ease;
-        }
-
-        .card-custom:hover .domain-rating i {
-            transform: scale(1.15);
-            text-shadow:
-                0 0 6px rgba(255, 193, 7, 0.9),
-                0 0 14px rgba(255, 193, 7, 0.6),
-                0 0 24px rgba(255, 193, 7, 0.4);
-        }
-
-        /* Optional: subtle card glow */
-        .card-custom:hover {
-            box-shadow: 0 0 25px rgba(255, 193, 7, 0.15);
-            transform: translateY(-4px);
-            transition: all 0.3s ease;
-        }
-        /* ================= CARD ================= */
-        .card-custom {
-            background: rgba(255, 255, 255, 0.08);
-            backdrop-filter: blur(18px);
-            border-radius: 18px;
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            color: #f10c0c;
-        }
-
-        .card-custom h4,
-        .card-custom h5,
-        .card-custom p strong {
-            color: #ff2407;
-        }
-    </style>
-</head>
-
-<body>
-    <div id="header"></div>
-
-    <!-- ================= INTERNSHIP DOMAINS HERO ================= -->
-    <section class="hero-header d-flex align-items-center text-center">
-        <div class="container">
-
-            <span class="badge bg-info text-dark mb-3 px-3 py-2 rounded-pill fw-semibold">
-                19+ Industry-Oriented Domains
-            </span>
-
-            <h1 class="fw-bold text-white mt-3">
-                Explore Internship Domains
-            </h1>
-
-            <p class="lead text-white-50 mt-3">
-                Choose from high-demand IT domains designed for real-world skills and career growth
-            </p>
-
-            <div class="d-flex justify-content-center gap-3 mt-4 flex-wrap">
-                <a href="#domains" class="btn btn-danger btn-lg fw-bold px-5 rounded-pill">
-                    View Domains
-                </a>
-
-                <a href="https://www.alfidotech.com/registration.html" class="btn btn-outline-light btn-lg fw-semibold px-4 rounded-pill">
-                    Apply Now
-                </a>
-            </div>
-
-        </div>
-    </section>
-
-    <!-- ================= DOMAINS SECTION ================= -->
-    <section class="py-5" itemscope itemtype="https://schema.org/ItemList">
-        <div class="container">
-
-            <!-- <div class="text-center mb-5">
-                <h2 class="fw-bold text-warning">Explore Internship Domains</h2>
-                <p class="text-secondary">
-                    Industry-aligned internship programs with assessment, certification, and career-ready projects.
-                </p>
-            </div> -->
-
-            <div class="row g-4">
-
-                <!-- ========= DOMAIN CARD TEMPLATE ========= -->
-
-                <!-- Frontend Developer -->
-                <div class="col-lg-4 col-md-6" itemprop="itemListElement" itemscope
-                    itemtype="https://schema.org/Course">
-                    <div class="card card-custom h-100 p-4">
-                        <img src="img/domains/frontend.webp" class="domain-img" alt="Frontend Developer Internship"
-                            itemprop="image">
-
-                        <h4 class="fw-bold" itemprop="name">Frontend Developer</h4>
-
-                        <div class="d-flex justify-content-between align-items-center mb-2">
-                            <div class="domain-rating">
-                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                                    class="fas fa-star"></i><i class="far fa-star"></i>
-                            </div>
-                            <span class="domain-level">Beginner</span>
-                        </div>
-
-                        <p class="text-secondary small" itemprop="description">
-                            HTML, CSS, JavaScript, Bootstrap, responsive UI & accessibility.
-                        </p>
-
-                        <div class="d-grid gap-2 mt-auto">
-                            <a href="assessment.html?domain=Frontend Developer"
-                                class="btn btn-outline-warning rounded-pill fw-bold">
-                                Start Assessment
-                            </a>
-                            <a href="https://www.alfidotech.com/registration.html?domain=Frontend Developer"
-                                class="btn btn-danger rounded-pill fw-bold">
-                                Apply Internship
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- React.js -->
-                <div class="col-lg-4 col-md-6">
-                    <div class="card card-custom h-100 p-4">
-                        <img src="img/domains/react.webp" class="domain-img" alt="React Internship">
-                        <h4 class="fw-bold">React.js Developer</h4>
-                        <div class="d-flex justify-content-between mb-2">
-                            <div class="domain-rating">
-                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                                    class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
-                            </div>
-                            <span class="domain-level">Intermediate</span>
-                        </div>
-                        <p class="text-secondary small">
-                            React components, hooks, routing, API integration.
-                        </p>
-                        <div class="d-grid gap-2 mt-auto">
-                            <a href="assessment.html?domain=React.js"
-                                class="btn btn-outline-warning rounded-pill fw-bold">Start Assessment</a>
-                            <a href="https://www.alfidotech.com/registration.html?domain=React.js" class="btn btn-danger rounded-pill fw-bold">Apply
-                                Internship</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- MERN Stack -->
-                <div class="col-lg-4 col-md-6">
-                    <div class="card card-custom h-100 p-4">
-                        <img src="img/domains/mern.webp" class="domain-img" alt="MERN Stack Internship">
-                        <h4 class="fw-bold">MERN Stack Developer</h4>
-                        <div class="d-flex justify-content-between mb-2">
-                            <div class="domain-rating">
-                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                                    class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
-                            </div>
-                            <span class="domain-level">Advanced</span>
-                        </div>
-                        <p class="text-secondary small">
-                            MongoDB, Express, React, Node.js full-stack projects.
-                        </p>
-                        <div class="d-grid gap-2 mt-auto">
-                            <a href="assessment.html?domain=MERN Stack"
-                                class="btn btn-outline-warning rounded-pill fw-bold">Start Assessment</a>
-                            <a href="https://www.alfidotech.com/registration.html?domain=MERN Stack"
-                                class="btn btn-danger rounded-pill fw-bold">Apply Internship</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Python Developer -->
-                <div class="col-lg-4 col-md-6">
-                    <div class="card card-custom h-100 p-4">
-                        <img src="img/domains/python.webp" class="domain-img" alt="Python Internship">
-                        <h4 class="fw-bold">Python Developer</h4>
-                        <div class="d-flex justify-content-between mb-2">
-                            <div class="domain-rating">
-                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                                    class="fas fa-star"></i><i class="far fa-star"></i>
-                            </div>
-                            <span class="domain-level">Beginner</span>
-                        </div>
-                        <p class="text-secondary small">
-                            Python fundamentals, automation, scripting & logic.
-                        </p>
-                        <div class="d-grid gap-2 mt-auto">
-                            <a href="assessment.html?domain=Python Developer"
-                                class="btn btn-outline-warning rounded-pill fw-bold">Start Assessment</a>
-                            <a href="https://www.alfidotech.com/registration.html?domain=Python Developer"
-                                class="btn btn-danger rounded-pill fw-bold">Apply Internship</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Data Science -->
-                <div class="col-lg-4 col-md-6">
-                    <div class="card card-custom h-100 p-4">
-                        <img src="img/domains/data-science.webp" class="domain-img" alt="Data Science Internship">
-                        <h4 class="fw-bold">Data Science</h4>
-                        <div class="d-flex justify-content-between mb-2">
-                            <div class="domain-rating">
-                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                                    class="fas fa-star"></i><i class="fas fa-star"></i>
-                            </div>
-                            <span class="domain-level">Advanced</span>
-                        </div>
-                        <p class="text-secondary small">
-                            Statistics, Python, ML models & real datasets.
-                        </p>
-                        <div class="d-grid gap-2 mt-auto">
-                            <a href="assessment.html?domain=Data Science"
-                                class="btn btn-outline-warning rounded-pill fw-bold">Start Assessment</a>
-                            <a href="https://www.alfidotech.com/registration.html?domain=Data Science"
-                                class="btn btn-danger rounded-pill fw-bold">Apply Internship</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Cybersecurity -->
-                <div class="col-lg-4 col-md-6">
-                    <div class="card card-custom h-100 p-4">
-                        <img src="img/domains/cyber.webp" class="domain-img" alt="Cybersecurity Internship">
-                        <h4 class="fw-bold">Cybersecurity</h4>
-                        <div class="d-flex justify-content-between mb-2">
-                            <div class="domain-rating">
-                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                                    class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
-                            </div>
-                            <span class="domain-level">Intermediate</span>
-                        </div>
-                        <p class="text-secondary small">
-                            Network security, threats, ethical hacking basics.
-                        </p>
-                        <div class="d-grid gap-2 mt-auto">
-                            <a href="assessment.html?domain=Cybersecurity"
-                                class="btn btn-outline-warning rounded-pill fw-bold">Start Assessment</a>
-                            <a href="https://www.alfidotech.com/registration.html?domain=Cybersecurity"
-                                class="btn btn-danger rounded-pill fw-bold">Apply Internship</a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-lg-4 col-md-6">
-                    <div class="card card-custom h-100 p-4">
-                        <img src="img/domains/cpp.webp" class="domain-img" alt="C and C++ Programming Internship">
-                        <h4 class="fw-bold">C / C++ Programming</h4>
-                        <div class="d-flex justify-content-between mb-2">
-                            <div class="domain-rating">
-                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                                    class="fas fa-star"></i><i class="far fa-star"></i>
-                            </div>
-                            <span class="domain-level">Beginner</span>
-                        </div>
-                        <p class="text-secondary small">
-                            Core programming, data structures, memory management, and logic building.
-                        </p>
-                        <div class="d-grid gap-2 mt-auto">
-                            <a href="assessment.html?domain=C++/C Programming"
-                                class="btn btn-outline-warning rounded-pill fw-bold">Start Assessment</a>
-                            <a href="https://www.alfidotech.com/registration.html?domain=C++/C Programming"
-                                class="btn btn-danger rounded-pill fw-bold">Apply Internship</a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-lg-4 col-md-6">
-                    <div class="card card-custom h-100 p-4">
-                        <img src="img/domains/java.webp" class="domain-img" alt="Java Developer Internship">
-                        <h4 class="fw-bold">Java Developer</h4>
-                        <div class="d-flex justify-content-between mb-2">
-                            <div class="domain-rating">
-                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                                    class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
-                            </div>
-                            <span class="domain-level">Intermediate</span>
-                        </div>
-                        <p class="text-secondary small">
-                            OOP concepts, Java SE, collections, multithreading, and backend basics.
-                        </p>
-                        <div class="d-grid gap-2 mt-auto">
-                            <a href="assessment.html?domain=Java Developer"
-                                class="btn btn-outline-warning rounded-pill fw-bold">Start Assessment</a>
-                            <a href="https://www.alfidotech.com/registration.html?domain=Java Developer"
-                                class="btn btn-danger rounded-pill fw-bold">Apply Internship</a>
-                        </div>
-                    </div>
-                </div>
-
-
-                <div class="col-lg-4 col-md-6">
-                    <div class="card card-custom h-100 p-4">
-                        <img src="img/domains/dotnet.webp" class="domain-img" alt=".NET Developer Internship">
-                        <h4 class="fw-bold">.NET Developer</h4>
-                        <div class="d-flex justify-content-between mb-2">
-                            <div class="domain-rating">
-                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                                    class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
-                            </div>
-                            <span class="domain-level">Intermediate</span>
-                        </div>
-                        <p class="text-secondary small">
-                            C#, ASP.NET, MVC architecture, APIs, and database integration.
-                        </p>
-                        <div class="d-grid gap-2 mt-auto">
-                            <a href="assessment.html?domain=.NET Developer"
-                                class="btn btn-outline-warning rounded-pill fw-bold">Start Assessment</a>
-                            <a href="https://www.alfidotech.com/registration.html?domain=.NET Developer"
-                                class="btn btn-danger rounded-pill fw-bold">Apply Internship</a>
-                        </div>
-                    </div>
-                </div>
-
-
-                <div class="col-lg-4 col-md-6">
-                    <div class="card card-custom h-100 p-4">
-                        <img src="img/domains/data-analytics.webp" class="domain-img" alt="Data Analytics Internship">
-                        <h4 class="fw-bold">Data Analytics</h4>
-                        <div class="d-flex justify-content-between mb-2">
-                            <div class="domain-rating">
-                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                                    class="fas fa-star"></i><i class="far fa-star"></i>
-                            </div>
-                            <span class="domain-level">Intermediate</span>
-                        </div>
-                        <p class="text-secondary small">
-                            Excel, SQL, dashboards, and data-driven decision making.
-                        </p>
-                        <div class="d-grid gap-2 mt-auto">
-                            <a href="assessment.html?domain=Data Analytics"
-                                class="btn btn-outline-warning rounded-pill fw-bold">Start Assessment</a>
-                            <a href="https://www.alfidotech.com/registration.html?domain=Data Analytics"
-                                class="btn btn-danger rounded-pill fw-bold">Apply Internship</a>
-                        </div>
-                    </div>
-                </div>
-
-
-                <div class="col-lg-4 col-md-6">
-                    <div class="card card-custom h-100 p-4">
-                        <img src="img/domains/business-analytics.webp" class="domain-img"
-                            alt="Business Analytics Internship">
-                        <h4 class="fw-bold">Business Analytics</h4>
-                        <div class="d-flex justify-content-between mb-2">
-                            <div class="domain-rating">
-                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                                    class="far fa-star"></i><i class="far fa-star"></i>
-                            </div>
-                            <span class="domain-level">Beginner</span>
-                        </div>
-                        <p class="text-secondary small">
-                            Business insights, KPIs, reporting, and analytical frameworks.
-                        </p>
-                        <div class="d-grid gap-2 mt-auto">
-                            <a href="assessment.html?domain=Business Analytics"
-                                class="btn btn-outline-warning rounded-pill fw-bold">Start Assessment</a>
-                            <a href="https://www.alfidotech.com/registration.html?domain=Business Analytics"
-                                class="btn btn-danger rounded-pill fw-bold">Apply Internship</a>
-                        </div>
-                    </div>
-                </div>
-
-
-                <div class="col-lg-4 col-md-6">
-                    <div class="card card-custom h-100 p-4">
-                        <img src="img/domains/ai.webp" class="domain-img" alt="Artificial Intelligence Internship">
-                        <h4 class="fw-bold">Artificial Intelligence</h4>
-                        <div class="d-flex justify-content-between mb-2">
-                            <div class="domain-rating">
-                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                                    class="fas fa-star"></i><i class="fas fa-star"></i>
-                            </div>
-                            <span class="domain-level">Advanced</span>
-                        </div>
-                        <p class="text-secondary small">
-                            AI concepts, neural networks, intelligent systems, and applications.
-                        </p>
-                        <div class="d-grid gap-2 mt-auto">
-                            <a href="assessment.html?domain=Artificial Intelligence"
-                                class="btn btn-outline-warning rounded-pill fw-bold">Start Assessment</a>
-                            <a href="https://www.alfidotech.com/registration.html?domain=Artificial Intelligence"
-                                class="btn btn-danger rounded-pill fw-bold">Apply Internship</a>
-                        </div>
-                    </div>
-                </div>
-
-
-                <div class="col-lg-4 col-md-6">
-                    <div class="card card-custom h-100 p-4">
-                        <img src="img/domains/ui-ux.webp" class="domain-img" alt="UI UX Design Internship">
-                        <h4 class="fw-bold">UX / UI Design</h4>
-                        <div class="d-flex justify-content-between mb-2">
-                            <div class="domain-rating">
-                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                                    class="far fa-star"></i><i class="far fa-star"></i>
-                            </div>
-                            <span class="domain-level">Beginner</span>
-                        </div>
-                        <p class="text-secondary small">
-                            User research, wireframing, prototyping, and design systems.
-                        </p>
-                        <div class="d-grid gap-2 mt-auto">
-                            <a href="assessment.html?domain=UX/UI Design"
-                                class="btn btn-outline-warning rounded-pill fw-bold">Start Assessment</a>
-                            <a href="https://www.alfidotech.com/registration.html?domain=UX/UI Design"
-                                class="btn btn-danger rounded-pill fw-bold">Apply Internship</a>
-                        </div>
-                    </div>
-                </div>
-
-
-                <div class="col-lg-4 col-md-6">
-                    <div class="card card-custom h-100 p-4">
-                        <img src="img/domains/android.webp" class="domain-img" alt="Android Developer Internship">
-                        <h4 class="fw-bold">Android Developer</h4>
-                        <div class="d-flex justify-content-between mb-2">
-                            <div class="domain-rating">
-                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                                    class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
-                            </div>
-                            <span class="domain-level">Intermediate</span>
-                        </div>
-                        <p class="text-secondary small">
-                            Android Studio, Kotlin/Java, UI layouts, and app lifecycle.
-                        </p>
-                        <div class="d-grid gap-2 mt-auto">
-                            <a href="assessment.html?domain=Android Developer"
-                                class="btn btn-outline-warning rounded-pill fw-bold">Start Assessment</a>
-                            <a href="https://www.alfidotech.com/registration.html?domain=Android Developer"
-                                class="btn btn-danger rounded-pill fw-bold">Apply Internship</a>
-                        </div>
-                    </div>
-                </div>
-
-
-                <div class="col-lg-4 col-md-6">
-                    <div class="card card-custom h-100 p-4">
-                        <img src="img/domains/vlsi.webp" class="domain-img" alt="VLSI Internship">
-                        <h4 class="fw-bold">VLSI</h4>
-                        <div class="d-flex justify-content-between mb-2">
-                            <div class="domain-rating">
-                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                                    class="fas fa-star"></i><i class="far fa-star"></i>
-                            </div>
-                            <span class="domain-level">Advanced</span>
-                        </div>
-                        <p class="text-secondary small">
-                            Chip design, HDL, CMOS, and semiconductor fundamentals.
-                        </p>
-                        <div class="d-grid gap-2 mt-auto">
-                            <a href="assessment.html?domain=VLSI"
-                                class="btn btn-outline-warning rounded-pill fw-bold">Start Assessment</a>
-                            <a href="https://www.alfidotech.com/registration.html?domain=VLSI" class="btn btn-danger rounded-pill fw-bold">Apply
-                                Internship</a>
-                        </div>
-                    </div>
-                </div>
-
-
-                <div class="col-lg-4 col-md-6">
-                    <div class="card card-custom h-100 p-4">
-                        <img src="img/domains/embedded.webp" class="domain-img" alt="Embedded Systems Internship">
-                        <h4 class="fw-bold">Embedded Systems</h4>
-                        <div class="d-flex justify-content-between mb-2">
-                            <div class="domain-rating">
-                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                                    class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
-                            </div>
-                            <span class="domain-level">Intermediate</span>
-                        </div>
-                        <p class="text-secondary small">
-                            Microcontrollers, sensors, firmware, and hardware integration.
-                        </p>
-                        <div class="d-grid gap-2 mt-auto">
-                            <a href="assessment.html?domain=Embedded Systems"
-                                class="btn btn-outline-warning rounded-pill fw-bold">Start Assessment</a>
-                            <a href="https://www.alfidotech.com/registration.html?domain=Embedded Systems"
-                                class="btn btn-danger rounded-pill fw-bold">Apply Internship</a>
-                        </div>
-                    </div>
-                </div>
-
-
-                <div class="col-lg-4 col-md-6">
-                    <div class="card card-custom h-100 p-4">
-                        <img src="img/domains/cloud.webp" class="domain-img" alt="Cloud Computing Internship">
-                        <h4 class="fw-bold">Cloud Computing</h4>
-                        <div class="d-flex justify-content-between mb-2">
-                            <div class="domain-rating">
-                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                                    class="fas fa-star"></i><i class="far fa-star"></i>
-                            </div>
-                            <span class="domain-level">Intermediate</span>
-                        </div>
-                        <p class="text-secondary small">
-                            AWS, cloud services, deployment models, and scalability.
-                        </p>
-                        <div class="d-grid gap-2 mt-auto">
-                            <a href="assessment.html?domain=Cloud Computing"
-                                class="btn btn-outline-warning rounded-pill fw-bold">Start Assessment</a>
-                            <a href="https://www.alfidotech.com/registration.html?domain=Cloud Computing"
-                                class="btn btn-danger rounded-pill fw-bold">Apply Internship</a>
-                        </div>
-                    </div>
-                </div>
-
-
-                <div class="col-lg-4 col-md-6">
-                    <div class="card card-custom h-100 p-4">
-                        <img src="img/domains/devops.webp" class="domain-img" alt="DevOps Internship">
-                        <h4 class="fw-bold">DevOps</h4>
-                        <div class="d-flex justify-content-between mb-2">
-                            <div class="domain-rating">
-                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                                    class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
-                            </div>
-                            <span class="domain-level">Advanced</span>
-                        </div>
-                        <p class="text-secondary small">
-                            CI/CD pipelines, Docker, Kubernetes, and automation.
-                        </p>
-                        <div class="d-grid gap-2 mt-auto">
-                            <a href="assessment.html?domain=DevOps"
-                                class="btn btn-outline-warning rounded-pill fw-bold">Start Assessment</a>
-                            <a href="https://www.alfidotech.com/registration.html?domain=DevOps" class="btn btn-danger rounded-pill fw-bold">Apply
-                                Internship</a>
-                        </div>
-                    </div>
-                </div>
-
-
-
-
-
-            </div>
-
-            <div class="text-center mt-5">
-                <p class="text-secondary">
-                    ✔ Includes <span class="text-danger fw-bold">Assessment, Certificate, Report Card & Optional
-                        LOR</span>
-                </p>
-            </div>
-
-        </div>
-    </section>
-    <!-- ================= DOMAINS SECTION END ================= -->
-
-
-
-
-
-
-
-    <!-- Page Content -->
-
-    <div id="footer"></div>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
-    <script>
-        document.addEventListener("DOMContentLoaded", () => {
-            const loadHTML = (url, id) =>
-                fetch(url).then(r => r.text())
-                    .then(h => document.getElementById(id).innerHTML = h);
-
-            loadHTML("/header.html", "header");
-            loadHTML("/footer.html", "footer");
-        });
-    </script>
-
-
-    <script>
-        if ("serviceWorker" in navigator) {
-            window.addEventListener("load", () => {
-                navigator.serviceWorker
-                    .register("/sw.js")
-                    .then(() => console.log("Service Worker registered"))
-                    .catch(err => console.log("SW registration failed", err));
-            });
-        }
-    </script>
-
-
-</body>
-
-</html>
+<link rel="preload" href="/assets/jakarta.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/alfido.css">
+<script defer src="/assets/alfido.js"></script>
+</head><body class="at-page p-domains">
+<nav id="at-nav" aria-label="Main navigation"><div class="wrap">
+ <a href="/" class="at-logo" aria-label="Alfido Tech home"><img src="/assets/brand.webp" width="600" height="183" alt="Alfido Tech"></a>
+ <div id="at-links">
+ <a href="/" class="">Home</a>
+ <details><summary>Internships<svg class="ai" aria-hidden="true" height="24" width="24"><use href="/assets/icons.svg#chevron-down"/></svg></summary><div><a href="/domains.html" class="">Explore internships</a>
+<a href="/registration.html" class="">Apply for an internship</a>
+<a href="/internProfile.html" class="">Intern profile</a>
+<a href="/task.html" class="">Project tasks</a>
+<a href="/submission.html" class="">Submit work</a>
+<a href="/internship-certificate.html" class="">Internship certificate</a></div></details>
+ <a href="/assessment.html" class="">Assessments</a>
+ <a href="/service.html" class="">IT Services</a>
+ <details><summary>Resources<svg class="ai" aria-hidden="true" height="24" width="24"><use href="/assets/icons.svg#chevron-down"/></svg></summary><div><a href="/certificate.html" class="">Verify a certificate</a>
+<a href="/recover-internship.html" class="">Recover internship certificate</a>
+<a href="/recover-certificate.html" class="">Recover assessment certificate</a>
+<a href="/offer.html" class="">Offer letter</a>
+<a href="/lor.html" class="">Letter of recommendation</a>
+<a href="/report.html" class="">Weekly report card</a>
+<a href="/editor.html" class="">Code editor</a>
+<a href="/blog.html" class="">Blog</a></div></details>
+ <a href="/contact.html" class="">Contact</a>
+ </div>
+ <a href="/registration.html" class="action">Apply Now<svg class="ai" aria-hidden="true" height="24" width="24"><use href="/assets/icons.svg#graduation-cap"/></svg></a>
+ <button aria-expanded="false" aria-label="Open navigation" aria-controls="at-links" id="at-menu" type="button"><svg class="ai" aria-hidden="true" height="24" width="24"><use href="/assets/icons.svg#menu"/></svg><svg class="ai" aria-hidden="true" height="24" width="24"><use href="/assets/icons.svg#x"/></svg></button>
+</div></nav>
+<main>
+<section class="at-banner"><div class="wrap"><div><div class="kicker">Internships</div><h1>Explore 20 internship domains</h1><p>Compare the skills you’ll practice, open a project brief or apply for your preferred domain.</p></div><div class="emblem"><svg class="ai" aria-hidden="true" height="24" width="24"><use href="/assets/icons.svg#layers"/></svg></div></div></section><section class="wrap chunk" id="domains">
+ <div class="split"><div><div class="kicker">Domain directory</div><h2>Choose your domain</h2></div><label class="at-search"><svg class="ai" aria-hidden="true" height="24" width="24"><use href="/assets/icons.svg#search"/></svg><input type="search" id="domainSearch" placeholder="Search by domain or skill" aria-label="Search by domain or skill"></label></div>
+ <div class="filters"><button data-filter="-1" aria-pressed="true">All domains</button><button data-filter="0" aria-pressed="false">Development</button><button data-filter="1" aria-pressed="false">Data & AI</button><button data-filter="2" aria-pressed="false">Design & marketing</button><button data-filter="3" aria-pressed="false">Cloud & systems</button><button id="sortBtn"><svg class="ai" aria-hidden="true" height="24" width="24"><use href="/assets/icons.svg#list-filter"/></svg><span>Sort A–Z</span></button></div><p id="domainsStatus" role="status">20 domains</p><div class="at-grid" id="grid"><article class="track hue-0" data-group="0" data-title="Frontend Developer">
+ <div class="track-top"><span><svg class="ai" aria-hidden="true" height="24" width="24"><use href="/assets/icons.svg#code-xml"/></svg></span>Development</div>
+ <h3>Frontend Developer</h3><p>HTML, CSS, JavaScript, Responsive UI</p>
+ <div class="track-links"><a href="/registration.html?domain=Frontend%20Developer#formSection" class="action">Apply now</a><a href="/task/frontend_developer.html" class="">View tasks</a><a href="/quiz/assessment.html?domain=Frontend%20Developer" class="">Test skills</a></div>
+</article>
+<article class="track hue-3" data-group="0" data-title="Python Developer">
+ <div class="track-top"><span><svg class="ai" aria-hidden="true" height="24" width="24"><use href="/assets/icons.svg#terminal"/></svg></span>Development</div>
+ <h3>Python Developer</h3><p>Python Basics, OOP, Projects</p>
+ <div class="track-links"><a href="/registration.html?domain=Python%20Developer#formSection" class="action">Apply now</a><a href="/task/pythondeveloper.html" class="">View tasks</a><a href="/quiz/assessment.html?domain=Python%20Developer" class="">Test skills</a></div>
+</article>
+<article class="track hue-1" data-group="1" data-title="Data Analytics">
+ <div class="track-top"><span><svg class="ai" aria-hidden="true" height="24" width="24"><use href="/assets/icons.svg#chart-no-axes-combined"/></svg></span>Data & AI</div>
+ <h3>Data Analytics</h3><p>Excel, SQL, Power BI</p>
+ <div class="track-links"><a href="/registration.html?domain=Data%20Analytics#formSection" class="action">Apply now</a><a href="/task/data_analyst.html" class="">View tasks</a><a href="/quiz/assessment.html?domain=Data%20Analytics" class="">Test skills</a></div>
+</article>
+<article class="track hue-4" data-group="1" data-title="Artificial Intelligence">
+ <div class="track-top"><span><svg class="ai" aria-hidden="true" height="24" width="24"><use href="/assets/icons.svg#brain-circuit"/></svg></span>Data & AI</div>
+ <h3>Artificial Intelligence</h3><p>AI, NLP, Computer Vision</p>
+ <div class="track-links"><a href="/registration.html?domain=Artificial%20Intelligence#formSection" class="action">Apply now</a><a href="/task/artificial_integence.html" class="">View tasks</a><a href="/quiz/assessment.html?domain=Artificial%20Intelligence" class="">Test skills</a></div>
+</article>
+<article class="track hue-2" data-group="2" data-title="UX / UI Design">
+ <div class="track-top"><span><svg class="ai" aria-hidden="true" height="24" width="24"><use href="/assets/icons.svg#pen-tool"/></svg></span>Design & marketing</div>
+ <h3>UX / UI Design</h3><p>Figma, User Research</p>
+ <div class="track-links"><a href="/registration.html?domain=UX%2FUI%20Design#formSection" class="action">Apply now</a><a href="/task/uxui.html" class="">View tasks</a><a href="/quiz/assessment.html?domain=UX%20%2F%20UI%20Design" class="">Test skills</a></div>
+</article>
+<article class="track hue-1" data-group="3" data-title="Cybersecurity">
+ <div class="track-top"><span><svg class="ai" aria-hidden="true" height="24" width="24"><use href="/assets/icons.svg#shield-check"/></svg></span>Cloud & systems</div>
+ <h3>Cybersecurity</h3><p>Network, Threat Defense</p>
+ <div class="track-links"><a href="/registration.html?domain=Cybersecurity#formSection" class="action">Apply now</a><a href="/task/cybersecurity.html" class="">View tasks</a><a href="/quiz/assessment.html?domain=Cybersecurity" class="">Test skills</a></div>
+</article>
+<article class="track hue-1" data-group="0" data-title="React.JS Developer">
+ <div class="track-top"><span><svg class="ai" aria-hidden="true" height="24" width="24"><use href="/assets/icons.svg#layers"/></svg></span>Development</div>
+ <h3>React.JS Developer</h3><p>Components, Hooks, State Management</p>
+ <div class="track-links"><a href="/registration.html?domain=React.JS#formSection" class="action">Apply now</a><a href="/task/reactdeveloper.html" class="">View tasks</a><a href="/quiz/assessment.html?domain=React.JS%20Developer" class="">Test skills</a></div>
+</article>
+<article class="track hue-2" data-group="0" data-title="MERN Stack Developer">
+ <div class="track-top"><span><svg class="ai" aria-hidden="true" height="24" width="24"><use href="/assets/icons.svg#blocks"/></svg></span>Development</div>
+ <h3>MERN Stack Developer</h3><p>MongoDB, Express, React, Node</p>
+ <div class="track-links"><a href="/registration.html?domain=MERN%20Stack%20Developer#formSection" class="action">Apply now</a><a href="/task/mern.html" class="">View tasks</a><a href="/quiz/assessment.html?domain=MERN%20Stack%20Developer" class="">Test skills</a></div>
+</article>
+<article class="track hue-4" data-group="0" data-title="C / C++ Programming">
+ <div class="track-top"><span><svg class="ai" aria-hidden="true" height="24" width="24"><use href="/assets/icons.svg#braces"/></svg></span>Development</div>
+ <h3>C / C++ Programming</h3><p>Logic Building, DSA, OOP</p>
+ <div class="track-links"><a href="/registration.html?domain=C%2B%2B%2FC%20Programming#formSection" class="action">Apply now</a><a href="/task/CProgramming.html" class="">View tasks</a><a href="/quiz/assessment.html?domain=C%20%2F%20C%2B%2B%20Programming" class="">Test skills</a></div>
+</article>
+<article class="track hue-5" data-group="0" data-title="Java Developer">
+ <div class="track-top"><span><svg class="ai" aria-hidden="true" height="24" width="24"><use href="/assets/icons.svg#binary"/></svg></span>Development</div>
+ <h3>Java Developer</h3><p>Core Java, OOP, Collections</p>
+ <div class="track-links"><a href="/registration.html?domain=Java%20Developer#formSection" class="action">Apply now</a><a href="/task/javadeveloper.html" class="">View tasks</a><a href="/quiz/assessment.html?domain=Java%20Developer" class="">Test skills</a></div>
+</article>
+<article class="track hue-0" data-group="0" data-title=".NET Developer">
+ <div class="track-top"><span><svg class="ai" aria-hidden="true" height="24" width="24"><use href="/assets/icons.svg#app-window"/></svg></span>Development</div>
+ <h3>.NET Developer</h3><p>C#, ASP.NET, MVC</p>
+ <div class="track-links"><a href="/registration.html?domain=.NET%20Developer#formSection" class="action">Apply now</a><a href="/task/ASP.NETdeveloper.html" class="">View tasks</a><a href="/quiz/assessment.html?domain=.NET%20Developer" class="">Test skills</a></div>
+</article>
+<article class="track hue-2" data-group="1" data-title="Business Analytics">
+ <div class="track-top"><span><svg class="ai" aria-hidden="true" height="24" width="24"><use href="/assets/icons.svg#chart-pie"/></svg></span>Data & AI</div>
+ <h3>Business Analytics</h3><p>Business Insights, Reporting</p>
+ <div class="track-links"><a href="/registration.html?domain=Business%20Analytics#formSection" class="action">Apply now</a><a href="/task/business_analytics.html" class="">View tasks</a><a href="/quiz/assessment.html?domain=Business%20Analytics" class="">Test skills</a></div>
+</article>
+<article class="track hue-3" data-group="1" data-title="Data Science">
+ <div class="track-top"><span><svg class="ai" aria-hidden="true" height="24" width="24"><use href="/assets/icons.svg#database"/></svg></span>Data & AI</div>
+ <h3>Data Science</h3><p>Python, Statistics, ML</p>
+ <div class="track-links"><a href="/registration.html?domain=Data%20Science#formSection" class="action">Apply now</a><a href="/task/data_science.html" class="">View tasks</a><a href="/quiz/assessment.html?domain=Data%20Science" class="">Test skills</a></div>
+</article>
+<article class="track hue-5" data-group="2" data-title="Digital Marketing">
+ <div class="track-top"><span><svg class="ai" aria-hidden="true" height="24" width="24"><use href="/assets/icons.svg#megaphone"/></svg></span>Design & marketing</div>
+ <h3>Digital Marketing</h3><p>SEO, Ads, Social Media</p>
+ <div class="track-links"><a href="/registration.html?domain=Digital%20Marketing#formSection" class="action">Apply now</a><a href="/task/digitalmarketing.html" class="">View tasks</a><a href="/quiz/assessment.html?domain=Digital%20Marketing" class="">Test skills</a></div>
+</article>
+<article class="track hue-0" data-group="1" data-title="Machine Learning">
+ <div class="track-top"><span><svg class="ai" aria-hidden="true" height="24" width="24"><use href="/assets/icons.svg#workflow"/></svg></span>Data & AI</div>
+ <h3>Machine Learning</h3><p>Models, Algorithms</p>
+ <div class="track-links"><a href="/registration.html?domain=Machine%20Learning#formSection" class="action">Apply now</a><a href="/task/machine_learning.html" class="">View tasks</a><a href="/quiz/assessment.html?domain=Machine%20Learning" class="">Test skills</a></div>
+</article>
+<article class="track hue-3" data-group="0" data-title="Android Developer">
+ <div class="track-top"><span><svg class="ai" aria-hidden="true" height="24" width="24"><use href="/assets/icons.svg#smartphone"/></svg></span>Development</div>
+ <h3>Android Developer</h3><p>Android Studio, Kotlin</p>
+ <div class="track-links"><a href="/registration.html?domain=Android%20Developer#formSection" class="action">Apply now</a><a href="/task/androiddeveloper.html" class="">View tasks</a><a href="/quiz/assessment.html?domain=Android%20Developer" class="">Test skills</a></div>
+</article>
+<article class="track hue-4" data-group="3" data-title="VLSI">
+ <div class="track-top"><span><svg class="ai" aria-hidden="true" height="24" width="24"><use href="/assets/icons.svg#cpu"/></svg></span>Cloud & systems</div>
+ <h3>VLSI</h3><p>Chip Design, HDL</p>
+ <div class="track-links"><a href="/registration.html?domain=Very%20Large%20Scale%20Integration%20%28VLSI%29#formSection" class="action">Apply now</a><a href="/task/VLSI.html" class="">View tasks</a><a href="/quiz/assessment.html?domain=VLSI" class="">Test skills</a></div>
+</article>
+<article class="track hue-5" data-group="3" data-title="Embedded Systems">
+ <div class="track-top"><span><svg class="ai" aria-hidden="true" height="24" width="24"><use href="/assets/icons.svg#cog"/></svg></span>Cloud & systems</div>
+ <h3>Embedded Systems</h3><p>Microcontrollers, IoT</p>
+ <div class="track-links"><a href="/registration.html?domain=Embedded%20Systems#formSection" class="action">Apply now</a><a href="/task/embedded_systems.html" class="">View tasks</a><a href="/quiz/assessment.html?domain=Embedded%20Systems" class="">Test skills</a></div>
+</article>
+<article class="track hue-0" data-group="3" data-title="Cloud Computing">
+ <div class="track-top"><span><svg class="ai" aria-hidden="true" height="24" width="24"><use href="/assets/icons.svg#cloud-cog"/></svg></span>Cloud & systems</div>
+ <h3>Cloud Computing</h3><p>AWS, Azure, GCP</p>
+ <div class="track-links"><a href="/registration.html?domain=Cloud%20Computing#formSection" class="action">Apply now</a><a href="/task/cloud_computing.html" class="">View tasks</a><a href="/quiz/assessment.html?domain=Cloud%20Computing" class="">Test skills</a></div>
+</article>
+<article class="track hue-1" data-group="3" data-title="DevOps">
+ <div class="track-top"><span><svg class="ai" aria-hidden="true" height="24" width="24"><use href="/assets/icons.svg#server-cog"/></svg></span>Cloud & systems</div>
+ <h3>DevOps</h3><p>CI/CD, Docker, Kubernetes</p>
+ <div class="track-links"><a href="/registration.html?domain=DevOps#formSection" class="action">Apply now</a><a href="/task/devops.html" class="">View tasks</a><a href="/quiz/assessment.html?domain=DevOps" class="">Test skills</a></div>
+</article></div>
+ <div id="noResults" hidden>No matching domains. <button>Clear filters</button></div>
+</section>
+</main>
+<footer id="at-foot"><div class="wrap">
+ <div class="at-cols">
+ <div><a href="/" class="at-logo" aria-label="Alfido Tech home"><img src="/assets/brand.webp" width="600" height="183" alt="Alfido Tech"></a><p>Remote internships, skill assessments and digital services from Hyderabad, India.</p><a href="mailto:info@alfidotech.com" class="">info@alfidotech.com</a><a href="tel:+919977465250" class="">+91 99774 65250</a></div>
+ <div><h3>Internships</h3><a href="/domains.html" class="">Explore internships</a>
+<a href="/registration.html" class="">Apply for an internship</a>
+<a href="/internProfile.html" class="">Intern profile</a>
+<a href="/task.html" class="">Project tasks</a>
+<a href="/submission.html" class="">Submit work</a>
+<a href="/assessment.html" class="">Skill assessments</a></div>
+ <div><h3>Certificates &amp; tools</h3><a href="/internship-certificate.html" class="">Internship certificate</a>
+<a href="/certificate.html" class="">Verify a certificate</a>
+<a href="/recover-internship.html" class="">Recover internship certificate</a>
+<a href="/recover-certificate.html" class="">Recover assessment certificate</a>
+<a href="/offer.html" class="">Offer letter</a>
+<a href="/lor.html" class="">Letter of recommendation</a>
+<a href="/report.html" class="">Weekly report card</a>
+<a href="/editor.html" class="">Code editor</a></div>
+ <div><h3>Alfido Tech</h3><a href="/about-us.html" class="">About us</a>
+<a href="/service.html" class="">IT services</a>
+<a href="/contact.html" class="">Contact us</a>
+<a href="/blog.html" class="">Blog</a></div>
+ <div><h3>Connect</h3><a href="https://www.linkedin.com/company/alfido-tech/" class="">LinkedIn</a><a href="https://whatsapp.com/channel/0029Va9oTsF1CYoKbCt5TJ41" class="">WhatsApp</a><a href="https://www.facebook.com/people/Alfido-Tech/61552559429791/" class="">Facebook</a><a href="https://t.me/+s9WykS4sL7hlN2I1" class="">Telegram</a><a href="https://www.instagram.com/alfido_tech/" class="">Instagram</a><a href="https://twitter.com/alfidotech" class="">X</a></div>
+ </div><div class="at-copy"><span>© 2026 Alfido Tech</span><a href="/privacy-policy.html" class="">Privacy</a>
+<a href="/terms-and-conditions.html" class="">Terms</a>
+<a href="/refund-policy.html" class="">Refunds</a>
+<a href="/cookie-policy.html" class="">Cookies</a>
+<a href="/disclaimer.html" class="">Disclaimer</a></div>
+</div></footer>
+</body></html>

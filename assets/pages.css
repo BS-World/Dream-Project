@@ -1,0 +1,189 @@
+/* Shared form screens and document tools. Keep printed artwork independent. */
+body.at-inner{margin:0;padding:0;display:block;overflow-x:visible;height:auto;min-height:100vh;max-width:none;background:var(--mist);font:500 1rem/1.65 var(--font-at);color:var(--ink);text-align:left;--bs-body-font-family:var(--font-at);--bs-body-color:var(--ink);--bs-link-color-rgb:178,13,29;--bs-primary-rgb:200,19,36;--bs-danger-rgb:200,19,36;--bs-body-bg:white;--bs-emphasis-color:var(--ink)}
+.at-inner *{box-sizing:border-box}
+.at-inner :is(input,button,select,textarea){font-family:inherit;max-width:100%}
+.at-inner :is(main,.container,.page-wrapper,section){min-width:0}
+.at-inner :is(.card,.contact-card,.report-card,.info-card,.form-card,.glass,.tracking-card,.thank-box,.quiz-box,#details:not(form)){
+ background:white;color:var(--ink);border:1px solid #e0e7ef!important;box-shadow:var(--shade)!important;border-radius:20px!important;min-width:0;overflow-wrap:anywhere
+}
+.at-inner :is(.card,.info-form-grid,.at-application,main) :is(h2,h3,h4,h5){font-family:var(--font-at);font-weight:800;letter-spacing:-.03em;color:var(--ink);line-height:1.28}
+.at-inner :is(.btn-primary,.btn-primary-main,.btn-danger,.btn-generate,.btn-warning,.btn-red),.at-portal main :is(button,.cta){
+ background:var(--red-at);color:white;border:1px solid transparent;border-radius:10px!important;min-height:46px;padding:11px 20px;font-size:1rem;line-height:1.45;font-weight:700;box-shadow:0 4px 12px #bf0d211a;transition:background .2s,transform .2s;cursor:pointer
+}
+.at-inner :is(.btn-primary,.btn-primary-main,.btn-danger,.btn-generate,.btn-warning,.btn-red):hover,.at-portal main button:enabled:hover{background:#ae101e;color:#fff;transform:translateY(-1px)}
+.at-inner :is(.btn-outline-primary,.btn-outline-dark,.btn-outline-danger){color:var(--ink);border-color:#b8c4ce;border-radius:10px!important;font-weight:700}
+.at-inner :is(.btn-outline-primary,.btn-outline-dark,.btn-outline-danger):hover{background:var(--ink);color:white}
+.at-inner .form-label,.at-inner fieldset legend,.at-portal main label{font-weight:700!important;font-size:.94rem;color:var(--ink)}
+.at-inner :is(.form-control,.form-select),.at-portal main :is(input:not([type=checkbox],[type=radio]),select){
+ background-color:#fff;border:1px solid #c9d3de;border-radius:10px!important;color:var(--ink);min-height:48px;
+ padding:11px 14px;box-shadow:0 2px 3px #10243603;line-height:1.5;font-size:1rem;font-weight:500;font-family:var(--font-at);max-width:100%;min-width:0
+}
+.at-inner :is(.form-control,.form-select):focus,.at-portal main :is(input,select):focus{border-color:#c81928;outline:none;box-shadow:0 0 0 4px #c8192812}
+.at-inner select:not([multiple]){appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6' fill='none' stroke='%23283c50' stroke-width='2'/%3E%3C/svg%3E");background-size:19px;background-repeat:no-repeat;background-position:right 14px center;padding-right:39px!important}
+.at-inner .form-check-input:checked{background-color:var(--red-at);border-color:var(--red-at)}
+.at-inner .input-group{gap:10px}
+.at-inner .input-group .btn{min-height:48px}
+.at-inner .input-group .form-control{flex:1 1 200px}
+.at-inner .at-banner .action{width:auto}
+.at-inner .at-tip+section{max-width:1020px}
+.at-application{margin-block:48px 74px;display:grid;grid-template-columns:1fr 2fr;align-items:start;gap:32px;max-width:1150px}
+.at-application #details{padding:30px;position:sticky;top:calc(var(--bar) + 24px)}
+.at-application h2,.at-submission #formSection h2,.at-inner .contact-card h4{font-size:1.55rem;color:var(--ink)!important;text-align:left!important}
+.at-application dl{margin:20px 0}
+.at-application dt{border-top:1px solid var(--edge);padding-top:14px;font-size:.88rem}
+.at-application dd{color:var(--copy);margin:3px 0 14px}
+.at-application #details a{font-weight:700}
+.at-register .card-body,.at-submission .card-body{padding:clamp(22px,3vw,40px)!important}
+:is(#registrationForm,#submissionForm){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+:is(#registrationForm,#submissionForm)>*{margin:0!important;min-width:0}
+:is(#registrationForm,#submissionForm)>:is(button,hr,.text-center,.d-grid,.alert,h5,h4,.col-12,:last-child,.form-check,.row){grid-column:1/-1}
+:is(#registrationForm,#submissionForm) .form-label i,.at-register legend i{display:none}
+.at-register .form-check-inline{margin-top:8px}
+.at-register .form-check{min-height:32px}
+.at-registration .popup-overlay{position:fixed;inset:0;background:#06182999;z-index:1500;display:none;justify-content:center;align-items:center;padding:18px}
+.at-registration .popup-box{background:#fff;border-radius:20px;padding:36px;width:min(100%,485px);text-align:center}
+.at-registration .popup-overlay.hide{display:none!important}
+.at-submission #loadingOverlay{z-index:1700!important}
+.at-contact .contact-section,.at-service .section{padding:52px 0}
+.at-contact .contact-card{padding:clamp(22px,3vw,42px)}
+.at-contact .contact-card .rounded-circle{display:inline-grid;place-items:center}
+.at-service #services{background:transparent!important}
+.at-service .service-card{padding:28px;transition:transform .25s}
+.at-service .service-card:hover{transform:translateY(-4px)}
+.at-service .service-card>svg{width:36px;height:36px;color:var(--red-at);margin-bottom:25px}
+.at-service .service-card .p-4{padding:0!important;display:flex;flex-direction:column;flex:1}
+.at-service .service-card a{margin-top:auto;color:var(--red-at);font-weight:700;text-underline-offset:4px}
+.at-service #showcase{background:#fff}
+.at-service .section-header{margin-bottom:26px}
+.at-service .section-eyebrow,.at-portal .eyebrow{color:var(--red-at);font-size:.81rem;letter-spacing:.08em;font-weight:800;text-transform:uppercase;margin-bottom:10px}
+.at-service .section-title{font-size:2.2rem;font-weight:800;letter-spacing:-.045em}
+.at-service .showcase-frame{display:flex;gap:12px;align-items:center;justify-content:space-between}
+.at-service .showcase-frame h3{font-size:1.14rem;margin:0;font-weight:700}
+.at-service .showcase-frame .mt-3{margin:0!important}
+.at-service #request>.container{max-width:820px}
+.at-service .form-section h3{font-weight:800}
+.at-about-us .container,.at-project main.container{max-width:1000px}
+.at-about-us .card{padding:clamp(22px,3vw,40px)!important}
+.at-about-us .card :is(p,ul){color:var(--copy)}
+.at-about-us .card h3{font-size:1.5rem;margin-bottom:14px}
+.at-certificate #verifySection{max-width:840px;padding-block:54px!important;min-height:43vh}
+.at-certificate #verifySection h4{color:var(--ink)!important;margin-bottom:28px!important}
+.at-certificate #verifySection .card{padding:clamp(20px,3vw,38px)!important}
+.at-certificate #data{overflow:auto}
+.at-internProfile .search-box{padding:26px;width:min(92%,730px);margin:48px auto 10px;box-shadow:var(--shade);background:white;border-radius:18px}
+.at-internProfile .profile-photo{max-width:170px;height:170px;object-fit:cover}
+.at-internProfile #profileSection{margin-bottom:48px}
+.at-internProfile #message{overflow-wrap:anywhere}
+/* Credentials and quizzes */
+.at-portal main,.at-inner.at-project main,.at-practice>section.container{width:min(91%,1150px);margin:44px auto 68px;padding:0;max-width:none}
+.at-portal main>*,.at-portal .layout>*{min-width:0}
+.at-portal main :is(h2,h3){margin:0 0 16px}
+.at-portal main h2{font-size:clamp(1.38rem,2vw,1.8rem)}
+.at-portal main p{color:var(--copy);margin:12px 0 16px}
+.at-portal main a{color:#ae101e;font-weight:700;text-underline-offset:4px}
+.at-portal .card,.at-exam main>section{padding:clamp(22px,3vw,36px);margin-bottom:24px;overflow-wrap:anywhere}
+.at-portal .layout,.at-recover-internship main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:26px;align-items:start}
+.at-portal .grid,.at-portal .toolbar,.at-portal .stats{display:grid;gap:20px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.at-portal .grid{margin-bottom:22px}
+.at-portal label{display:block;min-width:0}
+.at-portal main label+label:not(.grid label){margin-top:14px}
+.at-portal main input:not([type=radio],[type=checkbox]),.at-portal main select{display:block;width:100%;margin-top:7px}
+.at-portal main input[readonly]{background:#f1f5f9}
+.at-portal main :is(button,.cta){margin:14px 10px 0 0;max-width:100%;display:inline-block}
+.at-portal main .cta{color:white;text-decoration:none}
+.at-portal main button:disabled{cursor:not-allowed;background:#647487;box-shadow:none}
+.at-portal main #fee{color:var(--red-at);margin:14px 0 0}
+.at-portal .side{border-top:4px solid var(--gold)!important}
+.at-portal .step{display:flex;gap:14px;border-top:1px solid var(--edge);padding:18px 0 0}
+.at-portal .step p{font-size:.95rem;margin:5px 0 16px}
+.at-portal .num,.at-project .task-num{display:inline-grid;place-items:center;flex:none;width:34px;height:34px;background:#fff0f1;color:var(--red-at);font-weight:800;border-radius:10px}
+.at-portal :is(.notice,.status:not(:empty),#message:not(:empty)){background:#fff9e9;color:#664600;padding:15px 18px;border-radius:12px;overflow-wrap:anywhere}
+.at-portal main pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.at-portal :is([type=checkbox],[type=radio]){width:18px;height:18px;flex:none;accent-color:var(--red-at)}
+.at-portal #completionForm label,.at-portal #declarationBox{display:flex;gap:10px;align-items:flex-start}
+.at-portal.at-internship-completion main,.at-portal.at-exam main{max-width:850px}
+.at-portal.at-recover-certificate main{max-width:600px}
+.at-admin .stats,.at-admin .toolbar{grid-template-columns:repeat(auto-fit,minmax(170px,1fr));align-items:end;gap:15px;margin-bottom:18px}
+.at-admin .stat{padding:14px;background:var(--mist);border-radius:12px}
+.at-admin .stat strong{display:block;font-size:1.5rem}
+.at-admin table{border-collapse:collapse;min-width:1100px;font-size:.9rem}
+.at-admin :is(td,th){padding:12px;border-bottom:1px solid var(--edge);min-width:125px;vertical-align:top}
+.at-admin th{background:var(--ink);color:white;text-align:left}
+.at-admin main td button{font-size:.87rem;padding:7px;min-height:38px}
+.at-practice .quiz-box,.at-exam main>section{max-width:880px;padding:clamp(18px,3vw,36px);background:#fff;border-radius:22px;box-shadow:var(--shade);border:1px solid #e0e6ec}
+.at-practice .quiz-box h2{display:none}
+.at-practice .quiz-timer-bar,.at-exam #clock{position:sticky;top:calc(var(--bar) + 6px);z-index:10;display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between;padding:16px 20px;background:var(--navy);color:#fff;font-weight:700;border-radius:12px;margin-bottom:26px}
+.at-practice #time{color:var(--gold)}
+.at-practice .question,.at-exam fieldset{padding:0 0 22px;margin:0 0 24px;border:0;border-bottom:1px solid var(--edge);min-width:0}
+.at-practice .question :is(h5,p,strong),.at-exam legend{font-size:1.07rem;line-height:1.6;font-weight:700;color:var(--ink)!important;margin-bottom:14px}
+.at-practice .form-check,.at-exam .option{cursor:pointer;display:flex;align-items:center;gap:12px;padding:12px 16px;border:1px solid var(--edge);border-radius:10px;margin:9px 0 0}
+.at-practice .form-check input,.at-exam .option input{float:none;margin:0;flex:none}
+.at-practice .form-check-label{flex:1;cursor:pointer}
+.at-practice .form-check:has(:checked),.at-exam .option:has(:checked){border-color:var(--red-at);background:#fff6f6}
+.at-practice .pass{color:#74ecc3}.at-practice .fail{color:#ffb7ba}
+.at-project main>.card{padding:clamp(20px,3vw,40px)!important}
+.at-project .card :is(p,li){color:#475569}
+.at-project .card h4{font-size:1.28rem;margin:8px 0 14px}
+.at-project .card h6{font-weight:700;margin-top:18px}
+.at-project .badge-tech,.at-project .tool-badge{color:#1b466c;background:#edf5fe;padding:6px 12px;display:inline-block;font-size:.9rem;font-weight:700;border-radius:8px;margin:4px}
+.at-project .accordion{margin:20px 0 28px;--bs-accordion-border-color:#dce3ea;--bs-accordion-active-bg:#fff4f4;--bs-accordion-active-color:#a31220;--bs-accordion-btn-focus-box-shadow:0 0 0 3px #d0192720}
+.at-project .accordion-item{border:1px solid var(--edge);margin-bottom:12px;border-radius:14px;overflow:hidden}
+.at-project .accordion-button{font-weight:700;font-size:1.05rem;line-height:1.45;padding:18px 20px}
+.at-project .accordion-body{padding:8px 26px 24px}
+.at-project .accordion-button:not(.collapsed) .task-num{background:var(--red-at);color:white}
+.at-project #submission{padding-top:12px}
+.at-project main .row{row-gap:18px}
+.at-policy>.page-wrapper,.at-policy>.container{width:min(92%,900px);margin:48px auto 72px;padding:0!important}
+.at-policy>.page-wrapper,.at-policy>.container>.card{padding:clamp(22px,4vw,56px)!important;line-height:1.85;border-radius:20px;box-shadow:var(--shade);background:white}
+.at-policy :is(h2,h3,h4,h5){font-weight:800;font-size:1.34rem;margin-top:28px;line-height:1.4}
+.at-policy :is(h3,h4,h5){font-size:1.12rem}
+.at-policy :is(.meta,small){color:var(--copy)}
+.at-policy a,.at-portal a{color:#ae101e}
+.at-tools .top-download-bar{position:static;background:#eaf0f5;padding:12px;box-shadow:none}
+.at-tools .page-wrapper,.at-tools>.container,.at-attendance>.container,.at-editor>.container-fluid{margin:44px auto 72px;width:min(94%,1180px);max-width:none}
+.at-tools :is(.info-card,.form-card){padding:26px;color:var(--ink)}
+.at-tools :is(.form-card,.info-card) :is(.text-warning,.text-light,label,li,p,h2,h3,h4){color:var(--ink)!important}
+.at-tools .form-card::before{display:none}
+.at-tools .letter-outer,.at-evaluation #preview,.at-attendance .preview-wrapper{max-width:100%;overflow:auto;justify-content:safe center}
+.at-tools .letter-paper,.at-evaluation #sheet,.at-attendance .pdf-page{flex-shrink:0}
+.at-report .report-card{padding:28px;overflow:auto}
+.at-editor #code-input,.at-editor #output,.at-editor #file-explorer{background:white;border:1px solid var(--edge);border-radius:14px;min-height:350px;max-width:100%;color:var(--ink)}
+.at-editor #code-input{font:1rem/1.6 monospace;background:#0e2132;color:#f0f6fa}
+.at-attendance .card-heading{background:var(--navy);color:white}
+.at-status>.container,.at-status .tracking-wrapper,.at-status .thank-box{margin:65px auto;max-width:700px;width:92%;text-align:center;padding:clamp(12px,3vw,36px)}
+.at-status .tracking-card,.at-status .thank-box{padding:32px}
+.at-status .thank-box :is(p,.sub-heading,.info-box){color:var(--ink)}
+.at-status .thank-box h1,.at-status .page-title{color:var(--ink);background:none;-webkit-text-fill-color:currentColor;letter-spacing:-.04em;font-size:2rem;font-weight:800}
+.at-status .highlight{color:var(--red-at)}
+.at-status .card-header{padding:24px;background:var(--navy);color:white}
+.at-status .brand-logo{width:162px}
+@media(max-width:900px){
+ .at-application,.at-portal .layout,.at-recover-internship main{grid-template-columns:minmax(0,1fr);gap:18px}
+ .at-application #details{position:static;order:2}
+ .at-application,.at-portal main,.at-inner.at-project main,.at-practice>section.container{margin:26px auto 36px}
+ .at-tools .info-form-grid{display:flex;flex-direction:column}
+ .at-tools :is(.form-card,.info-card){width:100%}
+ .at-tools .form-card{order:-1}
+ .at-tools>.container,.at-tools .page-wrapper{padding-inline:8px}
+}
+@media(max-width:680px){
+ .at-portal .grid,#registrationForm,#submissionForm{grid-template-columns:minmax(0,1fr);gap:18px}
+ .at-inner .input-group .btn{flex:1 1 auto}
+ .at-inner .card .btn:not(.rounded-circle){padding-inline:14px!important}
+ .at-portal main button{width:100%;margin-right:0}
+ .at-practice .quiz-timer-bar{font-size:.87rem;padding:12px;gap:4px 14px}
+ .at-practice .question :is(p,strong){font-size:1rem}
+ .at-project .accordion-button{font-size:1rem;padding:13px 12px}
+ .at-project .accordion-body{padding:6px 14px 18px}
+ .at-project .task-num{width:28px;height:28px}
+ .at-inner.at-contact .contact-card{padding:20px}
+ .at-report .report-card>.d-flex,.at-inner .editor-controls{flex-wrap:wrap;gap:12px}
+ .at-report .report-card img{max-width:100%}
+ .at-inner.at-tools :is(.info-card,.form-card,.report-card){padding:18px}
+ .at-tools .letter-outer{display:block}
+ .at-tools .letter-paper{min-width:765px}
+ .at-editor>.container-fluid{height:auto}
+ .at-status .tracking-card,.at-status .thank-box{padding:22px}
+ .at-inner .at-banner{overflow-wrap:anywhere}
+}
+@media print{.top-download-bar{display:none!important}}

@@ -81,13 +81,12 @@
 
 
     <!-- Bootstrap 5 -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
 
     <!-- Google Font -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
-        rel="stylesheet">
 
-    <link rel="stylesheet" href="css/styles.css">
+
+
 
     <!-- Google Tag Manager -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-HKXWNH34MG"></script>
@@ -98,488 +97,76 @@
         gtag('config', 'G-HKXWNH34MG');
     </script>
 
-    <style>
-        body {
-            font-family: 'Poppins', sans-serif;
-        }
 
-        .hero {
-            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
-            color: #fff;
-        }
 
-        .badge-custom {
-            background: rgba(255, 255, 255, 0.15);
-            padding: 6px 14px;
-            border-radius: 50px;
-            font-size: 14px;
-        }
-
-        .service-card {
-            border: none;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .service-card:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
-        }
-
-
-
-        /* ================= HERO ================= */
-        .hero {
-            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
-            color: #fff;
-        }
-
-        /* Badge */
-        .badge-custom {
-            background: rgba(255, 255, 255, 0.15);
-            padding: 8px 16px;
-            border-radius: 50px;
-            font-size: 14px;
-            backdrop-filter: blur(6px);
-        }
-
-        /* Image animation */
-        .hero-img-wrapper img {
-            animation: floatHero 6s ease-in-out infinite;
-        }
-
-        @keyframes floatHero {
-            0% {
-                transform: translateY(0);
-            }
-
-            50% {
-                transform: translateY(-10px);
-            }
-
-            100% {
-                transform: translateY(0);
-            }
-        }
-
-        /* Mobile spacing */
-        @media (max-width: 768px) {
-            .hero {
-                text-align: center;
-            }
-
-            .hero .btn {
-                width: 100%;
-            }
-        }
-
-        .hero-header {
-            min-height: 70vh;
-            padding-top: 120px;
-            padding-bottom: 80px;
-
-            background:
-                linear-gradient(135deg,
-                    rgba(20, 5, 5, 0.85),
-                    rgba(120, 10, 10, 0.85),
-                    rgba(20, 5, 5, 0.9)),
-                url("img/banar.webp");
-
-            background-repeat: no-repeat;
-            background-size: 200%;
-            /* zoomed – 50% visible */
-            background-position: center;
-
-            display: flex;
-            align-items: center;
-        }
-
-
-
-        @media (max-width: 768px) {
-            .hero-header {
-                min-height: 75vh;
-                padding-top: 100px;
-                padding-bottom: 60px;
-            }
-
-            .hero-header h1 {
-                font-size: 2rem;
-            }
-        }
-
-        /* Overlay */
-        .popup-overlay {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.6);
-            align-items: center;
-            justify-content: center;
-            z-index: 1000;
-            opacity: 0;
-            transition: opacity 0.5s ease;
-            /* fade effect */
-        }
-
-        .popup-overlay.show {
-            display: flex;
-            opacity: 1;
-        }
-
-        .popup-overlay.hide {
-            opacity: 0;
-            transition: opacity 0.5s ease;
-        }
-
-        /* Popup Box */
-        .popup-box {
-            background: #fff;
-            padding: 30px;
-            border-radius: 12px;
-            text-align: center;
-            max-width: 400px;
-            width: 90%;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
-            animation: fadeInUp 0.4s ease;
-        }
-
-        /* Success Tick */
-        .tick {
-            font-size: 60px;
-            color: green;
-            animation: pop 0.4s ease;
-        }
-
-        /* Tick Pop Animation */
-        @keyframes pop {
-            0% {
-                transform: scale(0.5);
-                opacity: 0;
-            }
-
-            50% {
-                transform: scale(1.2);
-                opacity: 1;
-            }
-
-            100% {
-                transform: scale(1);
-            }
-        }
-
-        /* Box Fade-in */
-        @keyframes fadeInUp {
-            from {
-                transform: translateY(30px);
-                opacity: 0;
-            }
-
-            to {
-                transform: translateY(0);
-                opacity: 1;
-            }
-        }
-
-        .blog-card img {
-            height: 200px;
-            object-fit: cover;
-        }
-
-        .blog-card:hover {
-            transform: translateY(-6px);
-            transition: 0.3s ease;
-        }
-
-        .blog-detail h4 {
-            font-weight: 600;
-        }
-
-        .blog-detail p {
-            line-height: 1.7;
-        }
-    </style>
-</head>
-
-<body>
-    <div id="header"></div>
-
-    <!-- ================= BLOG PAGE HERO ================= -->
-    <section class="hero-header d-flex align-items-center text-center">
-        <div class="container">
-
-            <span class="badge bg-info text-dark mb-3 px-3 py-2 rounded-pill fw-semibold">
-                Alfido Tech Blog
-            </span>
-
-            <h1 class="fw-bold text-white mt-3">
-                Insights & Updates
-            </h1>
-
-            <p class="lead text-white-50 mt-3">
-                Explore technology insights, internship updates, and industry trends from Alfido Tech
-            </p>
-
-            <div class="d-flex justify-content-center gap-3 mt-4 flex-wrap">
-                <a href="#blogPosts" class="btn btn-warning btn-lg fw-bold px-5 rounded-pill">
-                    Read Articles
-                </a>
-
-                <a href="#categories" class="btn btn-outline-light btn-lg fw-semibold px-4 rounded-pill">
-                    Browse Categories
-                </a>
-            </div>
-
-        </div>
-    </section>
-
-    <!-- ================= BLOG DETAIL CONTENT ================= -->
-    <section class="blog-detail py-5">
-        <div class="container">
-            <div class="row">
-
-                <!-- Main Blog Content -->
-                <div class="col-lg-8">
-
-                    <div class="mb-4 text-muted small">
-                        <span>By <b>Alfido Tech Team</b></span> •
-                        <span>Published on 20 Jan 2026</span> •
-                        <span>Category: Technology</span>
-                    </div>
-
-                    <img src="img/blog/blog-1.webp" class="img-fluid rounded mb-4" alt="Technology Trends">
-
-                    <p>
-                        Technology is evolving at an unprecedented pace, reshaping industries and redefining how
-                        businesses operate.
-                        As we move into 2026, organizations must stay ahead by embracing innovation and adapting to
-                        emerging trends.
-                    </p>
-
-                    <h4 class="mt-4">1. Artificial Intelligence & Automation</h4>
-                    <p>
-                        AI continues to transform sectors such as healthcare, finance, and software development.
-                        Automation powered by
-                        machine learning is improving efficiency, reducing costs, and enabling smarter decision-making.
-                    </p>
-
-                    <h4 class="mt-4">2. Cloud-Native Development</h4>
-                    <p>
-                        Cloud-native architectures, including microservices and containerization, are becoming the
-                        standard for
-                        scalable and resilient applications.
-                    </p>
-
-                    <h4 class="mt-4">3. Cybersecurity & Data Privacy</h4>
-                    <p>
-                        With increased digitalization comes greater security risks. Companies are investing heavily in
-                        cybersecurity
-                        frameworks to protect sensitive data and maintain trust.
-                    </p>
-
-                    <h4 class="mt-4">4. Skill-Based Learning & Internships</h4>
-                    <p>
-                        Industry-aligned internships and hands-on learning programs are helping students and
-                        professionals become
-                        job-ready faster.
-                    </p>
-
-                    <blockquote class="blockquote my-4 p-3 bg-light border-start border-4 border-warning">
-                        <p class="mb-0">
-                            “The future belongs to those who continuously learn, adapt, and innovate.”
-                        </p>
-                    </blockquote>
-
-                    <p>
-                        Staying updated with these trends is crucial for career growth and business success. Alfido Tech
-                        is committed
-                        to empowering learners and organizations with future-ready skills and solutions.
-                    </p>
-
-                    <!-- Tags -->
-                    <div class="mt-4">
-                        <span class="badge bg-secondary me-2">Technology</span>
-                        <span class="badge bg-secondary me-2">AI</span>
-                        <span class="badge bg-secondary">Careers</span>
-                    </div>
-
-                </div>
-
-                <!-- Sidebar -->
-                <div class="col-lg-4 mt-5 mt-lg-0">
-
-                    <!-- About Box -->
-                    <div class="card mb-4 shadow-sm border-0">
-                        <div class="card-body">
-                            <h5 class="fw-bold">About Alfido Tech</h5>
-                            <p class="text-muted small">
-                                Alfido Tech delivers technology solutions and industry-oriented internship programs
-                                focused on
-                                practical learning and career growth.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Recent Posts -->
-                    <div class="card shadow-sm border-0">
-                        <div class="card-body">
-                            <h5 class="fw-bold">Recent Posts</h5>
-                            <ul class="list-unstyled mt-3">
-                                <li class="mb-2">
-                                    <a href="#" class="text-decoration-none">
-                                        How Internships Build Industry Skills
-                                    </a>
-                                </li>
-                                <li class="mb-2">
-                                    <a href="#" class="text-decoration-none">
-                                        Career Roadmap for Developers
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="#" class="text-decoration-none">
-                                        Importance of AI in Modern Business
-                                    </a>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-
-    <!-- ================= BLOG CONTENT ================= -->
-    <section class="blog-section py-5">
-        <div class="container">
-
-            <!-- Section Heading -->
-            <div class="text-center mb-5">
-                <h2 class="fw-bold">Latest Articles & Insights</h2>
-                <p class="text-muted mt-2">
-                    Stay updated with technology trends, internship insights, and career guidance from Alfido Tech
-                </p>
-            </div>
-
-            <!-- Blog Grid -->
-            <div class="row g-4">
-
-                <!-- Blog Card -->
-                <div class="col-lg-4 col-md-6">
-                    <div class="card blog-card h-100 shadow-sm border-0">
-                        <img src="img/blog/blog-1.webp" class="card-img-top" alt="Tech Trends">
-                        <div class="card-body">
-                            <span class="badge bg-info text-dark mb-2">Technology</span>
-                            <h5 class="card-title fw-semibold">
-                                Top Technology Trends to Watch in 2026
-                            </h5>
-                            <p class="card-text text-muted">
-                                Explore emerging technologies shaping the future of IT, AI, cloud computing, and
-                                automation.
-                            </p>
-                        </div>
-                        <div class="card-footer bg-transparent border-0">
-                            <a href="blog-detail.html" class="btn btn-sm btn-warning rounded-pill">
-                                Read More
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Blog Card -->
-                <div class="col-lg-4 col-md-6">
-                    <div class="card blog-card h-100 shadow-sm border-0">
-                        <img src="img/blog/blog-2.webp" class="card-img-top" alt="Internship Guide">
-                        <div class="card-body">
-                            <span class="badge bg-success mb-2">Internships</span>
-                            <h5 class="card-title fw-semibold">
-                                How Internships Help Build Industry-Ready Skills
-                            </h5>
-                            <p class="card-text text-muted">
-                                Learn how real-world internships bridge the gap between academic learning and industry
-                                demands.
-                            </p>
-                        </div>
-                        <div class="card-footer bg-transparent border-0">
-                            <a href="blog-detail.html" class="btn btn-sm btn-warning rounded-pill">
-                                Read More
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Blog Card -->
-                <div class="col-lg-4 col-md-6">
-                    <div class="card blog-card h-100 shadow-sm border-0">
-                        <img src="img/blog/blog-3.webp" class="card-img-top" alt="Career Growth">
-                        <div class="card-body">
-                            <span class="badge bg-warning text-dark mb-2">Careers</span>
-                            <h5 class="card-title fw-semibold">
-                                Career Roadmap for Aspiring Software Developers
-                            </h5>
-                            <p class="card-text text-muted">
-                                A practical career roadmap covering skills, tools, and strategies for software
-                                developers.
-                            </p>
-                        </div>
-                        <div class="card-footer bg-transparent border-0">
-                            <a href="blog-detail.html" class="btn btn-sm btn-warning rounded-pill">
-                                Read More
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-
-            <!-- Load More -->
-            <div class="text-center mt-5">
-                <a href="#" class="btn btn-outline-dark rounded-pill px-4">
-                    Load More Articles
-                </a>
-            </div>
-
-        </div>
-    </section>
-
-
-
-
-
-
-    <!-- Page Content -->
-
-    <div id="footer"></div>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-
-    <script>
-        document.addEventListener("DOMContentLoaded", () => {
-            const loadHTML = (url, id) =>
-                fetch(url).then(r => r.text())
-                    .then(h => document.getElementById(id).innerHTML = h);
-
-            loadHTML("/header.html", "header");
-            loadHTML("/footer.html", "footer");
-        });
-    </script>
-
-
-    <script>
-        if ("serviceWorker" in navigator) {
-            window.addEventListener("load", () => {
-                navigator.serviceWorker
-                    .register("/sw.js")
-                    .then(() => console.log("Service Worker registered"))
-                    .catch(err => console.log("SW registration failed", err));
-            });
-        }
-    </script>
-
-
-</body>
-
-</html>
+<link rel="preload" href="/assets/jakarta.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/alfido.css">
+<script defer src="/assets/alfido.js"></script>
+</head><body class="at-page p-blog">
+<nav id="at-nav" aria-label="Main navigation"><div class="wrap">
+ <a href="/" class="at-logo" aria-label="Alfido Tech home"><img src="/assets/brand.webp" width="600" height="183" alt="Alfido Tech"></a>
+ <div id="at-links">
+ <a href="/" class="">Home</a>
+ <details><summary>Internships<svg class="ai" aria-hidden="true" height="24" width="24"><use href="/assets/icons.svg#chevron-down"/></svg></summary><div><a href="/domains.html" class="">Explore internships</a>
+<a href="/registration.html" class="">Apply for an internship</a>
+<a href="/internProfile.html" class="">Intern profile</a>
+<a href="/task.html" class="">Project tasks</a>
+<a href="/submission.html" class="">Submit work</a>
+<a href="/internship-certificate.html" class="">Internship certificate</a></div></details>
+ <a href="/assessment.html" class="">Assessments</a>
+ <a href="/service.html" class="">IT Services</a>
+ <details><summary>Resources<svg class="ai" aria-hidden="true" height="24" width="24"><use href="/assets/icons.svg#chevron-down"/></svg></summary><div><a href="/certificate.html" class="">Verify a certificate</a>
+<a href="/recover-internship.html" class="">Recover internship certificate</a>
+<a href="/recover-certificate.html" class="">Recover assessment certificate</a>
+<a href="/offer.html" class="">Offer letter</a>
+<a href="/lor.html" class="">Letter of recommendation</a>
+<a href="/report.html" class="">Weekly report card</a>
+<a href="/editor.html" class="">Code editor</a>
+<a href="/blog.html" class="">Blog</a></div></details>
+ <a href="/contact.html" class="">Contact</a>
+ </div>
+ <a href="/registration.html" class="action">Apply Now<svg class="ai" aria-hidden="true" height="24" width="24"><use href="/assets/icons.svg#graduation-cap"/></svg></a>
+ <button aria-expanded="false" aria-label="Open navigation" aria-controls="at-links" id="at-menu" type="button"><svg class="ai" aria-hidden="true" height="24" width="24"><use href="/assets/icons.svg#menu"/></svg><svg class="ai" aria-hidden="true" height="24" width="24"><use href="/assets/icons.svg#x"/></svg></button>
+</div></nav>
+<main>
+<section class="at-banner"><div class="wrap"><div><div class="kicker">Alfido Tech blog</div><h1>Learning &amp; career guides</h1><p>Advice for planning your internship, building a portfolio and keeping up with changes in technology.</p></div><div class="emblem"><svg class="ai" aria-hidden="true" height="24" width="24"><use href="/assets/icons.svg#book-open"/></svg></div></div></section>
+<div class="reading wrap chunk">
+<nav aria-label="Article index"><h2>In this issue</h2>
+<a href="#technology">Technology trends</a><a href="#internships">Choosing an internship</a><a href="#portfolio">Building a portfolio</a></nav>
+<div><article id="technology"><img src="/assets/studio.webp" alt="Team members meeting in a design studio"><h2>Technology trends for developers</h2><h3>1. Artificial Intelligence &amp; Automation</h3><p>AI continues to transform sectors such as healthcare, finance, and software development. Automation powered by machine learning is improving efficiency, reducing costs, and enabling smarter decision-making.</p><h3>2. Cloud-Native Development</h3><p>Cloud-native architectures, including microservices and containerization, are becoming the standard for scalable and resilient applications.</p><h3>3. Cybersecurity &amp; Data Privacy</h3><p>With increased digitalization comes greater security risks. Companies are investing heavily in cybersecurity frameworks to protect sensitive data and maintain trust.</p><h3>4. Skill-Based Learning &amp; Internships</h3><p>Industry-aligned internships and hands-on learning programs are helping students and professionals become job-ready faster.</p></article>
+<article id="internships"><h2>How to choose an internship</h2>
+<p>Start with a project you’d like to finish. If you want to build a responsive site, compare the Frontend Developer tasks with the React tasks. If you like working with numbers, look at the dashboards in Data Analytics before deciding on Data Science.</p>
+<p>Read the deliverables for one assignment. Work out which tools you already know, which ones you need to learn, and how much time you can set aside each week. Choose a duration that allows time for testing and feedback.</p><a href="/task.html">Read the project briefs</a></article>
+<article id="portfolio"><h2>Turn a project into a portfolio piece</h2>
+<p>Open your README with the problem you solved and a screenshot of the finished result. Give a reviewer a link to a demo and a short set of instructions for running the code locally.</p>
+<p>Describe one decision you made. For a dashboard, explain which metric you chose and why. For a website, show how the layout works on a phone. Include a change you made after testing.</p><a href="/submission.html">Submit your work</a></article></div></div>
+</main>
+<footer id="at-foot"><div class="wrap">
+ <div class="at-cols">
+ <div><a href="/" class="at-logo" aria-label="Alfido Tech home"><img src="/assets/brand.webp" width="600" height="183" alt="Alfido Tech"></a><p>Remote internships, skill assessments and digital services from Hyderabad, India.</p><a href="mailto:info@alfidotech.com" class="">info@alfidotech.com</a><a href="tel:+919977465250" class="">+91 99774 65250</a></div>
+ <div><h3>Internships</h3><a href="/domains.html" class="">Explore internships</a>
+<a href="/registration.html" class="">Apply for an internship</a>
+<a href="/internProfile.html" class="">Intern profile</a>
+<a href="/task.html" class="">Project tasks</a>
+<a href="/submission.html" class="">Submit work</a>
+<a href="/assessment.html" class="">Skill assessments</a></div>
+ <div><h3>Certificates &amp; tools</h3><a href="/internship-certificate.html" class="">Internship certificate</a>
+<a href="/certificate.html" class="">Verify a certificate</a>
+<a href="/recover-internship.html" class="">Recover internship certificate</a>
+<a href="/recover-certificate.html" class="">Recover assessment certificate</a>
+<a href="/offer.html" class="">Offer letter</a>
+<a href="/lor.html" class="">Letter of recommendation</a>
+<a href="/report.html" class="">Weekly report card</a>
+<a href="/editor.html" class="">Code editor</a></div>
+ <div><h3>Alfido Tech</h3><a href="/about-us.html" class="">About us</a>
+<a href="/service.html" class="">IT services</a>
+<a href="/contact.html" class="">Contact us</a>
+<a href="/blog.html" class="">Blog</a></div>
+ <div><h3>Connect</h3><a href="https://www.linkedin.com/company/alfido-tech/" class="">LinkedIn</a><a href="https://whatsapp.com/channel/0029Va9oTsF1CYoKbCt5TJ41" class="">WhatsApp</a><a href="https://www.facebook.com/people/Alfido-Tech/61552559429791/" class="">Facebook</a><a href="https://t.me/+s9WykS4sL7hlN2I1" class="">Telegram</a><a href="https://www.instagram.com/alfido_tech/" class="">Instagram</a><a href="https://twitter.com/alfidotech" class="">X</a></div>
+ </div><div class="at-copy"><span>© 2026 Alfido Tech</span><a href="/privacy-policy.html" class="">Privacy</a>
+<a href="/terms-and-conditions.html" class="">Terms</a>
+<a href="/refund-policy.html" class="">Refunds</a>
+<a href="/cookie-policy.html" class="">Cookies</a>
+<a href="/disclaimer.html" class="">Disclaimer</a></div>
+</div></footer>
+</body></html>
