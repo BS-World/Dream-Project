@@ -7,6 +7,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
+    <link rel="preload" href="/assets/jakarta.woff2?v=153fc85b7029" as="font" type="font/woff2" crossorigin>
     <title>Remote IT Internships and IT Services | Alfido Tech</title>
     <meta name="description"
         content="Explore 20 remote internship tracks, build projects with mentor feedback and earn a verifiable certificate. Find web development and marketing services for your business.">
@@ -160,10 +161,10 @@
 
 
 
-<link rel="preload" href="/assets/jakarta.woff2?v=153fc85b7029" as="font" type="font/woff2" crossorigin>
 <style id="alfido-theme">
+@font-face{font-family:JakartaFallback;src:local("Arial"),local("Roboto");size-adjust:109%}
 @font-face{font-family:Jakarta;src:url("/assets/jakarta.woff2?v=153fc85b7029") format('woff2');font-style:normal;font-weight:200 800;font-display:swap}
-:root{--red-at:#d01927;--ink:#0b1c2c;--navy:#0a1c2c;--gold:#ffbd2d;--copy:#506072;--edge:#dce3ea;--mist:#f5f8fb;--font-at:Jakarta,Arial,sans-serif;--bar:86px;--shade:0 12px 35px #122b4510}
+:root{--red-at:#d01927;--ink:#0b1c2c;--navy:#0a1c2c;--gold:#ffbd2d;--copy:#506072;--edge:#dce3ea;--mist:#f5f8fb;--font-at:Jakarta,JakartaFallback,Arial,sans-serif;--bar:86px;--shade:0 12px 35px #122b4510}
 html{scroll-padding-top:calc(var(--bar) + 18px)}
 body.at-page{margin:0;color:var(--ink);background:white;font:500 1rem/1.65 var(--font-at)}
 .at-page *,#at-nav *,#at-foot *,.action,#at-nav,#at-foot{box-sizing:border-box}
@@ -435,7 +436,9 @@ body .at-banner a.outline:hover{background:#ffffff1f;border-color:#fff}
 <script defer src="/assets/alfido.js?v=a8f7426ebce7"></script>
 </head><body class="at-page p-index">
 <nav id="at-nav" aria-label="Main navigation"><div class="wrap">
- <a href="/" class="at-logo" aria-label="Alfido Tech home"><img src="/assets/brand.webp" width="600" height="183" alt="Alfido Tech"></a>
+ <a href="/" class="at-logo" aria-label="Alfido Tech home"><img src="/assets/brand.webp"
+      srcset="/assets/brand-192.webp 192w, /assets/brand-384.webp 384w, /assets/brand.webp 600w"
+      sizes="(max-width: 620px) 145px, clamp(155px, 14vw, 191px)" width="600" height="183" alt="Alfido Tech"></a>
  <div id="at-links">
  <a href="/" class="">Home</a>
  <details><summary>Internships<svg class="ai" aria-hidden="true" height="24" width="24"><use href="/assets/icons.svg#chevron-down"/></svg></summary><div><a href="/domains.html" class="">Explore internships</a>
@@ -466,7 +469,9 @@ body .at-banner a.outline:hover{background:#ffffff1f;border-color:#fff}
  <p>Choose a project in software development, data, design or marketing. Get mentor feedback and earn a verifiable internship certificate.</p>
  <div class="actions"><a href="/domains.html" class="action"><svg class="ai" aria-hidden="true" height="24" width="24"><use href="/assets/icons.svg#briefcase-business"/></svg>Explore Internships</a><a href="/service.html" class="action outline"><svg class="ai" aria-hidden="true" height="24" width="24"><use href="/assets/icons.svg#code-xml"/></svg>Our IT Services</a></div></div>
  <div class="art"><div class="disc"></div><div class="orbit"></div><div class="dots"></div>
- <img src="/assets/intern.webp" width="1150" height="1258" alt="A student holding an open laptop" fetchpriority="high">
+ <img src="/assets/intern.webp"
+      srcset="/assets/intern-384.webp 384w, /assets/intern-576.webp 576w, /assets/intern-864.webp 864w, /assets/intern.webp 1150w"
+      sizes="(max-width: 620px) 70vw, (max-width: 800px) 374px, (max-width: 1020px) 48vw, (max-width: 1170px) 43vw, min(41.5vw, 535px)" width="1150" height="1258" alt="A student holding an open laptop" fetchpriority="high">
  <svg class="rays" viewBox="0 0 80 80" aria-hidden="true"><path d="M15 59l25 3M25 21l25 23M63 9l3 23" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></svg>
  <div class="float-box code"><span><svg class="ai" aria-hidden="true" height="24" width="24"><use href="/assets/icons.svg#code-xml"/></svg></span><div><b>Real projects</b><small>Hands-on learning</small></div></div>
  <div class="float-box award"><span><svg class="ai" aria-hidden="true" height="24" width="24"><use href="/assets/icons.svg#award"/></svg></span><div><b>Verified certificate</b><small>QR code included</small></div></div></div>
@@ -509,7 +514,9 @@ body .at-banner a.outline:hover{background:#ffffff1f;border-color:#fff}
 
 </section>
 <section class="flow" id="about"><div class="wrap chunk">
- <img src="/assets/team.webp" loading="lazy" width="1000" height="667" alt="Students collaborating around a laptop">
+ <img src="/assets/team.webp"
+      srcset="/assets/team-600.webp 600w, /assets/team.webp 1000w"
+      sizes="(max-width: 800px) 91vw, min(43vw, 567px)" loading="lazy" decoding="async" width="1000" height="667" alt="Students collaborating around a laptop">
  <div><div class="kicker">How it works</div><h2>From your first task to a finished project</h2>
  <ol><li><h3>Choose a domain and apply</h3><p>Read the project briefs and pick a field that fits your goals. Register online to get started.</p></li>
  <li><h3>Work through your tasks</h3><p>Use the assignment guide and mentor feedback to build your project. Submit your work for review.</p></li>
@@ -537,7 +544,9 @@ body .at-banner a.outline:hover{background:#ffffff1f;border-color:#fff}
 </main>
 <footer id="at-foot"><div class="wrap">
  <div class="at-cols">
- <div><a href="/" class="at-logo" aria-label="Alfido Tech home"><img src="/assets/brand.webp" width="600" height="183" alt="Alfido Tech"></a><p>Remote internships, skill assessments and digital services from Hyderabad, India.</p><a href="mailto:info@alfidotech.com" class="">info@alfidotech.com</a><a href="tel:+919977465250" class="">+91 99774 65250</a></div>
+ <div><a href="/" class="at-logo" aria-label="Alfido Tech home"><img src="/assets/brand.webp"
+      srcset="/assets/brand-192.webp 192w, /assets/brand-384.webp 384w, /assets/brand.webp 600w"
+      sizes="(max-width: 620px) 145px, clamp(155px, 14vw, 191px)" width="600" height="183" alt="Alfido Tech"></a><p>Remote internships, skill assessments and digital services from Hyderabad, India.</p><a href="mailto:info@alfidotech.com" class="">info@alfidotech.com</a><a href="tel:+919977465250" class="">+91 99774 65250</a></div>
  <div><h3>Internships</h3><a href="/domains.html" class="">Explore internships</a>
 <a href="/registration.html" class="">Apply for an internship</a>
 <a href="/internProfile.html" class="">Intern profile</a>
