@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- ================= BASIC META ================= -->
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Calculate customer retention in Excel with a cohort | Alfido Tech</title>
+
+    <!-- ================= SEO META ================= -->
+    <meta name="description"
+        content="Measure how many January customers returned in February. Use COUNTIF in Excel, exclude new arrivals and avoid counting repeat purchases twice.">
+    <meta name="author" content="Alfido Tech">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://www.alfidotech.com/blog/customer-retention-excel.html">
+
+    <!-- ================= OPEN GRAPH (WhatsApp / LinkedIn) ================= -->
+    <meta property="og:site_name" content="Alfido Tech">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Calculate customer retention in Excel with a cohort | Alfido Tech">
+    <meta property="og:description"
+        content="Measure how many January customers returned in February. Use COUNTIF in Excel, exclude new arrivals and avoid counting repeat purchases twice.">
+    <meta property="og:url" content="https://www.alfidotech.com/blog/customer-retention-excel.html">
+    <meta property="og:image" content="https://www.alfidotech.com/img/alfido-blog-og.webp">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+
+    <!-- ================= TWITTER CARD ================= -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Calculate customer retention in Excel with a cohort | Alfido Tech">
+    <meta name="twitter:description"
+        content="Measure how many January customers returned in February. Use COUNTIF in Excel, exclude new arrivals and avoid counting repeat purchases twice.">
+    <meta name="twitter:image" content="https://www.alfidotech.com/img/alfido-blog-og.webp">
+
+
+
+
+
+    <!-- ================= APPLE TOUCH ICONS ================= -->
+    <link rel="apple-touch-icon" sizes="57x57" href="/img/favicon/apple-icon-57x57.png">
+    <link rel="apple-touch-icon" sizes="60x60" href="/img/favicon/apple-icon-60x60.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="/img/favicon/apple-icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="76x76" href="/img/favicon/apple-icon-76x76.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="/img/favicon/apple-icon-114x114.png">
+    <link rel="apple-touch-icon" sizes="120x120" href="/img/favicon/apple-icon-120x120.png">
+    <link rel="apple-touch-icon" sizes="144x144" href="/img/favicon/apple-icon-144x144.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="/img/favicon/apple-icon-152x152.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/img/favicon/apple-icon-180x180.png">
+
+    <!-- ================= ANDROID ICONS ================= -->
+    <link rel="icon" type="image/png" sizes="36x36" href="/img/favicon/android-icon-36x36.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="/img/favicon/android-icon-48x48.png">
+    <link rel="icon" type="image/png" sizes="72x72" href="/img/favicon/android-icon-72x72.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="/img/favicon/android-icon-96x96.png">
+    <link rel="icon" type="image/png" sizes="144x144" href="/img/favicon/android-icon-144x144.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/img/favicon/android-icon-192x192.png">
+
+    <!-- ================= STANDARD FAVICONS ================= -->
+    <link rel="icon" type="image/png" sizes="16x16" href="/img/favicon/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="/img/favicon/favicon-96x96.png">
+    <meta name="msapplication-config" content="/img/favicon/browserconfig.xml">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png">
+    <link rel="shortcut icon" href="/favicon.ico">
+
+
+    <!-- ================= MANIFEST ================= -->
+    <link rel="manifest" href="/img/favicon/manifest.json">
+
+    <!-- ================= WINDOWS TILES ================= -->
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="msapplication-TileImage" content="/img/favicon/ms-icon-144x144.png">
+
+    <!-- ================= THEME COLOR ================= -->
+    <meta name="theme-color" content="#c1121f">
+
+
+    <!-- Bootstrap 5 -->
+
+
+    <!-- Google Font -->
+
+
+
+
+    <!-- Google Tag Manager -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-HKXWNH34MG"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-HKXWNH34MG');
+    </script>
+
+
+
+<link rel="preload" href="/assets/jakarta.woff2?v=153fc85b7029" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/alfido.css?v=5700520eebc4">
+<script defer src="/assets/alfido.js?v=a8f7426ebce7"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Calculate customer retention in Excel with a cohort",
+  "description": "Measure how many January customers returned in February. Use COUNTIF in Excel, exclude new arrivals and avoid counting repeat purchases twice.",
+  "url": "https://www.alfidotech.com/blog/customer-retention-excel.html",
+  "mainEntityOfPage": "https://www.alfidotech.com/blog/customer-retention-excel.html",
+  "image": "https://www.alfidotech.com/img/alfido-blog-og.webp",
+  "author": {
+    "@type": "Organization",
+    "name": "Alfido Tech",
+    "url": "https://www.alfidotech.com/"
+  },
+  "isPartOf": {
+    "@type": "Blog",
+    "url": "https://www.alfidotech.com/blog.html"
+  }
+}
+</script>
+<style>
+.guide-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:22px;margin-top:26px}
+.guide-list a{padding:24px;border:1px solid var(--edge);border-radius:18px;text-decoration:none;background:var(--mist);color:var(--ink)}
+.guide-list a:hover,.guide-list a:focus-visible{border-color:var(--red-at)}
+.guide-list small,.guide-next{color:#a41121;font-weight:800}
+.guide-list h3{margin-block:8px 12px}.guide-list p{margin-bottom:16px}
+.guide article{min-width:0;overflow-wrap:anywhere}.guide article h2{font-size:clamp(1.55rem,3vw,2rem);margin-top:2rem}
+.guide pre{white-space:pre;overflow:auto;padding:18px;border-radius:12px;background:var(--navy);color:white;line-height:1.65;font-size:.95rem;tab-size:12}
+.guide details{padding:14px 18px;background:var(--mist);border-radius:12px;margin-bottom:28px}
+.guide summary{color:#a41121;font-weight:800}.guide .next{border-top:1px solid var(--edge);margin-top:36px;padding-top:20px;display:grid;gap:10px}
+.guide nav a{overflow-wrap:anywhere}.guide .byline{font-size:.95rem;margin-top:0}
+</style>
+</head><body class="at-page p-blog">
+<nav id="at-nav" aria-label="Main navigation"><div class="wrap">
+ <a href="/" class="at-logo" aria-label="Alfido Tech home"><img src="/assets/brand.webp" width="600" height="183" alt="Alfido Tech"></a>
+ <div id="at-links">
+ <a href="/" class="">Home</a>
+ <details><summary>Internships<svg class="ai" aria-hidden="true" height="24" width="24"><use href="/assets/icons.svg#chevron-down"/></svg></summary><div><a href="/domains.html" class="">Explore internships</a>
+<a href="/registration.html" class="">Apply for an internship</a>
+<a href="/internProfile.html" class="">Intern profile</a>
+<a href="/task.html" class="">Project tasks</a>
+<a href="/submission.html" class="">Submit work</a>
+<a href="/internship-certificate.html" class="">Internship certificate</a></div></details>
+ <a href="/assessment.html" class="">Assessments</a>
+ <a href="/service.html" class="">IT Services</a>
+ <details><summary>Resources<svg class="ai" aria-hidden="true" height="24" width="24"><use href="/assets/icons.svg#chevron-down"/></svg></summary><div><a href="/certificate.html" class="">Verify a certificate</a>
+<a href="/recover-internship.html" class="">Recover internship certificate</a>
+<a href="/recover-certificate.html" class="">Recover assessment certificate</a>
+<a href="/offer.html" class="">Offer letter</a>
+<a href="/lor.html" class="">Letter of recommendation</a>
+<a href="/report.html" class="">Weekly report card</a>
+<a href="/editor.html" class="">Code editor</a>
+<a href="/blog.html" class="">Blog</a></div></details>
+ <a href="/contact.html" class="">Contact</a>
+ </div>
+ <a href="/registration.html" class="action">Apply Now<svg class="ai" aria-hidden="true" height="24" width="24"><use href="/assets/icons.svg#graduation-cap"/></svg></a>
+ <button aria-expanded="false" aria-label="Open navigation" aria-controls="at-links" id="at-menu" type="button"><svg class="ai" aria-hidden="true" height="24" width="24"><use href="/assets/icons.svg#menu"/></svg><svg class="ai" aria-hidden="true" height="24" width="24"><use href="/assets/icons.svg#x"/></svg></button>
+</div></nav>
+<main>
+<section class="at-banner"><div class="wrap"><div><div class="kicker">Business analytics</div><h1>Calculate customer retention in Excel with a cohort</h1></div></div></section>
+<div class="reading wrap chunk guide">
+<nav aria-label="Article sections"><a href="/blog.html">← All guides</a><h2>On this page</h2><a href="#step-1">Define a return before counting</a><a href="#step-2">Enter a small purchase history</a><a href="#step-3">Flag each returning customer</a><a href="#step-4">Check your denominator</a><a href="#step-5">Write the finding for a manager</a></nav>
+<article><p class="byline">By Alfido Tech</p><p>A shop served four customers in January and four in February. Did everyone return? A customer count cannot answer that question. You need the overlap between the two groups.</p>
+<h2 id="step-1">Define a return before counting</h2>
+<p>For this exercise, a customer returns if the same customer ID has at least one completed purchase in the following calendar month. Ignore cancellations and use a stable ID. Two people can have the same name.</p>
+<h2 id="step-2">Enter a small purchase history</h2>
+<p>Paste these fictional IDs into A1. The January list contains one row per customer. February contains one row per purchase, so B appears twice. The two columns are independent lists.</p><pre><code>January customers	February purchases
+A	B
+B	B
+C	D
+D	E
+	F</code></pre>
+<h2 id="step-3">Flag each returning customer</h2>
+<p>In C1 type <strong>Returned</strong>. Enter the first formula in C2 and fill down to C5. Put the second formula in D2 and format it as a percentage.</p><pre><code>=IF(COUNTIF($B$2:$B$6,A2)&gt;0,1,0)
+=AVERAGE(C2:C5)</code></pre><p>The flags are 0, 1, 0 and 1. Two of four January customers returned, so retention is 50%. E and F are new arrivals. The second purchase by B adds revenue without increasing the number of returning customers.</p>
+<h2 id="step-4">Check your denominator</h2>
+<p>Replace the second B in February with A. Three original customers now return, so the rate rises to 75%. If your real January export contains duplicates, build a unique list first. Keep the raw orders separately for <a href="/blog/sql-sales-analysis.html">sales analysis at order level</a>.</p>
+<h2 id="step-5">Write the finding for a manager</h2>
+<p>A useful summary is “Two of four January buyers returned in February. Two new customers kept the active customer count flat.” With only four starting customers, a single return changes the rate by 25 percentage points. Show the counts beside the percentage.</p>
+
+<div class="next"><a href="/business-analytics-internship.html">Explore the Business Analytics Internship</a><a href="/task/business_analytics.html">Read the Business analytics project briefs</a><a href="/blog.html">Browse all learning guides</a></div></article>
+</div></main>
+<footer id="at-foot"><div class="wrap">
+ <div class="at-cols">
+ <div><a href="/" class="at-logo" aria-label="Alfido Tech home"><img src="/assets/brand.webp" width="600" height="183" alt="Alfido Tech"></a><p>Remote internships, skill assessments and digital services from Hyderabad, India.</p><a href="mailto:info@alfidotech.com" class="">info@alfidotech.com</a><a href="tel:+919977465250" class="">+91 99774 65250</a></div>
+ <div><h3>Internships</h3><a href="/domains.html" class="">Explore internships</a>
+<a href="/registration.html" class="">Apply for an internship</a>
+<a href="/internProfile.html" class="">Intern profile</a>
+<a href="/task.html" class="">Project tasks</a>
+<a href="/submission.html" class="">Submit work</a>
+<a href="/assessment.html" class="">Skill assessments</a></div>
+ <div><h3>Certificates &amp; tools</h3><a href="/internship-certificate.html" class="">Internship certificate</a>
+<a href="/certificate.html" class="">Verify a certificate</a>
+<a href="/recover-internship.html" class="">Recover internship certificate</a>
+<a href="/recover-certificate.html" class="">Recover assessment certificate</a>
+<a href="/offer.html" class="">Offer letter</a>
+<a href="/lor.html" class="">Letter of recommendation</a>
+<a href="/report.html" class="">Weekly report card</a>
+<a href="/editor.html" class="">Code editor</a></div>
+ <div><h3>Alfido Tech</h3><a href="/about-us.html" class="">About us</a>
+<a href="/service.html" class="">IT services</a>
+<a href="/contact.html" class="">Contact us</a>
+<a href="/blog.html" class="">Blog</a></div>
+ <div><h3>Connect</h3><a href="https://www.linkedin.com/company/alfido-tech/" class="">LinkedIn</a><a href="https://whatsapp.com/channel/0029Va9oTsF1CYoKbCt5TJ41" class="">WhatsApp</a><a href="https://www.facebook.com/people/Alfido-Tech/61552559429791/" class="">Facebook</a><a href="https://t.me/+s9WykS4sL7hlN2I1" class="">Telegram</a><a href="https://www.instagram.com/alfido_tech/" class="">Instagram</a><a href="https://twitter.com/alfidotech" class="">X</a></div>
+ </div><div class="at-copy"><span>© 2026 Alfido Tech</span><a href="/privacy-policy.html" class="">Privacy</a>
+<a href="/terms-and-conditions.html" class="">Terms</a>
+<a href="/refund-policy.html" class="">Refunds</a>
+<a href="/cookie-policy.html" class="">Cookies</a>
+<a href="/disclaimer.html" class="">Disclaimer</a></div>
+</div></footer>
+</body></html>

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- ================= BASIC META ================= -->
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Count word frequency in Java with a HashMap | Alfido Tech</title>
+
+    <!-- ================= SEO META ================= -->
+    <meta name="description"
+        content="Write a Java word counter, normalize punctuation and case, and print repeatable results. Test empty input and learn when to change the tokenization rule.">
+    <meta name="author" content="Alfido Tech">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://www.alfidotech.com/blog/java-word-frequency.html">
+
+    <!-- ================= OPEN GRAPH (WhatsApp / LinkedIn) ================= -->
+    <meta property="og:site_name" content="Alfido Tech">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Count word frequency in Java with a HashMap | Alfido Tech">
+    <meta property="og:description"
+        content="Write a Java word counter, normalize punctuation and case, and print repeatable results. Test empty input and learn when to change the tokenization rule.">
+    <meta property="og:url" content="https://www.alfidotech.com/blog/java-word-frequency.html">
+    <meta property="og:image" content="https://www.alfidotech.com/img/alfido-blog-og.webp">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+
+    <!-- ================= TWITTER CARD ================= -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Count word frequency in Java with a HashMap | Alfido Tech">
+    <meta name="twitter:description"
+        content="Write a Java word counter, normalize punctuation and case, and print repeatable results. Test empty input and learn when to change the tokenization rule.">
+    <meta name="twitter:image" content="https://www.alfidotech.com/img/alfido-blog-og.webp">
+
+
+
+
+
+    <!-- ================= APPLE TOUCH ICONS ================= -->
+    <link rel="apple-touch-icon" sizes="57x57" href="/img/favicon/apple-icon-57x57.png">
+    <link rel="apple-touch-icon" sizes="60x60" href="/img/favicon/apple-icon-60x60.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="/img/favicon/apple-icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="76x76" href="/img/favicon/apple-icon-76x76.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="/img/favicon/apple-icon-114x114.png">
+    <link rel="apple-touch-icon" sizes="120x120" href="/img/favicon/apple-icon-120x120.png">
+    <link rel="apple-touch-icon" sizes="144x144" href="/img/favicon/apple-icon-144x144.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="/img/favicon/apple-icon-152x152.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/img/favicon/apple-icon-180x180.png">
+
+    <!-- ================= ANDROID ICONS ================= -->
+    <link rel="icon" type="image/png" sizes="36x36" href="/img/favicon/android-icon-36x36.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="/img/favicon/android-icon-48x48.png">
+    <link rel="icon" type="image/png" sizes="72x72" href="/img/favicon/android-icon-72x72.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="/img/favicon/android-icon-96x96.png">
+    <link rel="icon" type="image/png" sizes="144x144" href="/img/favicon/android-icon-144x144.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/img/favicon/android-icon-192x192.png">
+
+    <!-- ================= STANDARD FAVICONS ================= -->
+    <link rel="icon" type="image/png" sizes="16x16" href="/img/favicon/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="/img/favicon/favicon-96x96.png">
+    <meta name="msapplication-config" content="/img/favicon/browserconfig.xml">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png">
+    <link rel="shortcut icon" href="/favicon.ico">
+
+
+    <!-- ================= MANIFEST ================= -->
+    <link rel="manifest" href="/img/favicon/manifest.json">
+
+    <!-- ================= WINDOWS TILES ================= -->
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="msapplication-TileImage" content="/img/favicon/ms-icon-144x144.png">
+
+    <!-- ================= THEME COLOR ================= -->
+    <meta name="theme-color" content="#c1121f">
+
+
+    <!-- Bootstrap 5 -->
+
+
+    <!-- Google Font -->
+
+
+
+
+    <!-- Google Tag Manager -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-HKXWNH34MG"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-HKXWNH34MG');
+    </script>
+
+
+
+<link rel="preload" href="/assets/jakarta.woff2?v=153fc85b7029" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/alfido.css?v=5700520eebc4">
+<script defer src="/assets/alfido.js?v=a8f7426ebce7"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Count word frequency in Java with a HashMap",
+  "description": "Write a Java word counter, normalize punctuation and case, and print repeatable results. Test empty input and learn when to change the tokenization rule.",
+  "url": "https://www.alfidotech.com/blog/java-word-frequency.html",
+  "mainEntityOfPage": "https://www.alfidotech.com/blog/java-word-frequency.html",
+  "image": "https://www.alfidotech.com/img/alfido-blog-og.webp",
+  "author": {
+    "@type": "Organization",
+    "name": "Alfido Tech",
+    "url": "https://www.alfidotech.com/"
+  },
+  "isPartOf": {
+    "@type": "Blog",
+    "url": "https://www.alfidotech.com/blog.html"
+  }
+}
+</script>
+<style>
+.guide-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:22px;margin-top:26px}
+.guide-list a{padding:24px;border:1px solid var(--edge);border-radius:18px;text-decoration:none;background:var(--mist);color:var(--ink)}
+.guide-list a:hover,.guide-list a:focus-visible{border-color:var(--red-at)}
+.guide-list small,.guide-next{color:#a41121;font-weight:800}
+.guide-list h3{margin-block:8px 12px}.guide-list p{margin-bottom:16px}
+.guide article{min-width:0;overflow-wrap:anywhere}.guide article h2{font-size:clamp(1.55rem,3vw,2rem);margin-top:2rem}
+.guide pre{white-space:pre;overflow:auto;padding:18px;border-radius:12px;background:var(--navy);color:white;line-height:1.65;font-size:.95rem;tab-size:12}
+.guide details{padding:14px 18px;background:var(--mist);border-radius:12px;margin-bottom:28px}
+.guide summary{color:#a41121;font-weight:800}.guide .next{border-top:1px solid var(--edge);margin-top:36px;padding-top:20px;display:grid;gap:10px}
+.guide nav a{overflow-wrap:anywhere}.guide .byline{font-size:.95rem;margin-top:0}
+</style>
+</head><body class="at-page p-blog">
+<nav id="at-nav" aria-label="Main navigation"><div class="wrap">
+ <a href="/" class="at-logo" aria-label="Alfido Tech home"><img src="/assets/brand.webp" width="600" height="183" alt="Alfido Tech"></a>
+ <div id="at-links">
+ <a href="/" class="">Home</a>
+ <details><summary>Internships<svg class="ai" aria-hidden="true" height="24" width="24"><use href="/assets/icons.svg#chevron-down"/></svg></summary><div><a href="/domains.html" class="">Explore internships</a>
+<a href="/registration.html" class="">Apply for an internship</a>
+<a href="/internProfile.html" class="">Intern profile</a>
+<a href="/task.html" class="">Project tasks</a>
+<a href="/submission.html" class="">Submit work</a>
+<a href="/internship-certificate.html" class="">Internship certificate</a></div></details>
+ <a href="/assessment.html" class="">Assessments</a>
+ <a href="/service.html" class="">IT Services</a>
+ <details><summary>Resources<svg class="ai" aria-hidden="true" height="24" width="24"><use href="/assets/icons.svg#chevron-down"/></svg></summary><div><a href="/certificate.html" class="">Verify a certificate</a>
+<a href="/recover-internship.html" class="">Recover internship certificate</a>
+<a href="/recover-certificate.html" class="">Recover assessment certificate</a>
+<a href="/offer.html" class="">Offer letter</a>
+<a href="/lor.html" class="">Letter of recommendation</a>
+<a href="/report.html" class="">Weekly report card</a>
+<a href="/editor.html" class="">Code editor</a>
+<a href="/blog.html" class="">Blog</a></div></details>
+ <a href="/contact.html" class="">Contact</a>
+ </div>
+ <a href="/registration.html" class="action">Apply Now<svg class="ai" aria-hidden="true" height="24" width="24"><use href="/assets/icons.svg#graduation-cap"/></svg></a>
+ <button aria-expanded="false" aria-label="Open navigation" aria-controls="at-links" id="at-menu" type="button"><svg class="ai" aria-hidden="true" height="24" width="24"><use href="/assets/icons.svg#menu"/></svg><svg class="ai" aria-hidden="true" height="24" width="24"><use href="/assets/icons.svg#x"/></svg></button>
+</div></nav>
+<main>
+<section class="at-banner"><div class="wrap"><div><div class="kicker">Java</div><h1>Count word frequency in Java with a HashMap</h1></div></div></section>
+<div class="reading wrap chunk guide">
+<nav aria-label="Article sections"><a href="/blog.html">← All guides</a><h2>On this page</h2><a href="#step-1">Write the expected counts first</a><a href="#step-2">Build the counter</a><a href="#step-3">Trace the second occurrence</a><a href="#step-4">Find the limits of the rule</a></nav>
+<article><p class="byline">By Alfido Tech</p><p>A help desk wants to know which words recur in short support tickets. The messages “Login failed” and “LOGIN, again” both mention login. A useful counter needs a rule for deciding which spellings belong in the same bucket.</p>
+<h2 id="step-1">Write the expected counts first</h2>
+<p>For the sentence <em>Login failed. LOGIN, again!</em> expect three unique words and four occurrences. Write those numbers down before coding. They catch two different bugs: splitting the same word by case and accidentally counting punctuation as a word.</p>
+<h2 id="step-2">Build the counter</h2>
+<p>Save this program as <code>Words.java</code>. With a JDK installed, compile it with <code>javac Words.java</code> and run <code>java Words</code>.</p><pre><code>import java.util.HashMap;
+import java.util.Locale;
+import java.util.Map;
+import java.util.TreeMap;
+
+public class Words {
+    public static void main(String[] args) {
+        String text = &quot;Login failed. LOGIN, again!&quot;;
+        Map&lt;String, Integer&gt; counts = new HashMap&lt;&gt;();
+        for (String word : text.toLowerCase(Locale.ROOT)
+                               .split(&quot;[^a-z0-9]+&quot;)) {
+            if (!word.isEmpty()) {
+                counts.merge(word, 1, Integer::sum);
+            }
+        }
+        System.out.println(new TreeMap&lt;&gt;(counts));
+    }
+}</code></pre>
+<h2 id="step-3">Trace the second occurrence</h2>
+<p>The first occurrence inserts a count of one. When the key already exists, <code>merge</code> combines the old count with one. A TreeMap sorts the keys for display so two runs are easy to compare.</p><pre><code>{again=1, failed=1, login=2}</code></pre>
+<h2 id="step-4">Find the limits of the rule</h2>
+<p>Replace the sentence with punctuation alone. The result should be an empty map. Now enter <code>sign-in sign in</code>. Both phrases produce the same pair of tokens. This English-only example also splits accented words. If your tickets contain other languages, define a Unicode-aware rule and add examples from those languages before relying on the counts. Try the <a href="/blog/java-quiz-for-beginners.html">Java quiz on strings and loops</a> to practice the underlying concepts.</p>
+
+<div class="next"><a href="/java-internship.html">Explore the Java Internship</a><a href="/task/javadeveloper.html">Read the Java project briefs</a><a href="/blog.html">Browse all learning guides</a></div></article>
+</div></main>
+<footer id="at-foot"><div class="wrap">
+ <div class="at-cols">
+ <div><a href="/" class="at-logo" aria-label="Alfido Tech home"><img src="/assets/brand.webp" width="600" height="183" alt="Alfido Tech"></a><p>Remote internships, skill assessments and digital services from Hyderabad, India.</p><a href="mailto:info@alfidotech.com" class="">info@alfidotech.com</a><a href="tel:+919977465250" class="">+91 99774 65250</a></div>
+ <div><h3>Internships</h3><a href="/domains.html" class="">Explore internships</a>
+<a href="/registration.html" class="">Apply for an internship</a>
+<a href="/internProfile.html" class="">Intern profile</a>
+<a href="/task.html" class="">Project tasks</a>
+<a href="/submission.html" class="">Submit work</a>
+<a href="/assessment.html" class="">Skill assessments</a></div>
+ <div><h3>Certificates &amp; tools</h3><a href="/internship-certificate.html" class="">Internship certificate</a>
+<a href="/certificate.html" class="">Verify a certificate</a>
+<a href="/recover-internship.html" class="">Recover internship certificate</a>
+<a href="/recover-certificate.html" class="">Recover assessment certificate</a>
+<a href="/offer.html" class="">Offer letter</a>
+<a href="/lor.html" class="">Letter of recommendation</a>
+<a href="/report.html" class="">Weekly report card</a>
+<a href="/editor.html" class="">Code editor</a></div>
+ <div><h3>Alfido Tech</h3><a href="/about-us.html" class="">About us</a>
+<a href="/service.html" class="">IT services</a>
+<a href="/contact.html" class="">Contact us</a>
+<a href="/blog.html" class="">Blog</a></div>
+ <div><h3>Connect</h3><a href="https://www.linkedin.com/company/alfido-tech/" class="">LinkedIn</a><a href="https://whatsapp.com/channel/0029Va9oTsF1CYoKbCt5TJ41" class="">WhatsApp</a><a href="https://www.facebook.com/people/Alfido-Tech/61552559429791/" class="">Facebook</a><a href="https://t.me/+s9WykS4sL7hlN2I1" class="">Telegram</a><a href="https://www.instagram.com/alfido_tech/" class="">Instagram</a><a href="https://twitter.com/alfidotech" class="">X</a></div>
+ </div><div class="at-copy"><span>© 2026 Alfido Tech</span><a href="/privacy-policy.html" class="">Privacy</a>
+<a href="/terms-and-conditions.html" class="">Terms</a>
+<a href="/refund-policy.html" class="">Refunds</a>
+<a href="/cookie-policy.html" class="">Cookies</a>
+<a href="/disclaimer.html" class="">Disclaimer</a></div>
+</div></footer>
+</body></html>
