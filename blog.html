@@ -11,7 +11,7 @@
 
     <!-- ================= SEO META ================= -->
     <meta name="description"
-        content="Practice Java and Python, build an Excel sales dashboard and verify internship certificates with step-by-step guides from Alfido Tech.">
+        content="Practice Python, Java, React, SQL and Excel with worked examples. Explore portfolio design, campaign tracking, machine learning and DevOps projects.">
     <meta name="author" content="Alfido Tech">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://www.alfidotech.com/blog.html">
@@ -21,7 +21,7 @@
     <meta property="og:type" content="website">
     <meta property="og:title" content="Internship Tips, Technology and Career Guides | Alfido Tech">
     <meta property="og:description"
-        content="Practice Java and Python, build an Excel sales dashboard and verify internship certificates with step-by-step guides from Alfido Tech.">
+        content="Practice Python, Java, React, SQL and Excel with worked examples. Explore portfolio design, campaign tracking, machine learning and DevOps projects.">
     <meta property="og:url" content="https://www.alfidotech.com/blog.html">
     <meta property="og:image" content="https://www.alfidotech.com/img/alfido-blog-og.webp">
     <meta property="og:image:width" content="1200">
@@ -31,7 +31,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Internship Tips, Technology and Career Guides | Alfido Tech">
     <meta name="twitter:description"
-        content="Practice Java and Python, build an Excel sales dashboard and verify internship certificates with step-by-step guides from Alfido Tech.">
+        content="Practice Python, Java, React, SQL and Excel with worked examples. Explore portfolio design, campaign tracking, machine learning and DevOps projects.">
     <meta name="twitter:image" content="https://www.alfidotech.com/img/alfido-blog-og.webp">
 
 
@@ -105,7 +105,7 @@
   "@context": "https://schema.org",
   "@type": "CollectionPage",
   "name": "Internship Tips, Technology and Career Guides | Alfido Tech",
-  "description": "Practice Java and Python, build an Excel sales dashboard and verify internship certificates with step-by-step guides from Alfido Tech.",
+  "description": "Practice Python, Java, React, SQL and Excel with worked examples. Explore portfolio design, campaign tracking, machine learning and DevOps projects.",
   "url": "https://www.alfidotech.com/blog.html",
   "hasPart": [
     {
@@ -142,6 +142,7 @@
 .guide details{padding:14px 18px;background:var(--mist);border-radius:12px;margin-bottom:28px}
 .guide summary{color:#a41121;font-weight:800}.guide .next{border-top:1px solid var(--edge);margin-top:36px;padding-top:20px;display:grid;gap:10px}
 .guide nav a{overflow-wrap:anywhere}.guide .byline{font-size:.95rem;margin-top:0}
+.topics{display:flex;gap:12px 24px;flex-wrap:wrap;padding-top:32px}.guide-section{padding-top:42px}.guide-list{grid-template-columns:repeat(auto-fill,minmax(min(100%,22rem),1fr))}
 </style>
 </head><body class="at-page p-blog">
 <nav id="at-nav" aria-label="Main navigation"><div class="wrap">
@@ -171,10 +172,27 @@
 </div></nav>
 <main>
 <section class="at-banner"><div class="wrap"><div><div class="kicker">Alfido Tech blog</div><h1>Learning &amp; career guides</h1><p>Advice for planning your internship, building a portfolio and keeping up with changes in technology.</p></div><div class="emblem"><svg class="ai" aria-hidden="true" height="24" width="24"><use href="/assets/icons.svg#book-open"/></svg></div></div></section>
-<section class="wrap chunk"><h2>Practical guides</h2><div class="guide-list">
+<nav aria-label="Guide topics" class="wrap topics"><a href="#programming">Programming and DevOps</a><a href="#analytics">Data and business analytics</a><a href="#design">Web development, UX and marketing</a><a href="#records">Internship records</a></nav>
+<section class="wrap guide-section" id="programming"><h2>Programming and DevOps</h2><div class="guide-list">
+<a href="/blog/python-json-to-csv.html"><small>Python</small><h3>Convert JSON to CSV in Python with nested fields</h3><p>Turn nested JSON into a CSV file with the Python standard library. Preserve zero scores, handle missing fields and check the exported rows.</p><span class="guide-next">Read guide →</span></a>
+<a href="/blog/java-word-frequency.html"><small>Java</small><h3>Count word frequency in Java with a HashMap</h3><p>Write a Java word counter, normalize punctuation and case, and print repeatable results. Test empty input and learn when to change the tokenization rule.</p><span class="guide-next">Read guide →</span></a>
+<a href="/blog/devops-log-analysis.html"><small>DevOps</small><h3>DevOps practice: analyze deployment logs with Python</h3><p>Parse a small deployment log with Python. Count server errors by release, compare error rates and identify the first checks for an incident review.</p><span class="guide-next">Read guide →</span></a>
 <a href="/blog/java-quiz-for-beginners.html"><small>Java practice</small><h3>Java quiz for beginners: 5 code questions with answers</h3><p>Predict the output of five short Java examples. Check each answer and learn how integer division, strings, arrays, loops and static fields work.</p><span class="guide-next">Read guide →</span></a>
 <a href="/blog/python-skills-test-practice.html"><small>Python practice</small><h3>Python skills test practice: clean a CSV file</h3><p>Practice Python file handling, dictionaries and exceptions with a small CSV exercise. Run the solution, check the expected output and test edge cases.</p><span class="guide-next">Read guide →</span></a>
+</div></section>
+<section class="wrap guide-section" id="analytics"><h2>Data and business analytics</h2><div class="guide-list">
+<a href="/blog/sql-sales-analysis.html"><small>SQL</small><h3>SQL sales analysis: avoid double counting after a join</h3><p>Run a small SQLite sales analysis. See why a join inflates revenue, correct it with a grouped query and reconcile the result against the original orders.</p><span class="guide-next">Read guide →</span></a>
+<a href="/blog/customer-retention-excel.html"><small>Business analytics</small><h3>Calculate customer retention in Excel with a cohort</h3><p>Measure how many January customers returned in February. Use COUNTIF in Excel, exclude new arrivals and avoid counting repeat purchases twice.</p><span class="guide-next">Read guide →</span></a>
+<a href="/blog/precision-recall-confusion-matrix.html"><small>Machine learning</small><h3>Precision and recall explained with a confusion matrix</h3><p>Calculate precision and recall for a support queue. Compare two thresholds, count missed tickets and choose a model using a daily review budget.</p><span class="guide-next">Read guide →</span></a>
 <a href="/blog/sales-dashboard-project.html"><small>Data analytics</small><h3>Sales dashboard project: calculate profit margin in Excel</h3><p>Build a sales dashboard with four sample orders. Learn how to calculate weighted profit margin, check Excel formulas and explain a change in product mix.</p><span class="guide-next">Read guide →</span></a>
+</div></section>
+<section class="wrap guide-section" id="design"><h2>Web development, UX and marketing</h2><div class="guide-list">
+<a href="/blog/responsive-portfolio-css-grid.html"><small>Frontend</small><h3>Build a responsive portfolio with CSS Grid</h3><p>Create a portfolio that works on a phone and a laptop. Use CSS Grid to size project cards, test keyboard navigation and prevent horizontal scrolling.</p><span class="guide-next">Read guide →</span></a>
+<a href="/blog/react-filter-list.html"><small>React</small><h3>Filter a React list without losing selected items</h3><p>Build a searchable React checklist with stable keys. Keep selections when the filter changes and test the component with duplicate task names.</p><span class="guide-next">Read guide →</span></a>
+<a href="/blog/usability-test-portfolio.html"><small>UX research</small><h3>How to run a usability test on a student portfolio</h3><p>Plan a short usability test for your portfolio. Use neutral tasks, record where a reviewer hesitates and compare two designs with a follow-up session.</p><span class="guide-next">Read guide →</span></a>
+<a href="/blog/utm-campaign-tracking.html"><small>Digital marketing</small><h3>UTM campaign tracking: build a link naming plan</h3><p>Create consistent UTM links for a student event. Compare email and social traffic, calculate signup rates and check links before a campaign starts.</p><span class="guide-next">Read guide →</span></a>
+</div></section>
+<section class="wrap guide-section" id="records"><h2>Internship records</h2><div class="guide-list">
 <a href="/blog/internship-certificate-verification.html"><small>Internship records</small><h3>How to verify an Alfido Tech internship certificate</h3><p>Verify an Alfido Tech internship certificate using a candidate ID or name. Compare the record with the document and learn what to do if the search returns no match.</p><span class="guide-next">Read guide →</span></a>
 </div></section>
 <div class="reading wrap chunk">
